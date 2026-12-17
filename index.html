@@ -178,7 +178,7 @@ details p{margin-top:10px}
 {
 const views=[
  ['home','Dashboard'],['quick-access','Quick Access'],['toolkit','Trainer Toolkit'],
- ['requests','Training requests'],['calendar','Calendar'],['resources','Resources'],['settings','Settings']];
+ ['calendar','Calendar'],['resources','Resources'],['settings','Settings']];
 const hidden=['settings'];
 
 const courses=[
@@ -208,7 +208,6 @@ const docs=[
 
 const $=s=>document.querySelector(s);
 const IC={star:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>',plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',pen:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 7.5 3 3"/></svg>',done:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',l:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>',r:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>',x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
-const tq=[{"k": "SAMPLE-108", "t": "Update the onboarding e-learning for new hires", "v": "E-Learning process", "s": "Not started", "m": "BU manager", "a": "Unassigned", "c": "2026-12-15", "id": ""}, {"k": "SAMPLE-107", "t": "Protocol update for a product line", "v": "Protocol Update", "s": "In Progress", "m": "BU manager", "a": "Trainer", "c": "2026-12-14", "id": ""}, {"k": "SAMPLE-106", "t": "New tracking tool for a team", "v": "Tool Updates", "s": "Not started", "m": "BU manager", "a": "Trainer", "c": "2026-12-12", "id": ""}, {"k": "SAMPLE-105", "t": "Quick training request", "v": "E-Learning process", "s": "Not started", "m": "BU manager", "a": "Trainer", "c": "2026-12-09", "id": ""}, {"k": "SAMPLE-104", "t": "Book a room for a training pilot", "v": "Training Rooms Request", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-12-04", "id": ""}, {"k": "SAMPLE-103", "t": "Create a project plan for a training rollout", "v": "Material creation requirement", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-11-30", "id": ""}, {"k": "SAMPLE-102", "t": "Cross-training for a support team", "v": "Cross-training requirements", "s": "In Progress", "m": "BU manager", "a": "Trainer", "c": "2026-11-26", "id": ""}, {"k": "SAMPLE-101", "t": "Knowledge check after a product update", "v": "Training knowledge verification", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-11-20", "id": ""}];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const CATS=['Core systems','L&D resources','OPEX','My links'];
 const baseLinks=[
@@ -217,7 +216,6 @@ const baseLinks=[
  {id:'develop',n:'Develop',c:'Core systems',d:'Learning platform: courses, assignments and completions',u:'https://example.com/develop'},
  {id:'srp',n:'Service Request Portal',c:'Core systems',d:'Submit and follow service requests',u:'https://example.com/srp'},
  {id:'powerapp',n:'LD Portal',c:'Core systems',d:'L&D Power Apps portal',u:'https://example.com/powerapp'},
- {id:'trainingq',n:'TrainingQ',c:'L&D resources',d:'Jira queue where training requests are logged',u:'https://example.com/trainingq'},
  {id:'materials',n:'Training materials',c:'L&D resources',d:'Approved decks, guides and e-learnings',u:'https://example.com/materials'},
  {id:'protocols',n:'Protocol library',c:'L&D resources',d:'Current protocols and their update history',u:'https://example.com/protocols'},
  {id:'report-tpl',n:'Training report templates',c:'L&D resources',d:'Existing report formats',u:'https://example.com/report-tpl'},
@@ -326,7 +324,6 @@ home:()=>`
  <section><div class="qhead"><h2>Favorites</h2><span><a class="lnk" href="#quick-access">All links</a><button class="lnk ic" id="qe" type="button" aria-label="Edit favorites" title="Edit"></button></span></div>
  <div class="qa" id="qa"></div><p class="qhint">Press and hold a favorite, then drag it to reorder. Star more links in Quick Access.</p></section>
  <section class="cols">
-  <div><h2>Open in TrainingQ</h2><ul class="list">${tq.filter(r=>r.s!=='Done').slice(0,5).map(r=>`<li><span><a href="#requests" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.k)} · ${esc(r.v)}</small></span><span class="tag ${tqTag(r.s)}">${esc(r.s)}</span></li>`).join('')}</ul><p class="note"><a href="#requests">See all requests</a></p></div>
   <div><h2>Upcoming sessions</h2><ul class="list">${sessions.slice(0,4).map(s=>`<li><span><a href="#calendar">${esc(s.t)}</a><br><small>${fmt(s.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(s.w)}</small></span></li>`).join('')}</ul>${note('sessions')}</div>
   <div><h2>Trainer Toolkit</h2><ul class="list">${toolkit.slice(0,3).map(t=>`<li><span><a href="#toolkit">${t[0]}</a></span><small>Phase 2</small></li>`).join('')}</ul></div>
  </section>`,
@@ -342,12 +339,6 @@ toolkit:()=>`
  <h1>Trainer Toolkit</h1>
  <p class="lead">Planned for phase 2, after the dashboard and Quick Access are validated with trainers.</p>
  <section><ul class="list tk">${toolkit.map((t,i)=>`<li><span><b>${t[0]}</b><br><small>${t[1]}</small></span>${i===3?'<a class="lnk" href="#quick-access">Open in Quick Access</a>':'<small>Planned</small>'}</li>`).join('')}</ul></section>`,
-requests:()=>`
- <h1>Training requests</h1>
- <p class="lead">TrainingQ is the Jira queue where every training request to L&amp;D is logged and tracked. Read only here.</p>
- <section><div class="tqf" role="group" aria-label="Filter by status"><button type="button" class="lnk on" data-tq="">All <b>${tq.length}</b></button>${['Not started','In Progress','Done'].map(x=>`<button type="button" class="lnk" data-tq="${x}">${x} <b>${tq.filter(r=>r.s===x).length}</b></button>`).join('')}</div>
- <div class="scroll"><table class="stack"><thead><tr><th>Request</th><th>Service</th><th>Status</th><th>BU manager</th><th>Assignee</th><th>Created</th></tr></thead><tbody id="tqb">${tqRows('')}</tbody></table></div>
- <p class="note">Sample requests. The real list comes from TrainingQ once the app is hosted internally.</p></section>`,
 calendar:()=>{
  const g={};sessions.forEach(s=>{const k=fmt(s.d).toLocaleDateString('en-US',{month:'long',year:'numeric'});(g[k]=g[k]||[]).push(s)});
  return `<h1>Calendar</h1><p class="lead">Training sessions for the coming months.</p>`+
@@ -378,9 +369,6 @@ settings:()=>`
  </section>`
 };
 
-const tqTag=x=>x==='Done'?'ok':x==='In Progress'?'prog':'';
-const tqDate=d=>fmt(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-function tqRows(f){const l=tq.filter(r=>!f||r.s===f);return l.map(r=>`<tr><td><a href="#requests" target="_blank" rel="noopener">${esc(r.k)}</a><br>${esc(r.t)}</td><td>${esc(r.v)}</td><td><span class="tag ${tqTag(r.s)}">${esc(r.s)}</span></td><td>${esc(r.m)}</td><td>${esc(r.a)}</td><td>${tqDate(r.c)}</td></tr>`).join('')||'<tr><td colspan="6">No requests with this status.</td></tr>'}
 function docRows(l){return l.map(d=>`<tr><td><a href="${d.url?esc(d.url):'#resources'}"${d.url?' target="_blank" rel="noopener"':''}>${esc(d.t)}</a></td><td>${esc(d.k)}</td><td>${esc(d.u)}</td><td>${esc(d.o)}</td></tr>`).join('')}
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
@@ -414,7 +402,6 @@ function show(){
   $('#msv').onclick=async()=>{store.set('lnd.m365',{tenant:$('#mt').value.trim(),client:$('#mc').value.trim(),site:$('#mu').value.trim(),list:$('#ml').value.trim(),cat:$('#mk').value.trim()});msalApp=null;try{await signIn()}catch(e){toast('Sign in did not complete')}};
   $('#mso').onclick=()=>signOut().catch(()=>toast('Sign out did not complete'))}
  if(id==='resources')$('#dq').oninput=e=>{const q=e.target.value.toLowerCase();$('#dt').innerHTML=docRows(docs.filter(d=>d.t.toLowerCase().includes(q)))};
- if(id==='requests')document.querySelectorAll('[data-tq]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tq]').forEach(x=>x.classList.toggle('on',x===b));$('#tqb').innerHTML=tqRows(b.dataset.tq)});
  };
  if(first||calm){first=false;swap()}else{v.classList.add('out');setTimeout(swap,200)}
 }
