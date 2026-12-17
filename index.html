@@ -324,7 +324,6 @@ home:()=>`
  <section><div class="qhead"><h2>Favorites</h2><span><a class="lnk" href="#quick-access">All links</a><button class="lnk ic" id="qe" type="button" aria-label="Edit favorites" title="Edit"></button></span></div>
  <div class="qa" id="qa"></div><p class="qhint">Press and hold a favorite, then drag it to reorder. Star more links in Quick Access.</p></section>
  <section class="cols">
-  <div><h2>Upcoming sessions</h2><ul class="list">${sessions.slice(0,4).map(s=>`<li><span><a href="#calendar">${esc(s.t)}</a><br><small>${fmt(s.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(s.w)}</small></span></li>`).join('')}</ul>${note('sessions')}</div>
   <div><h2>Trainer Toolkit</h2><ul class="list">${toolkit.slice(0,3).map(t=>`<li><span><a href="#toolkit">${t[0]}</a></span><small>Phase 2</small></li>`).join('')}</ul></div>
  </section>`,
 'quick-access':()=>`
