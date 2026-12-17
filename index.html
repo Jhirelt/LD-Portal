@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&amp;D / OPEX Toolbox</title>
+<meta name="claude:search" content="Internal L&amp;D and OPEX toolbox web app for iTero trainers: a dashboard with pinned favorite links, a Quick Access Hub for Salesforce, SharePoint, Develop and the Service Request Portal with search, favorites and custom links, a read-only list of TrainingQ training requests, a calendar, resources and a Trainer Toolkit planned for phase 2. Purple top bar and sidebar, white content, one sans-serif typeface and a teal accent, like an intranet launcher or link hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1224);--side:#3f2b56;--ink:light-dark(#241a33,#f1edf6);--head:light-dark(#3f2b56,#ffffff);
+--mute:light-dark(#6b6178,#b3a9c0);--line:light-dark(#e6e1ec,#33283f);--acc:light-dark(#3f2b56,#50bbbb);
+--teal:#50bbbb;--acc2:light-dark(#2f8f8f,#50bbbb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.15;margin:0;color:var(--head);letter-spacing:-.01em}
+h1{font-size:clamp(28px,3vw,34px)}h2{font-size:17px;margin-bottom:14px}h3{font-size:16px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100% - 64px);transition:grid-template-columns .3s cubic-bezier(.2,.7,.2,1)}
+.app.closed{grid-template-columns:0 minmax(0,1fr)}.app.closed aside{padding-inline:0;visibility:hidden}
+.bar{position:sticky;top:0;z-index:20;height:64px;background:var(--side);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px) minmax(0,1fr);align-items:center;gap:16px;padding:0 clamp(10px,2vw,24px)}
+.ib,.tnav a{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#cfc4dc;border-radius:2px;cursor:pointer;position:relative;transition:background .2s,color .2s;flex:none}
+.ib:hover,.tnav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.logo{display:block;padding:4px;flex:none}.logo img{width:76px;display:block}
+.ttl{font-size:14px;color:#cfc4dc;padding-left:14px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap}
+.lg{display:flex;align-items:center;gap:10px;justify-self:start}
+.bar input{width:100%;height:40px;padding:0 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:2px}
+.bar input::placeholder{color:#b9aecb}.bar input:focus{background:rgba(255,255,255,.14)}
+.tnav{display:flex;flex-direction:row;gap:2px;justify-self:end}
+.tnav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
+.tnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
+.tnav a[aria-current=page]::after{transform:scaleX(1)}
+aside{background:var(--side);color:#fff;padding:20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);transition:padding .3s,visibility .3s;display:flex;flex-direction:column;gap:28px}
+#nav{display:flex;flex-direction:column;gap:2px;min-width:200px}
+#nav a{display:block;padding:10px 12px;color:#fff;white-space:nowrap;text-decoration:none;border-left:2px solid transparent;min-height:44px}
+#nav a:hover{background:rgba(255,255,255,.07)}
+#nav a[aria-current=page]{font-weight:600;background:rgba(255,255,255,.1)}
+.src{margin-top:auto;min-width:200px;font-size:14px;color:#cfc4dc;border-top:1px solid rgba(255,255,255,.15);padding-top:16px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cfc4dc;margin-right:8px;vertical-align:middle}
+main{padding:clamp(24px,4vw,48px);max-width:1240px}
+.lead{color:var(--mute);font-size:17px;margin-top:12px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--side);background:var(--side);color:#fff;border-radius:2px;cursor:pointer;text-decoration:none;font-weight:500}
+.btn.alt{background:transparent;color:var(--head);border-color:transparent}.btn.alt:hover{background:light-dark(#f4f1f8,#241b30);opacity:1}
+.btn:hover{opacity:.88}
+section{margin-top:40px}
+.lead{max-width:none;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:0;font-size:16px}
+.cols .list,.cols .list li{border:0}
+.list li{transition:background .2s;margin-inline:-12px;padding-inline:12px}.list li:hover{background:light-dark(#f4f1f8,#241b30)}
+#view{transition:opacity .22s ease,transform .22s ease}#view.out{opacity:0;transform:translateY(6px)}
+#view.in>*{animation:rise .42s cubic-bezier(.2,.7,.2,1) both}
+#view.in>*:nth-child(2){animation-delay:.04s}#view.in>*:nth-child(3){animation-delay:.08s}#view.in>*:nth-child(4){animation-delay:.12s}#view.in>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#nav{position:relative}#ind{position:absolute;left:0;width:2px;background:var(--teal);transition:transform .32s cubic-bezier(.2,.7,.2,1),height .32s;top:0}
+#nav a,.btn,.list a{transition:background .2s,color .2s,opacity .2s,border-color .2s}
+tbody tr{transition:background .15s}tbody tr:hover{background:light-dark(#f4f1f8,#241b30)}
+@media(prefers-reduced-motion:reduce){#view,#view.in>*,#ind{transition:none;animation:none}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px;margin-inline:-16px}
+.flow div{padding:16px;transition:background .2s}.flow div:hover{background:light-dark(#f4f1f8,#241b30)}
+.flow b{font-size:16px;font-weight:600;color:var(--head);display:block;margin-bottom:6px}
+.flow span{font-size:14px;color:var(--mute);display:block}
+.flow i{font-style:normal;font-size:13px;color:var(--acc2);font-weight:600;display:block;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.list a{text-decoration:none;color:var(--ink);font-weight:500}
+.list a:hover{color:var(--acc)}
+.list small{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.tools input,.tools select{height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:2px}
+.tools input{flex:1 1 240px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--head);padding:10px 12px 10px 0}
+td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}
+.tag{font-size:13px;font-weight:500;white-space:nowrap;color:var(--mute)}
+.tag.ok{color:var(--acc2)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr) 180px;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font-size:15px;font-weight:600;color:var(--acc2);line-height:1.6}
+.steps .own{font-size:14px;color:var(--mute)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 24px;max-width:820px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+form input,form select,form textarea{min-height:44px;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:2px}
+.month{font-size:15px;font-weight:600;color:var(--head);margin:32px 0 4px}
+.cal li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline}
+.cal .d{font-size:22px;font-weight:500;color:var(--head)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin-top:10px}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--side);color:#fff;border-left:3px solid var(--teal);padding:12px 18px;border-radius:2px;display:none}
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:4px;margin-inline:-16px}
+.qa>div{padding:14px 16px;border-radius:2px;display:flex;flex-direction:column;gap:2px;position:relative;transition:background .2s}
+.qa>div:hover{background:light-dark(#f4f1f8,#241b30)}
+.qa a{color:var(--head);font-weight:600;text-decoration:none}.qa a::after{content:"";position:absolute;inset:0}
+.qa small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa .ctl{display:flex;gap:6px;margin-top:10px;position:relative;z-index:1}
+.qa .ctl button,.lnk{min-height:32px;padding:0 10px;border:0;background:transparent;transition:background .2s;cursor:pointer;font-size:13px;border-radius:2px;color:var(--ink)}
+.qa.edit a::after{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.qhead h2{margin:0}
+#qf{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:12px;margin-top:16px;max-width:none;align-items:end}
+#qf.show{display:grid}
+.scrim{display:none}
+.set{display:grid;gap:0;border-top:1px solid var(--line);max-width:880px}
+.set>div{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.set h3{margin-bottom:4px}.set p{color:var(--mute);font-size:14px;margin:0}
+.set select,.set input{min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:2px;width:100%;max-width:420px}
+.chk{flex-direction:row;align-items:center;gap:10px;font-weight:400;font-size:15px}.chk input{width:20px;height:20px;min-height:0}
+.lnk.ic,.qa .ctl .ic{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;color:var(--head)}.lnk.ic:hover,.qa .ctl .ic:hover{background:light-dark(#e9e3f1,#2e2440)}
+.qa>div{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.qa>div.drag{z-index:10;background:var(--bg);box-shadow:0 10px 28px rgba(40,20,60,.18);transition:box-shadow .2s;cursor:grabbing}
+.qa.sorting>div:not(.drag):hover{background:transparent}
+.qhint{font-size:13px;color:var(--mute);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.qa>div{transition:none!important}}
+.tag.prog{color:var(--head)}
+.tqf{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px -10px}.tqf .lnk{min-height:36px;font-size:14px;color:var(--mute)}.tqf .lnk b{font-weight:600;margin-left:4px;color:var(--head)}
+.tqf .lnk:hover{background:light-dark(#f4f1f8,#241b30)}.tqf .lnk.on{color:var(--head);box-shadow:inset 0 -2px 0 var(--teal)}
+.ini{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#1d1329;font-size:13px;font-weight:600;display:grid;place-items:center}
+.m365{display:grid;gap:12px;max-width:420px}.m365 label{font-weight:500}
+.qhead span{display:flex;align-items:center;gap:4px}.qhead .lnk{font-size:14px;color:var(--head);text-decoration:none;display:inline-flex;align-items:center}
+.hc{margin:32px 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.hub{list-style:none;margin:0 -12px;padding:0}
+.hub li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:2px;transition:background .2s}
+.hub li:hover{background:light-dark(#f4f1f8,#241b30)}
+.hl{display:flex;flex-direction:column}.hl a{color:var(--head);font-weight:600;text-decoration:none}.hl a:hover{color:var(--acc2)}
+.hl small{color:var(--mute);font-size:14px}.hl i{font-style:normal;color:var(--acc2)}
+.ha{display:flex;gap:2px;flex:none}.ha .gap{width:36px}@media(max-width:600px){.ha .gap{display:none}}
+.star{color:var(--mute)!important}.star.on{color:var(--acc2)!important}.star.on svg{fill:currentColor}
+.lf{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:12px 16px;margin:16px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:none}
+.lf.show{display:grid}.lf h3{grid-column:1/-1}
+.lf input:disabled{opacity:.6}
+.tools .btn{min-height:44px}
+.tk{border-top:0}.tk b{color:var(--head)}
+@media(max-width:860px){.lf.show{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+.app,.app.closed{grid-template-columns:0 100vw;overflow-x:clip}.app.mopen{grid-template-columns:240px 100vw}
+.app aside,.app.closed aside{padding-inline:0;visibility:hidden}.app.mopen aside{padding-inline:20px;visibility:visible}.ttl{display:none}
+.set>div{grid-template-columns:minmax(0,1fr);gap:12px}
+#qf.show{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:minmax(0,1fr);gap:0}
+
+.steps li{grid-template-columns:44px minmax(0,1fr)}
+.steps .own{grid-column:2}
+}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar input{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="bar">
+  <div class="lg">
+  <button class="ib" id="mb" type="button" aria-label="Show or hide menu" title="Menu" aria-expanded="true" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="#home" aria-label="Home" title="Home"><img src="data:image/png;base64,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" alt="iTero"></a>
+  <span class="ttl">L&amp;D / OPEX Toolbox</span>
+  </div>
+  <input id="q" type="search" placeholder="Search tools and links" aria-label="Search tools and links">
+  <nav class="tnav" aria-label="Shortcuts"><a href="#calendar" data-v="calendar" aria-label="Calendar" title="Calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></a><a href="#settings" data-v="settings" aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a><button class="ib" id="ub" type="button" aria-label="Sign in with Microsoft" title="Sign in with Microsoft"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/></svg></button></nav>
+</header>
+<div class="app">
+<aside id="side">
+  <nav id="nav" aria-label="Sections"></nav>
+  <div class="src" id="src"><span class="dot"></span>Microsoft 365 not connected<br>Showing sample data</div>
+</aside>
+<div>
+  <main id="view"></main>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const views=[
+ ['home','Dashboard'],['quick-access','Quick Access'],['toolkit','Trainer Toolkit'],
+ ['requests','Training requests'],['calendar','Calendar'],['resources','Resources'],['settings','Settings']];
+const hidden=['settings'];
+
+const courses=[
+ {t:'Leading Through Change',c:'Leadership',f:'Instructor-led',h:8,o:'L&D Team'},
+ {t:'Excel for Analysis',c:'Digital skills',f:'Online',h:6,o:'Finance Academy'},
+ {t:'Giving Effective Feedback',c:'Leadership',f:'Workshop',h:3,o:'L&D Team'},
+ {t:'Data Privacy Essentials',c:'Compliance',f:'Online',h:1,o:'Legal'},
+ {t:'Presentation Skills',c:'Communication',f:'Workshop',h:4,o:'L&D Team'},
+ {t:'Project Management Foundations',c:'Operations',f:'Blended',h:12,o:'PMO'},
+ {t:'Business Writing in English',c:'Communication',f:'Online',h:5,o:'Language Partner'},
+ {t:'Health and Safety Induction',c:'Compliance',f:'Online',h:2,o:'HSE'}];
+
+const sessions=[
+ {d:'2027-01-12',t:'Giving Effective Feedback',w:'Room 3B and Teams',s:'6 seats left'},
+ {d:'2027-01-19',t:'Leading Through Change, day 1',w:'Training room',s:'Full'},
+ {d:'2027-01-26',t:'Presentation Skills',w:'Teams',s:'12 seats left'},
+ {d:'2027-02-04',t:'Project Management Foundations',w:'Training room',s:'8 seats left'},
+ {d:'2027-02-17',t:'Excel for Analysis, live Q&A',w:'Teams',s:'Open'}];
+
+const docs=[
+ {t:'L&D Policy 2027',k:'Policy',u:'Nov 28, 2026',o:'L&D Team'},
+ {t:'Training request guide',k:'Guide',u:'Dec 2, 2026',o:'L&D Team'},
+ {t:'External training reimbursement form',k:'Form',u:'Oct 14, 2026',o:'HR'},
+ {t:'Annual learning calendar',k:'Calendar',u:'Dec 10, 2026',o:'L&D Team'},
+ {t:'Manager toolkit: development conversations',k:'Toolkit',u:'Sep 30, 2026',o:'HR Business Partners'},
+ {t:'Mandatory training matrix',k:'Reference',u:'Nov 5, 2026',o:'Compliance'}];
+
+const $=s=>document.querySelector(s);
+const IC={star:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>',plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',pen:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 7.5 3 3"/></svg>',done:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',l:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>',r:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>',x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+const tq=[{"k": "SAMPLE-108", "t": "Update the onboarding e-learning for new hires", "v": "E-Learning process", "s": "Not started", "m": "BU manager", "a": "Unassigned", "c": "2026-12-15", "id": ""}, {"k": "SAMPLE-107", "t": "Protocol update for a product line", "v": "Protocol Update", "s": "In Progress", "m": "BU manager", "a": "Trainer", "c": "2026-12-14", "id": ""}, {"k": "SAMPLE-106", "t": "New tracking tool for a team", "v": "Tool Updates", "s": "Not started", "m": "BU manager", "a": "Trainer", "c": "2026-12-12", "id": ""}, {"k": "SAMPLE-105", "t": "Quick training request", "v": "E-Learning process", "s": "Not started", "m": "BU manager", "a": "Trainer", "c": "2026-12-09", "id": ""}, {"k": "SAMPLE-104", "t": "Book a room for a training pilot", "v": "Training Rooms Request", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-12-04", "id": ""}, {"k": "SAMPLE-103", "t": "Create a project plan for a training rollout", "v": "Material creation requirement", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-11-30", "id": ""}, {"k": "SAMPLE-102", "t": "Cross-training for a support team", "v": "Cross-training requirements", "s": "In Progress", "m": "BU manager", "a": "Trainer", "c": "2026-11-26", "id": ""}, {"k": "SAMPLE-101", "t": "Knowledge check after a product update", "v": "Training knowledge verification", "s": "Done", "m": "BU manager", "a": "Trainer", "c": "2026-11-20", "id": ""}];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CATS=['Core systems','L&D resources','OPEX','My links'];
+const baseLinks=[
+ {id:'salesforce',n:'Salesforce',c:'Core systems',d:'Cases, accounts and customer records',u:'https://example.com/salesforce'},
+ {id:'sharepoint',n:'SharePoint',c:'Core systems',d:'L&D site, documents and training materials',u:'https://example.com/sharepoint'},
+ {id:'develop',n:'Develop',c:'Core systems',d:'Learning platform: courses, assignments and completions',u:'https://example.com/develop'},
+ {id:'srp',n:'Service Request Portal',c:'Core systems',d:'Submit and follow service requests',u:'https://example.com/srp'},
+ {id:'powerapp',n:'LD Portal',c:'Core systems',d:'L&D Power Apps portal',u:'https://example.com/powerapp'},
+ {id:'trainingq',n:'TrainingQ',c:'L&D resources',d:'Jira queue where training requests are logged',u:'https://example.com/trainingq'},
+ {id:'materials',n:'Training materials',c:'L&D resources',d:'Approved decks, guides and e-learnings',u:'https://example.com/materials'},
+ {id:'protocols',n:'Protocol library',c:'L&D resources',d:'Current protocols and their update history',u:'https://example.com/protocols'},
+ {id:'report-tpl',n:'Training report templates',c:'L&D resources',d:'Existing report formats',u:'https://example.com/report-tpl'},
+ {id:'attendance',n:'Attendance formats',c:'L&D resources',d:'Current attendance sheets',u:'https://example.com/attendance'},
+ {id:'teams',n:'Microsoft Teams',c:'L&D resources',d:'Chat and training calls',u:'https://example.com/teams'},
+ {id:'opex-dash',n:'OPEX dashboard',c:'OPEX',d:'Operational excellence metrics',u:'https://example.com/opex-dash'},
+ {id:'opex-ideas',n:'Improvement ideas',c:'OPEX',d:'Log and follow continuous improvement ideas',u:'https://example.com/opex-ideas'}];
+const favDefault=['salesforce','sharepoint','develop','srp'];
+// Stored in this browser: favorites as link ids only, URL overrides by id, and the user's own links (name and address).
+let favs=store.get('tb.favs',null)||favDefault.slice();
+let urlOver=store.get('tb.urls',{});
+let custom=store.get('tb.custom',[]);
+const links=()=>baseLinks.map(l=>Object.assign({},l,{u:urlOver[l.id]||l.u||''})).concat(custom.map(l=>Object.assign({c:'My links',d:'Added by you',mine:true},l)));
+const byId=id=>links().find(l=>l.id===id);
+const saveLinks=()=>{store.set('tb.favs',favs);store.set('tb.urls',urlOver);store.set('tb.custom',custom)};
+const isFav=id=>favs.includes(id);
+function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):favs.concat(id);saveLinks()}
+let qa=[];let qaEdit=false;
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+const linkHref=l=>l.u?`href="${esc(l.u)}" target="_blank" rel="noopener"`:`href="#quick-access" data-pending="${esc(l.id)}"`;
+function drawQA(){
+ const el=$('#qa');if(!el)return;el.classList.toggle('edit',qaEdit);
+ qa=favs.map(byId).filter(Boolean);
+ el.innerHTML=qa.map((q,i)=>`<div data-i="${i}"><a ${linkHref(q)} draggable="false">${esc(q.n)}</a><small>${q.u?esc(host(q.u)):'Link pending'}</small>${qaEdit?`<span class="ctl"><button type="button" class="ic" data-x="${i}" aria-label="Remove ${esc(q.n)} from favorites" title="Remove from favorites">${IC.x}</button></span>`:''}</div>`).join('')||'<div><small>No favorites yet. Star a link in Quick Access to pin it here.</small></div>';
+ $('#qe').innerHTML=qaEdit?IC.done:IC.pen;$('#qe').setAttribute('aria-label',qaEdit?'Finish editing':'Edit favorites');$('#qe').title=qaEdit?'Done':'Edit';
+}
+// press-and-hold to drag quick access links
+let dg=null,justDragged=false;
+const tiles=()=>[...$('#qa').children].filter(t=>t.dataset.i!=null);
+function flip(move){const ts=tiles(),r=new Map(ts.map(t=>[t,t.getBoundingClientRect()]));move();
+ ts.forEach(t=>{if(t===dg.el)return;const a=r.get(t),b=t.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+  if(dx||dy){t.style.transition='none';t.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>{t.style.transition='transform .22s ease';t.style.transform=''})}})}
+function place(x,y){const el=dg.el;el.style.transform='none';const r=el.getBoundingClientRect();
+ el.style.transform=`translate(${x-dg.ox-r.left}px,${y-dg.oy-r.top}px) scale(1.03)`}
+function qaPointer(){
+ const box=$('#qa');let timer=0,sx=0,sy=0;
+ box.onpointerdown=e=>{const t=e.target.closest('[data-i]');if(!t||e.button>0||e.target.closest('button'))return;
+  sx=e.clientX;sy=e.clientY;clearTimeout(timer);
+  timer=setTimeout(()=>{const r=t.getBoundingClientRect();dg={el:t,ox:sx-r.left,oy:sy-r.top,id:e.pointerId};
+   t.classList.add('drag');box.classList.add('sorting');try{t.setPointerCapture(e.pointerId)}catch(_){};place(sx,sy)},380)};
+ box.onpointermove=e=>{
+  if(!dg){if(Math.hypot(e.clientX-sx,e.clientY-sy)>8)clearTimeout(timer);return}
+  place(e.clientX,e.clientY);
+  const over=tiles().find(t=>{if(t===dg.el)return false;const r=t.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom});
+  if(over){const ts=tiles(),a=ts.indexOf(dg.el),b=ts.indexOf(over);flip(()=>box.insertBefore(dg.el,a<b?over.nextSibling:over));place(e.clientX,e.clientY)}};
+ const end=()=>{clearTimeout(timer);if(!dg)return;const el=dg.el;dg=null;justDragged=true;setTimeout(()=>justDragged=false,50);
+  el.style.transition='transform .2s ease';el.style.transform='';el.classList.remove('drag');box.classList.remove('sorting');
+  favs=tiles().map(t=>qa[+t.dataset.i].id);saveLinks();setTimeout(drawQA,220)};
+ box.onpointerup=end;box.onpointercancel=end;
+ box.oncontextmenu=e=>{if(e.target.closest('[data-i]'))e.preventDefault()};
+ box.addEventListener('click',e=>{if(justDragged){e.preventDefault();e.stopPropagation()}},true);
+}
+document.addEventListener('touchmove',e=>{if(dg)e.preventDefault()},{passive:false});
+function bindQA(){
+ drawQA();qaPointer();
+ $('#qe').onclick=()=>{qaEdit=!qaEdit;drawQA()};
+ $('#qa').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x){favs=favs.filter(x=>x!==qa[+b.dataset.x].id);saveLinks();drawQA()}};
+}
+// Quick Access Hub
+let hubQ='',hubCat='',editId=null;
+function hubRows(){
+ const q=hubQ.toLowerCase(),all=links().filter(l=>(!hubCat||(hubCat==='Favorites'?isFav(l.id):l.c===hubCat))&&(!q||(l.n+' '+(l.d||'')+' '+l.u).toLowerCase().includes(q)));
+ if(!all.length)return '<p class="note">No links match. Try another word, or add the link.</p>';
+ return CATS.map(c=>{const l=all.filter(x=>x.c===c);if(!l.length)return '';
+  return `<h2 class="hc">${esc(c)}</h2><ul class="hub">${l.map(x=>`<li><div class="hl"><a ${linkHref(x)}>${esc(x.n)}</a><small>${esc(x.d||'')}${x.u?' · '+esc(host(x.u)):' · <i>Link pending</i>'}</small></div>
+   <div class="ha"><button type="button" class="lnk ic star${isFav(x.id)?' on':''}" data-f="${esc(x.id)}" aria-pressed="${isFav(x.id)}" aria-label="${isFav(x.id)?'Remove from':'Add to'} favorites: ${esc(x.n)}" title="${isFav(x.id)?'Remove from favorites':'Add to favorites'}">${IC.star}</button>
+   <button type="button" class="lnk ic" data-e="${esc(x.id)}" aria-label="Edit ${esc(x.n)}" title="Edit">${IC.pen}</button>
+   ${x.mine?`<button type="button" class="lnk ic" data-d="${esc(x.id)}" aria-label="Delete ${esc(x.n)}" title="Delete">${IC.x}</button>`:'<span class="gap"></span>'}</div></li>`).join('')}</ul>`}).join('')}
+function drawHub(){$('#hub').innerHTML=hubRows()}
+function openForm(id){editId=id;const l=id?byId(id):null,f=$('#lf');f.classList.add('show');
+ $('#lft').textContent=l?`Edit ${l.n}`:'Add a link';$('#ln').value=l?l.n:'';$('#ln').disabled=!!(l&&!l.mine);$('#lu').value=l?l.u:'';$('#ln').disabled?$('#lu').focus():$('#ln').focus()}
+function bindHub(){
+ $('#hq').value=hubQ;drawHub();
+ $('#hq').oninput=e=>{hubQ=e.target.value;drawHub()};
+ document.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{hubCat=b.dataset.hc;document.querySelectorAll('[data-hc]').forEach(x=>x.classList.toggle('on',x===b));drawHub()});
+ $('#ha').onclick=()=>openForm(null);
+ $('#lc').onclick=()=>{$('#lf').classList.remove('show');editId=null};
+ $('#hub').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){toggleFav(b.dataset.f);drawHub();toast(isFav(b.dataset.f)?'Added to favorites':'Removed from favorites')}
+  else if(b.dataset.e){openForm(b.dataset.e);window.scrollTo({top:0,behavior:'smooth'})}
+  else if(b.dataset.d){const id=b.dataset.d;custom=custom.filter(x=>x.id!==id);favs=favs.filter(x=>x!==id);saveLinks();drawHub();toast('Link deleted')}};
+ $('#lf').onsubmit=e=>{e.preventDefault();const u=$('#lu').value.trim(),n=$('#ln').value.trim();
+  if(u&&!/^https:\/\//i.test(u)){toast('Use a link that starts with https://');return}
+  const l=editId?byId(editId):null;
+  if(l&&!l.mine){if(u)urlOver[l.id]=u;else delete urlOver[l.id]}
+  else if(l){Object.assign(custom.find(x=>x.id===l.id),{n,u})}
+  else{if(!u){toast('Add the link address');return}const id='my-'+Date.now().toString(36);custom.push({id,n,u});favs.push(id)}
+  saveLinks();$('#lf').classList.remove('show');e.target.reset();editId=null;drawHub();toast(l?'Link saved':'Link added and pinned to your favorites')};
+}
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+const tagFor=s=>/Approved|Completed|Open|seats/.test(s)?'ok':/Pending|Full/.test(s)?'wait':'';
+const note=k=>live[k]?'<p class="note">Live from Microsoft 365.</p>':'<p class="note">Sample content. This will load from SharePoint.</p>';
+
+const hour=new Date().getHours(),greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+const toolkit=[
+ ['Training report templates','Standard formats for session and monthly training reports, filled in from the portal.'],
+ ['Training reports','A view of the reports submitted by each trainer, by period and by team.'],
+ ['Attendance tracking','Mark attendance per session and keep it with the training record.'],
+ ['Existing formats','Shortcuts to the current templates and sheets while the toolkit is built.']];
+const render={
+home:()=>`
+ <h1>${greet}</h1>
+ <p class="lead">Your L&amp;D and OPEX tools in one place.</p>
+ <section><div class="qhead"><h2>Favorites</h2><span><a class="lnk" href="#quick-access">All links</a><button class="lnk ic" id="qe" type="button" aria-label="Edit favorites" title="Edit"></button></span></div>
+ <div class="qa" id="qa"></div><p class="qhint">Press and hold a favorite, then drag it to reorder. Star more links in Quick Access.</p></section>
+ <section class="cols">
+  <div><h2>Open in TrainingQ</h2><ul class="list">${tq.filter(r=>r.s!=='Done').slice(0,5).map(r=>`<li><span><a href="#requests" target="_blank" rel="noopener">${esc(r.t)}</a><br><small>${esc(r.k)} · ${esc(r.v)}</small></span><span class="tag ${tqTag(r.s)}">${esc(r.s)}</span></li>`).join('')}</ul><p class="note"><a href="#requests">See all requests</a></p></div>
+  <div><h2>Upcoming sessions</h2><ul class="list">${sessions.slice(0,4).map(s=>`<li><span><a href="#calendar">${esc(s.t)}</a><br><small>${fmt(s.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${esc(s.w)}</small></span></li>`).join('')}</ul>${note('sessions')}</div>
+  <div><h2>Trainer Toolkit</h2><ul class="list">${toolkit.slice(0,3).map(t=>`<li><span><a href="#toolkit">${t[0]}</a></span><small>Phase 2</small></li>`).join('')}</ul></div>
+ </section>`,
+'quick-access':()=>`
+ <h1>Quick Access</h1>
+ <p class="lead">Every tool and resource L&amp;D and OPEX use, in one list. Star a link to pin it to your dashboard.</p>
+ <div class="tools"><input id="hq" type="search" placeholder="Search links" aria-label="Search links"><button class="btn" type="button" id="ha">${IC.plus}<span style="margin-left:6px">Add link</span></button></div>
+ <div class="tqf" role="group" aria-label="Filter by group"><button type="button" class="lnk on" data-hc="">All</button><button type="button" class="lnk" data-hc="Favorites">Favorites</button>${CATS.map(c=>`<button type="button" class="lnk" data-hc="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <form id="lf" class="lf"><h3 id="lft" class="full">Add a link</h3><label>Name<input id="ln" required maxlength="50"></label><label>Link<input id="lu" type="url" placeholder="https://"></label><div style="display:flex;gap:8px;align-items:end"><button class="btn" type="submit">Save</button><button class="btn alt" type="button" id="lc">Cancel</button></div></form>
+ <div id="hub"></div>
+ <p class="note">Links marked pending still need their address. Use the pencil to add it. Favorites and your links are kept in this browser as names and addresses only.</p>`,
+toolkit:()=>`
+ <h1>Trainer Toolkit</h1>
+ <p class="lead">Planned for phase 2, after the dashboard and Quick Access are validated with trainers.</p>
+ <section><ul class="list tk">${toolkit.map((t,i)=>`<li><span><b>${t[0]}</b><br><small>${t[1]}</small></span>${i===3?'<a class="lnk" href="#quick-access">Open in Quick Access</a>':'<small>Planned</small>'}</li>`).join('')}</ul></section>`,
+requests:()=>`
+ <h1>Training requests</h1>
+ <p class="lead">TrainingQ is the Jira queue where every training request to L&amp;D is logged and tracked. Read only here.</p>
+ <section><div class="tqf" role="group" aria-label="Filter by status"><button type="button" class="lnk on" data-tq="">All <b>${tq.length}</b></button>${['Not started','In Progress','Done'].map(x=>`<button type="button" class="lnk" data-tq="${x}">${x} <b>${tq.filter(r=>r.s===x).length}</b></button>`).join('')}</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Request</th><th>Service</th><th>Status</th><th>BU manager</th><th>Assignee</th><th>Created</th></tr></thead><tbody id="tqb">${tqRows('')}</tbody></table></div>
+ <p class="note">Sample requests. The real list comes from TrainingQ once the app is hosted internally.</p></section>`,
+calendar:()=>{
+ const g={};sessions.forEach(s=>{const k=fmt(s.d).toLocaleDateString('en-US',{month:'long',year:'numeric'});(g[k]=g[k]||[]).push(s)});
+ return `<h1>Calendar</h1><p class="lead">Training sessions for the coming months.</p>`+
+ Object.entries(g).map(([m,l])=>`<div class="month">${m}</div><ul class="list cal">${l.map(s=>{const d=fmt(s.d);return `<li><span class="d">${d.getDate()}</span><span>${esc(s.t)}<br><small>${d.toLocaleDateString('en-US',{weekday:'long'})} · ${esc(s.w)}</small></span>${s.j?`<a class="btn alt" href="${esc(s.j)}" target="_blank" rel="noopener">Join in Teams</a>`:''}</li>`}).join('')}</ul>`).join('')+note('sessions')},
+resources:()=>`
+ <h1>Resources</h1>
+ <p class="lead">Policies, guides and formats from the L&amp;D document library.</p>
+ <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
+settings:()=>`
+ <h1>Settings</h1>
+ <p class="lead">Personal preferences for this toolbox. They are saved in this browser.</p>
+ <section class="set">
+  <div><div><h3>Start page</h3><p>The section that opens first.</p></div>
+   <div><select id="sp" aria-label="Start page">${views.filter(v=>v[0]!=='settings').map(v=>`<option value="${v[0]}">${v[1]}</option>`).join('')}</select></div></div>
+  <div><div><h3>Links and favorites</h3><p>Go back to the standard link list and the four default favorites.</p></div>
+   <div><button class="btn alt" type="button" id="lr" style="margin-left:-18px">Reset links and favorites</button></div></div>
+  <div><div><h3>Motion</h3><p>Transitions between sections.</p></div>
+   <div><label class="chk"><input type="checkbox" id="sm"> Reduce motion</label></div></div>
+  <div><div><h3>Microsoft 365</h3><p>Sign in with your company account to load SharePoint documents and your Outlook training sessions. IT provides these values.</p></div>
+   <div class="m365"><p id="ms" style="color:var(--ink);margin-bottom:12px"></p>
+    <label>Directory (tenant) ID<input id="mt" autocomplete="off"></label>
+    <label>Application (client) ID<input id="mc" autocomplete="off"></label>
+    <label>SharePoint site<input id="mu" type="url" placeholder="https://yourcompany.sharepoint.com/sites/learning"></label>
+    <label>Course list name<input id="ml" placeholder="Courses"></label>
+    <label>Calendar category for training<input id="mk" placeholder="Training"></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="msv">Save and sign in</button><button class="btn alt" type="button" id="mso">Sign out</button></div></div></div>
+ </section>`
+};
+
+const tqTag=x=>x==='Done'?'ok':x==='In Progress'?'prog':'';
+const tqDate=d=>fmt(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function tqRows(f){const l=tq.filter(r=>!f||r.s===f);return l.map(r=>`<tr><td><a href="#requests" target="_blank" rel="noopener">${esc(r.k)}</a><br>${esc(r.t)}</td><td>${esc(r.v)}</td><td><span class="tag ${tqTag(r.s)}">${esc(r.s)}</span></td><td>${esc(r.m)}</td><td>${esc(r.a)}</td><td>${tqDate(r.c)}</td></tr>`).join('')||'<tr><td colspan="6">No requests with this status.</td></tr>'}
+function docRows(l){return l.map(d=>`<tr><td><a href="${d.url?esc(d.url):'#resources'}"${d.url?' target="_blank" rel="noopener"':''}>${esc(d.t)}</a></td><td>${esc(d.k)}</td><td>${esc(d.u)}</td><td>${esc(d.o)}</td></tr>`).join('')}
+
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)};
+
+let first=true;
+function nav(){
+ $('#nav').innerHTML='<span id="ind"></span>'+views.filter(v=>!hidden.includes(v[0])).map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join('');
+}
+function mark(id){
+ document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const a=$('#nav [aria-current]'),ind=$('#ind');
+ if(a&&ind){ind.style.height=a.offsetHeight+'px';ind.style.transform=`translateY(${a.offsetTop}px)`}
+ $('.app').classList.remove('mopen');
+}
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches||store.get('lnd.calm',false);
+function show(){
+ const h=location.hash.slice(1),st=store.get('lnd.start','home');
+ const id=views.some(v=>v[0]===h)?h:views.some(v=>v[0]===st)?st:'home';
+ mark(id);
+ const v=$('#view');
+ const swap=()=>{
+  v.innerHTML=render[id]();v.classList.remove('out','in');void v.offsetWidth;v.classList.add('in');
+  window.scrollTo({top:0});
+ if(id==='home')bindQA();
+ if(id==='quick-access')bindHub();
+ if(id==='settings'){$('#sp').value=store.get('lnd.start','home');$('#sp').onchange=e=>{store.set('lnd.start',e.target.value);toast('Start page saved')};
+  $('#lr').onclick=()=>{favs=favDefault.slice();urlOver={};custom=[];saveLinks();toast('Links and favorites reset')};
+  $('#sm').checked=calm;$('#sm').onchange=e=>{calm=e.target.checked;store.set('lnd.calm',calm)};
+  const c=cfg();$('#mt').value=c.tenant;$('#mc').value=c.client;$('#mu').value=c.site;$('#ml').value=c.list;$('#mk').value=c.cat;
+  $('#ms').textContent=acct?`Signed in as ${acct.name||acct.username}`:'Not connected';$('#mso').hidden=!acct;
+  $('#msv').onclick=async()=>{store.set('lnd.m365',{tenant:$('#mt').value.trim(),client:$('#mc').value.trim(),site:$('#mu').value.trim(),list:$('#ml').value.trim(),cat:$('#mk').value.trim()});msalApp=null;try{await signIn()}catch(e){toast('Sign in did not complete')}};
+  $('#mso').onclick=()=>signOut().catch(()=>toast('Sign out did not complete'))}
+ if(id==='resources')$('#dq').oninput=e=>{const q=e.target.value.toLowerCase();$('#dt').innerHTML=docRows(docs.filter(d=>d.t.toLowerCase().includes(q)))};
+ if(id==='requests')document.querySelectorAll('[data-tq]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tq]').forEach(x=>x.classList.toggle('on',x===b));$('#tqb').innerHTML=tqRows(b.dataset.tq)});
+ };
+ if(first||calm){first=false;swap()}else{v.classList.add('out');setTimeout(swap,200)}
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pending]');if(a){e.preventDefault();toast('This link has no address yet. Use the pencil in Quick Access to add it.')}});
+$('#q').addEventListener('input',e=>{hubQ=e.target.value;if(location.hash==='#quick-access')drawHub()});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){hubQ=e.target.value;hubCat='';location.hash==='#quick-access'?show():location.hash='quick-access'}});
+addEventListener('hashchange',show);
+const small=matchMedia('(max-width: 860px)');
+const setClosed=c=>{$('.app').classList.toggle('closed',c);$('#mb').setAttribute('aria-expanded',!c);store.set('lnd.closed',c)};
+setClosed(store.get('lnd.closed',false));
+$('#mb').onclick=()=>{if(small.matches){const o=$('.app').classList.toggle('mopen');$('#mb').setAttribute('aria-expanded',o)}else setClosed(!$('.app').classList.contains('closed'))};
+document.querySelector('.logo').addEventListener('click',()=>{if(location.hash==='#home'||!location.hash)window.scrollTo({top:0,behavior:'smooth'})});
+
+// Microsoft 365: MSAL sign-in and Microsoft Graph
+const cfg=()=>Object.assign({tenant:'',client:'',site:'',list:'Courses',cat:'Training'},store.get('lnd.m365',{}));
+const SCOPES=['User.Read','Calendars.Read','Sites.Read.All','Files.Read.All'];
+let msalApp=null,acct=null,live={};
+function loadMsal(){return window.msal?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@azure/msal-browser@2.38.3/lib/msal-browser.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+async function initMsal(){const c=cfg();if(!c.tenant||!c.client)return false;await loadMsal();
+ msalApp=new msal.PublicClientApplication({auth:{clientId:c.client,authority:'https://login.microsoftonline.com/'+c.tenant,redirectUri:location.origin+location.pathname},cache:{cacheLocation:'localStorage'}});
+ await msalApp.handleRedirectPromise();acct=msalApp.getAllAccounts()[0]||null;return true}
+async function token(){try{return (await msalApp.acquireTokenSilent({scopes:SCOPES,account:acct})).accessToken}catch(e){return (await msalApp.acquireTokenPopup({scopes:SCOPES,account:acct})).accessToken}}
+async function graph(path){const r=await fetch('https://graph.microsoft.com/v1.0'+path,{headers:{Authorization:'Bearer '+await token(),Prefer:`outlook.timezone="${Intl.DateTimeFormat().resolvedOptions().timeZone}"`}});if(!r.ok)throw new Error(r.status+' '+path);return r.json()}
+async function signIn(){if(!msalApp&&!await initMsal()){location.hash='settings';toast('Add the Microsoft 365 details in Settings first');return}
+ const r=await msalApp.loginPopup({scopes:SCOPES});acct=r.account;await syncLive()}
+async function signOut(){if(msalApp&&acct)await msalApp.logoutPopup({account:acct});acct=null;live={};setSrc();drawUser();toast('Signed out');show()}
+function setSrc(t){const on=!!acct;$('#src').innerHTML=`<span class="dot" style="background:${on?'var(--teal)':'#cfc4dc'}"></span>${esc(t||(on?'Connected to Microsoft 365':'Microsoft 365 not connected'))}<br>${on?esc(acct.name||acct.username):'Showing sample data'}`}
+function drawUser(){const b=$('#ub');if(acct){const n=acct.name||acct.username||'';b.innerHTML=`<span class="ini">${esc(n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase())}</span>`;b.title=n;b.setAttribute('aria-label','Account: '+n)}}
+const swapIn=(arr,v)=>{if(v&&v.length)arr.splice(0,arr.length,...v)};
+async function syncLive(){drawUser();if(!acct)return;setSrc('Loading from Microsoft 365');const c=cfg(),out={};
+ try{const now=new Date(),end=new Date(now.getTime()+90*864e5);
+  const ev=await graph(`/me/calendarView?startDateTime=${now.toISOString()}&endDateTime=${end.toISOString()}&$top=100&$orderby=start/dateTime&$select=subject,start,location,categories,onlineMeeting`);
+  out.sessions=ev.value.filter(e=>!c.cat||(e.categories||[]).includes(c.cat)).map(e=>({d:e.start.dateTime.slice(0,10),t:e.subject||'',w:e.location?.displayName||'Microsoft Teams',s:'',j:e.onlineMeeting?.joinUrl||''}))}
+ catch(e){console.warn(e);toast('Could not read your Outlook calendar')}
+ if(c.site){try{const u=new URL(c.site),site=await graph(`/sites/${u.hostname}:${u.pathname.replace(/\/$/,'')}`);
+   const files=await graph(`/sites/${site.id}/drive/root/children?$top=200`);
+   out.docs=files.value.map(f=>({t:f.name,k:f.folder?'Folder':(f.name.includes('.')?f.name.split('.').pop().toUpperCase():'File'),u:new Date(f.lastModifiedDateTime).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),o:f.lastModifiedBy?.user?.displayName||'',url:f.webUrl}));
+   if(c.list){const it=await graph(`/sites/${site.id}/lists/${encodeURIComponent(c.list)}/items?expand=fields&$top=500`);
+    out.courses=it.value.map(i=>({t:i.fields.Title||'',c:i.fields.Category||'',f:i.fields.Format||'',h:i.fields.Duration||'',o:i.fields.Owner||''}))}}
+  catch(e){console.warn(e);toast('Could not read the SharePoint site')}}
+ swapIn(sessions,out.sessions);swapIn(docs,out.docs);swapIn(courses,out.courses);
+ live={sessions:!!out.sessions,docs:!!(out.docs&&out.docs.length),courses:!!(out.courses&&out.courses.length)};
+ setSrc();show()}
+$('#ub').onclick=()=>{acct?location.hash='settings':signIn().catch(()=>toast('Sign in did not complete'))};
+nav();show();
+initMsal().then(ok=>{if(ok&&acct)syncLive()}).catch(e=>console.warn(e));
+}
+</script>
+</body>
+</html>
