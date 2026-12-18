@@ -24,7 +24,7 @@ p{margin:0 0 12px;max-width:68ch}
 a{color:var(--acc)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100% - 64px);transition:grid-template-columns .3s cubic-bezier(.2,.7,.2,1)}
+.app{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:calc(100% - 64px);transition:grid-template-columns .3s cubic-bezier(.2,.7,.2,1)}
 .app.closed{grid-template-columns:0 minmax(0,1fr)}.app.closed aside{padding-inline:0;visibility:hidden}
 .bar{position:sticky;top:0;z-index:20;height:64px;background:var(--side);color:#fff;display:flex;align-items:center;gap:16px;padding:0 clamp(10px,2vw,24px)}
 .ib,.tnav a{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#cfc4dc;border-radius:2px;cursor:pointer;position:relative;transition:background .2s,color .2s;flex:none}
@@ -40,8 +40,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .tnav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
 .tnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
 .tnav a[aria-current=page]::after{transform:scaleX(1)}
-aside{background:var(--side);color:#fff;padding:20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);transition:padding .3s,visibility .3s;display:flex;flex-direction:column;gap:28px}
-#nav{display:flex;flex-direction:column;gap:2px;min-width:200px}
+aside{background:var(--side);color:#fff;padding:20px 16px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);transition:padding .3s,visibility .3s;display:flex;flex-direction:column;gap:28px}
+#nav{display:flex;flex-direction:column;gap:2px;min-width:148px}
 #nav a{display:block;padding:10px 12px;color:#fff;white-space:nowrap;text-decoration:none;border-left:2px solid transparent;min-height:44px}
 #nav a:hover{background:rgba(255,255,255,.07)}
 #nav a[aria-current=page]{font-weight:600;background:rgba(255,255,255,.1)}
@@ -462,8 +462,8 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 .tk{border-top:0}.tk b{color:var(--head)}
 @media(max-width:860px){.lf.show{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
-.app,.app.closed{grid-template-columns:0 100vw;overflow-x:clip}.app.mopen{grid-template-columns:240px 100vw}
-.app aside,.app.closed aside{padding-inline:0;visibility:hidden}.app.mopen aside{padding-inline:20px;visibility:visible}.ttl{display:none}
+.app,.app.closed{grid-template-columns:0 100vw;overflow-x:clip}.app.mopen{grid-template-columns:180px 100vw}
+.app aside,.app.closed aside{padding-inline:0;visibility:hidden}.app.mopen aside{padding-inline:16px;visibility:visible}.ttl{display:none}
 .set>div{grid-template-columns:minmax(0,1fr);gap:12px}
 #qf.show{grid-template-columns:minmax(0,1fr)}
 .flow{grid-template-columns:minmax(0,1fr);gap:0}
@@ -473,6 +473,155 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 }
 @media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar input{display:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+.tsw{gap:10px;padding:0 16px 0 14px;margin-right:8px;text-align:left}
+.tsw[hidden]{display:none}
+.tsw svg{color:var(--acc2);flex:none}
+.tsw-t{display:flex;flex-direction:column;line-height:1.15}
+.tsw-t small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tsw-w{display:block;height:1.3em;overflow:hidden}
+.tsw-s{display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tsw-s b{display:block;height:1.3em;line-height:1.3em;font-weight:600;transition:opacity .3s}
+.tsw[data-t=classic] b:last-child,.tsw[data-t=editorial] b:first-child{opacity:0}
+.tsw[data-t=editorial] .tsw-s{transform:translateY(-1.3em)}
+.tsw[data-t=editorial] svg{transform:rotate(180deg)}
+.tsw svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.tsw-s,.tsw-s b,.tsw svg{transition:none}}
+.rpanel .agr input.pct{text-align:right}
+.rhd>div:first-child{flex:1 1 380px;min-width:0}
+.rhd .rxb{flex:none}
+@media (min-width:1180px){.rhd .lead{max-width:50ch}}
+
+@media (min-width:700px){.rpanel .agr{grid-template-columns:minmax(120px,1fr) 84px 72px 112px 24px;gap:6px}}
+
+/* Dropdowns follow the active theme instead of the browser defaults. */
+select{-webkit-appearance:none;appearance:none;cursor:pointer;color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:2px;padding-right:30px!important;
+ background-image:linear-gradient(45deg,transparent 42%,var(--acc2) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--acc2) 42% 58%,transparent 58%)!important;
+ background-size:6px 6px!important;background-position:right 17px center,right 11px center!important;background-repeat:no-repeat!important;transition:border-color .2s,box-shadow .2s}
+select:hover{border-color:var(--acc2)}
+select:focus-visible{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 20%,transparent)}
+select:disabled{opacity:.55;cursor:default}
+@supports (appearance:base-select){
+ select,::picker(select){appearance:base-select}
+ select{display:inline-flex;align-items:center}
+ .rform select,.set select,.lg-form select,.rq select{display:flex}
+ select{background-image:none!important;padding-right:12px!important;gap:10px}
+ select::picker-icon{content:"";flex:none;margin-left:auto;width:6px;height:6px;border:solid var(--acc2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+ select:open::picker-icon{transform:translateY(1px) rotate(-135deg)}
+ ::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px rgba(20,10,30,.18);max-height:min(320px,60vh)}
+ select option{padding:8px 12px;border-radius:2px;font-size:15px;color:var(--ink);background:transparent;cursor:pointer}
+ select option::checkmark{display:none}
+ select option:hover,select option:focus-visible{outline:none;background:var(--hov);color:var(--head)}
+ select option:checked{background:var(--hov);color:var(--head);font-weight:600;box-shadow:inset 2px 0 0 var(--teal)}
+}
+
+@media (min-width:1180px){.rpanel[data-g=Keys]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px}}
+
+.rform .fsub{margin:-4px 0 4px;font-size:13px;color:var(--mute);line-height:1.4}
+.rpanel[data-g=Keys] legend{min-height:41px;box-sizing:border-box}
+
+.agh{font-size:12px;color:var(--mute);margin-bottom:-2px}
+.agh span:nth-child(2),.agh span:nth-child(3){text-align:right;padding-right:8px}
+.agh span:first-child,.agh span:nth-child(4){padding-left:9px}
+@media (max-width:699px){.agh{display:none}}
+
+/* Selects keep their text on one line */
+select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Report pages on laptop screens (14 inch, 1280 to 1600 wide, short height) */
+@media (max-width:1600px),(max-height:900px){
+ .rhd{margin-bottom:12px;align-items:center}
+ .rhd h1{margin:2px 0 4px;font-size:clamp(26px,2.4vw,32px)}
+ .rhd .lead{font-size:15px}
+ .rform input,.rform select{padding-top:7px;padding-bottom:7px}
+ .rform label{gap:3px}
+ .rpanel{gap:18px 28px}
+ .rtabs{margin-bottom:14px}
+ .xbtn{min-height:42px;padding:0 14px}
+}
+@media (max-height:900px){main:has(.rhd){padding-top:24px}}
+
+/* Training report setup: one compact row of fields above the agents */
+.rpanel[data-g=Setup]:has(.fs-rep){display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 20px}
+.rpanel[data-g=Setup] .fs-rep,.rpanel[data-g=Setup] .fs-prog{flex:none;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.rpanel[data-g=Setup] .fs-rep>legend,.rpanel[data-g=Setup] .fs-prog>legend{flex:0 0 100%}
+.rpanel[data-g=Setup] .fs-rep .g2,.rpanel[data-g=Setup] .fs-prog .gp{display:contents}
+.rpanel[data-g=Setup] .fs-rep label,.rpanel[data-g=Setup] .fs-prog label{flex:none}
+.rpanel[data-g=Setup] .fs-rep :is(input,select),.rpanel[data-g=Setup] .fs-prog :is(input,select){font-size:14px}
+.rpanel[data-g=Setup] :is(.fs-rep,.fs-prog) select{padding-left:9px;padding-right:9px!important;gap:6px}
+.rpanel[data-g=Setup] label:has([data-r=teamId]){width:190px}
+.rpanel[data-g=Setup] label:has([data-r=kind]){width:258px}
+.rpanel[data-g=Setup] label:has([data-r=date]){width:134px}
+.rpanel[data-g=Setup] label:has([data-r=trainer]){width:120px}
+.rpanel[data-g=Setup] label:has([data-r=tw]),.rpanel[data-g=Setup] label:has([data-r=nw]){width:62px}
+.rpanel[data-g=Setup] label:has([data-r=cur]){width:134px}
+.rform legend .lgs{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--mute);margin-left:4px}
+.rform legend:has(.lgs){justify-content:flex-start}
+.rpanel[data-g=Setup]:has(.fs-rep) fieldset:has(#rag){flex:0 1 760px;min-width:0}
+@media (max-width:699px){.rpanel[data-g=Setup] .fs-rep,.rpanel[data-g=Setup] .fs-prog{flex:1 1 100%}.rpanel[data-g=Setup] .fs-rep label,.rpanel[data-g=Setup] .fs-prog label{flex:1 1 140px;width:auto!important}}
+
+/* Training report: single view. Report and progress on top, agents with indicators beside, highlights below. */
+.rpanel[data-g=Setup] .fs-rep{order:1}
+.rpanel[data-g=Setup] .fs-rep.col{flex:1 1 100%;min-width:0}
+.rpanel[data-g=Setup] .fs-prog{order:2}
+.rpanel[data-g=Setup]:has(.fs-rep) fieldset:has(#rag){order:3;flex:1 1 540px;min-width:0}
+.rpanel[data-g=Setup] .kind{order:4;flex:0 1 430px;min-width:300px}
+.rpanel[data-g=Setup] .khl{order:5;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px}
+.rpanel[data-g=Setup] .khl>legend,.rpanel[data-g=Setup] .khl>.fsub{grid-column:1/-1}
+.rpanel[data-g=Setup] .khl>div{display:contents}
+.rpanel[data-g=Setup] .khl label:has([data-r=hNotes]){grid-column:span 2}
+.rpanel[data-g=Setup] .kind .g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rpanel[data-g=Setup] .kind :is(input,select){font-size:14px}
+.rpanel[data-g=Setup]:has(.fs-rep) legend{height:36px;min-height:0;box-sizing:border-box;align-items:center;padding-bottom:6px}
+.rpanel[data-g=Setup]:has(.fs-rep) legend .lnk{line-height:1.2;padding-block:0;min-height:0}
+.rcol{height:22px!important;width:22px!important}
+.rpanel[data-g=Setup] .fs-prog[hidden]{display:none}
+.rpanel[data-g=Setup]:has(.fs-rep) .fsub{display:none}
+/* Collapsible report */
+.rcol{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:6px;padding:0;color:var(--acc2)}
+.rcol svg{transition:transform .25s}
+.fs-rep.col .rcol svg{transform:rotate(-90deg)}
+.fs-rep>legend:has(.rcol){justify-content:flex-start}
+.fs-rep .rsum{display:none}
+.fs-rep.col>label,.fs-rep.col>.g2,.fs-rep.col .g2>label{display:none!important}
+.fs-rep.col .rsum{display:block;margin:0;max-width:100%;padding:9px 0;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-rep .rsum i{font-style:normal;color:var(--mute);margin:0 8px}
+@media (prefers-reduced-motion:reduce){.rcol svg{transition:none}}
+
+/* Laptop screens: a little less side padding around the page */
+@media (max-width:1600px){main{padding-inline:32px}}
+
+/* Agents: add and remove from the header */
+fieldset:has(#rag)>legend{justify-content:space-between}
+.agt{display:inline-flex;gap:2px;text-transform:none;letter-spacing:0}
+.agb{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--acc2);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.agb:hover{background:var(--hov);color:var(--head)}
+.agb:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.agb[aria-disabled=true]{opacity:.4;cursor:default}
+.agb[aria-disabled=true]:hover{background:transparent;color:var(--acc2)}
+@media (min-width:700px){.rpanel .agr{grid-template-columns:minmax(120px,1fr) 84px 72px 112px!important}}
+
+/* Softer, website-like form look (less spreadsheet) */
+.rform :is(input,select,textarea){border-radius:8px;border-color:transparent;background-color:color-mix(in srgb,var(--hov) 75%,var(--bg))}
+.rform :is(input,select,textarea):hover{border-color:var(--line)}
+.rform :is(input,select,textarea):focus,.rform select:focus-visible{border-color:var(--teal);background-color:var(--bg)}
+.rform legend{border-bottom:0;padding-bottom:2px;margin-bottom:2px}
+.rform .agb,.rform .rcol{border-radius:8px}
+/* Agent rows read as one rounded row each */
+.rpanel .agr:not(.agh){background:color-mix(in srgb,var(--hov) 75%,var(--bg));border-radius:10px;padding:3px;gap:2px!important;transition:box-shadow .2s,background .2s}
+.rpanel .agr:not(.agh) :is(input,select){background-color:transparent;border-color:transparent;border-radius:7px}
+.rpanel .agr:not(.agh) :is(input,select):hover{background-color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.rpanel .agr:not(.agh) :is(input,select):focus{background-color:var(--bg);border-color:transparent;box-shadow:none}
+.rpanel .agr:not(.agh) input+input,.rpanel .agr:not(.agh) input+select{position:relative}
+.rpanel .agr.sel{box-shadow:0 0 0 1.5px var(--teal);background:var(--bg)}
+.rpanel .ag{gap:6px}
+.rpanel .agh{padding-inline:3px}
+.rpanel .agr:not(.agh) :is(input,select){height:30px}
+.rpanel .agr:not(.agh){padding:2px}
+
+/* Field height follows the text: equal space above and below */
+.rform :is(input:not([type=checkbox]):not([type=radio]),select){min-height:0!important;height:32px;padding-top:0!important;padding-bottom:0!important;line-height:normal}
+.rform select{align-items:center}
+@media (min-width:1601px) and (min-height:901px){.rform :is(input:not([type=checkbox]):not([type=radio]),select){height:36px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -754,9 +903,9 @@ function bindSlides(){const sl=$('.sl'),st=$('#st');if(!sl)return;const n=ANN.le
  function restart(){clearInterval(annT);if(calm||n<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   annT=setInterval(()=>{if(!document.body.contains(st)){clearInterval(annT);return}if(!hold)go(annI+1)},7000)}
  restart()}
-const rptPage=(title,lead)=>`<div class="rhd"><div><a class="lnk back" href="#toolkit">${IC.l} Trainer Toolkit</a><h1>${title}</h1>
- <p class="lead">${lead}</p></div>
- <div class="rxb"><button class="xbtn" type="button" id="rx-pdf">${IC.doc}Report</button><button class="xbtn" type="button" id="rx-ppt">${IC.ppt}PowerPoint</button><button class="xbtn" type="button" id="rx-xls">${IC.dl}Excel</button></div></div>
+const rptPage=(title,lead,tpl)=>`<div class="rhd"><div><a class="lnk back" href="#toolkit">${IC.l} Trainer Toolkit</a><h1>${title}</h1>${lead?`
+ <p class="lead">${lead}</p>`:''}</div>
+ <div class="rxb">${tpl?`<button class="xbtn tsw" type="button" id="rtpl" data-t="classic" aria-label="Template: Classic. Switch to Editorial" title="Classic: one slide, 4:3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 4 7l3 3M4 7h12a4 4 0 0 1 4 4M17 20l3-3-3-3M20 17H8a4 4 0 0 1-4-4"/></svg><span class="tsw-t"><small>Template</small><span class="tsw-w"><span class="tsw-s"><b>Classic</b><b>Editorial</b></span></span></span></button>`:''}<button class="xbtn" type="button" id="rx-pdf">${IC.doc}Report</button><button class="xbtn" type="button" id="rx-ppt">${IC.ppt}PowerPoint</button><button class="xbtn" type="button" id="rx-xls">${IC.dl}Excel</button></div></div>
  <div class="rgrid"><form id="rform" class="rform" novalidate></form>
  <div class="rside"><div class="rtools"><span>Preview</span><span><button class="lnk" type="button" id="rsample">Load sample</button><button class="lnk" type="button" id="rclear">Clear</button><button class="lnk" type="button" id="rfull" aria-pressed="false">${IC.expand} Full screen</button></span></div><div class="rpw"><div id="rpv" class="rpv"></div></div></div></div>`;
 const render={
@@ -825,7 +974,7 @@ resources:()=>`
  <p class="lead">Policies, guides and formats from the L&amp;D document library.</p>
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
-report:()=>rptPage('Training report','Pick a template and fill in the form. The preview updates as you type. The report stays while the toolbox is open, so export it before you close it.'),
+report:()=>rptPage('Training report','',1),
 attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. Your sheet is kept on this computer, and Save to history files it with the others.'),
 settings:()=>`
  <h1>Settings</h1>
@@ -1103,19 +1252,25 @@ function rptNew(){const me=store.get('tb.me',{});const d=new Date();
   kp1:'',kp1l:'Satisfaction',kp2:'',kp2l:'Assessments',kp3:'',kp3l:'QA Nesting',top:'',grad:'',attr:'',
   agents:[{n:'',t:'',q:'',s:'Production'},{n:'',t:'',q:'',s:'Production'},{n:'',t:'',q:'',s:'Production'}],
   hTop:'',hImp:'',hNotes:''}}
-function rptSample(){const tm=rptTeam(RPT?RPT.teamId:''),b=tm.brand,k=RPT?RPT.kind:'training';return {...rptNew(),...wsSample(),kind:k,sub:RPT_KINDS[k],tpl:RPT?RPT.tpl:'classic',teamId:tm.id,brand:b,team:tm.name,trainer:store.get('tb.me',{}).n||'Trainer name',kp1:'5',kp2:'93.33',kp3:'94.2%',top:'Sample Agent 6',grad:'100%',attr:'0%',
- agents:[['Sample Agent 1','93.75%','89%'],['Sample Agent 2','91%','91%'],['Sample Agent 3','97.67%','90%'],['Sample Agent 4','93%','97%'],['Sample Agent 5','91.33%','90%'],['Sample Agent 6','97%','89%']].map(a=>({n:a[0],t:a[1],q:a[2],s:'Production'})),
- hTop:'Sample Agent 6, reached a 98% average QA.',hImp:'Sample Agent 1 and Sample Agent 5.',
+const SAMPLE_NAMES=['Ana Morales','Diego Ramirez','Sofia Castillo','Luis Herrera','Valeria Mendoza','Carlos Rivas'];
+function rptSample(){const tm=rptTeam(RPT?RPT.teamId:''),b=tm.brand,k=RPT?RPT.kind:'training';return {...rptNew(),...wsSample(),kind:k,sub:RPT_KINDS[k],tpl:RPT?RPT.tpl:'classic',teamId:tm.id,brand:b,team:tm.name,trainer:store.get('tb.me',{}).n||'Trainer name',kp1:'5',kp2:'93.3',kp3:'94.2%',top:SAMPLE_NAMES[3],grad:'100%',attr:'0%',
+ agents:[['93.8%','89%'],['91%','91%'],['97.7%','90%'],['93%','97%'],['91.3%','90%'],['97%','89%']].map((a,i)=>[SAMPLE_NAMES[i],...a]).map(a=>({n:a[0],t:a[1],q:a[2],s:'Production'})),
+ hTop:SAMPLE_NAMES[3]+' reached a 97% average QA.',hImp:SAMPLE_NAMES[0]+' and '+SAMPLE_NAMES[4]+'.',
  hNotes:'A recurring trend across the group is that agents ask peers or nearby colleagues before using the designated SMEs or the Support Chat.\nAgents have been reminded to use the established support channels, SMEs and Support Chat first, to keep support consistent, accurate and scalable.'}}
 const rptWeeks=r=>[...Array(+r.tw||0)].map((_,i)=>({p:'t',i:i+1,id:'t'+(i+1)})).concat([...Array(+r.nw||0)].map((_,i)=>({p:'n',i:i+1,id:'n'+(i+1)})));
 function rptState(r,w){const ws=rptWeeks(r);if(r.cur==='done')return 'done';const c=ws.findIndex(x=>x.id===r.cur),k=ws.findIndex(x=>x.id===w.id);return c<0?'idle':k<c?'done':k===c?'prog':'idle'}
 const num=v=>{const m=String(v||'').replace(',', '.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN};
-const fmtPct=v=>isNaN(v)?'':(Math.round(v*100)/100)+'%';
+const fmtPct=v=>isNaN(v)?'':(Math.round(v*10)/10)+'%';
+// Percent boxes: keep digits and one decimal place, never above 100.
+const pctTyping=v=>{let s=String(v).replace(',','.').replace(/[^\d.]/g,'');const d=s.indexOf('.');if(d>-1)s=s.slice(0,d+1)+s.slice(d+1).replace(/\./g,'').slice(0,1);s=s.replace(/^0+(?=\d)/,'');if(parseFloat(s)>100)s='100';return s};
+const decTyping=v=>{let s=String(v).replace(',','.').replace(/[^\d.]/g,'');const d=s.indexOf('.');if(d>-1)s=s.slice(0,d+1)+s.slice(d+1).replace(/\./g,'').slice(0,1);return s.replace(/^0+(?=\d)/,'')};
+const decFmt=v=>{const s=decTyping(v);return s===''||s==='.'?'':String(Math.round(parseFloat(s)*10)/10)};
+const pctFmt=v=>{const s=pctTyping(v);if(s===''||s==='.')return '';return (Math.round(Math.min(100,parseFloat(s))*10)/10)+'%'};
 function rptCalc(r){const a=r.agents.filter(x=>x.n.trim());if(!a.length)return null;
  const avg=k=>{const v=a.map(x=>num(x[k])).filter(x=>!isNaN(x));return v.length?v.reduce((p,c)=>p+c,0)/v.length:NaN};
  const best=a.filter(x=>!isNaN(num(x.q))).sort((x,y)=>num(y.q)-num(x.q))[0];
  const att=a.filter(x=>x.s==='Attrition').length,grad=a.filter(x=>x.s==='Production').length;
- return {kp2:String(Math.round(avg('t')*100)/100),kp3:fmtPct(avg('q')),top:best?best.n:'',grad:fmtPct(grad/a.length*100),attr:fmtPct(att/a.length*100)}}
+ return {kp2:String(Math.round(avg('t')*10)/10),kp3:fmtPct(avg('q')),top:best?best.n:'',grad:fmtPct(grad/a.length*100),attr:fmtPct(att/a.length*100)}}
 
 /* One layout, used for the preview, the PDF and the PowerPoint. Units are inches on a 10 x 7.5 slide. */
 function rptLayout(r){const C=rptCol(r),L=[],T=(x,y,w,h,t,o={})=>L.push({k:'text',x,y,w,h,t:String(t??''),...o}),R=(x,y,w,h,fill,o={})=>L.push({k:'rect',x,y,w,h,fill,...o});
@@ -1155,7 +1310,7 @@ const RPT_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAVIAAACeCAYAAABgiI
 function rptEditorial(r){const P1=[],P2=[],C=rptCol(r),INK='1E1A22',MU='77707F',SOFT=C.soft,RULE='E6E2EA';
  const T=(L,x,y,w,h,t,o={})=>L.push({k:'text',x,y,w,h,t:String(t??''),...o}),R=(L,x,y,w,h,fill,o={})=>L.push({k:'rect',x,y,w,h,fill,...o}),RT=(L,x,y,w,h,runs,o={})=>L.push({k:'rich',x,y,w,h,runs,...o});
  const ag=r.agents.filter(a=>a.n.trim()),n=ag.length,calc=rptCalc(r)||{},d=r.date?new Date(r.date+'T00:00'):new Date();
- const val=(v,c)=>String(v||c||'').trim(),pnum=v=>{const x=num(v);return isNaN(x)?'':String(Math.round(x*100)/100)};
+ const val=(v,c)=>String(v||c||'').trim(),pnum=v=>{const x=num(v);return isNaN(x)?'':String(Math.round(x*10)/10)};
  const ws=rptWeeks(r),cur=ws.find(w=>w.id===r.cur),stage=r.cur==='done'?'Training completed':cur?`${cur.p==='t'?'Theory':'Nesting'} week ${cur.i}`:'';
  const head=(L,kick,title)=>{R(L,0,0,1.25,.045,C.accent);R(L,1.25,0,9.75,.045,C.dark);
   if(r.brand==='invisalign')L.push({k:'img',x:.5,y:.42,w:.96,h:.23,src:RPT_LOGO_INV});else L.push({k:'img',x:.5,y:.34,w:.86,h:.4,src:RPT_LOGO});T(L,.5,.76,1.1,.16,'Training',{size:8,color:C.purple});
@@ -1293,8 +1448,8 @@ const ATT_COL={P:'12A150',L:'D98E04',A:'C0392B',E:'8F8A96'};
 function attNew(){const tm=rptTeam(RPT&&RPT.teamId||(store.get('tb.me',{}).lob==='invisalign'?'invisalign':'')),me=store.get('tb.me',{});
  return {kind:'attendance',teamId:tm.id,brand:tm.brand,team:tm.name,sub:'Attendance Tracking',aTitle:'New Hire Training',trainer:me.n||'',date:isoD(new Date()),aDays:5,aSkip:true,aNotes:'',
   aAgents:[{n:'',m:[]},{n:'',m:[]},{n:'',m:[]}]}}
-function attSample(){const s={...attNew(),trainer:store.get('tb.me',{}).n||'Trainer name',aNotes:'Sample Agent 3 was excused on day 2 for a medical appointment.\nLate arrivals were under 10 minutes.'};
- const g=['PPPPP','PPLPP','PEPPP','PPPAP','LPPPP','PPPPP'];s.aAgents=g.map((m,i)=>({n:'Sample Agent '+(i+1),m:m.split('')}));return s}
+function attSample(){const s={...attNew(),trainer:store.get('tb.me',{}).n||'Trainer name',aNotes:'Sofia Castillo was excused on day 2 for a medical appointment.\nLate arrivals were under 10 minutes.'};
+ const g=['PPPPP','PPLPP','PEPPP','PPPAP','LPPPP','PPPPP'];s.aAgents=g.map((m,i)=>({n:SAMPLE_NAMES[i]||'Agent '+(i+1),m:m.split('')}));return s}
 function attDates(r){const out=[];let d=new Date((r.date||isoD(new Date()))+'T00:00');const n=Math.max(1,Math.min(15,+r.aDays||1));
  while(out.length<n){if(!(r.aSkip&&(d.getDay()===0||d.getDay()===6)))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 function attStats(r){const n=attDates(r).length,ag=r.aAgents.filter(a=>a.n.trim()),c={P:0,L:0,A:0,E:0};
@@ -1434,33 +1589,38 @@ async function rptXLSX(){try{await loadLib('https://cdn.jsdelivr.net/npm/jszip@3
  z.file('xl/worksheets/sheet1.xml',sheet);z.file('xl/styles.xml',styles);
  try{saveBlob(await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),rptName(r,'xlsx'));toast('Excel downloaded')}catch(e){toast('Could not save the Excel file here. Open the file in Chrome or Edge')}}
 
-function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:''}>${l}<input data-r="${k}" value="${esc(r[k])}"${o.type?` type="${o.type}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.min!=null?` min="${o.min}" max="${o.max}"`:''}></label>`;
+function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:''}>${l}<input data-r="${k}" value="${esc(r[k])}"${o.ic?` class="${o.ic}" inputmode="decimal" maxlength="6"`:''}${o.type?` type="${o.type}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.min!=null?` min="${o.min}" max="${o.max}"`:''}></label>`;
  const ws=rptWeeks(r);
  if(r.kind==='attendance')return attFormHTML(r,f);
  const kindSel=`<label>Report type<select data-r="kind">${Object.entries(RPT_KINDS).map(([k,v])=>`<option value="${k}"${r.kind===k?' selected':''}>${v}</option>`).join('')}</select></label>`;
  if(r.kind==='workshop')return `<fieldset><legend>Report</legend><div class="g2">${teamSel(r)}${f('date','Workshop date',{type:'date'})}</div>${kindSel}</fieldset>`+wsFormHTML(r,f);
- return `<fieldset><legend>Template</legend><div class="tplc" role="radiogroup" aria-label="Template">${[['classic','Classic','One slide, 4:3'],['editorial','Editorial','Two pages, letter']].map(t=>`<label class="tplo${r.tpl===t[0]?' on':''}"><input type="radio" name="tpl" data-r="tpl" value="${t[0]}"${r.tpl===t[0]?' checked':''}><b>${t[1]}</b><small>${t[2]}</small></label>`).join('')}</div></fieldset>
- <fieldset><legend>Report</legend>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
- <fieldset><legend>Progress</legend><div class="g3 gp">${f('tw','Theory weeks',{type:'number',min:0,max:12})}${f('nw','Nesting weeks',{type:'number',min:0,max:8})}
+ const rsum=[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
+ return `<fieldset class="fs-rep${rCol?' col':''}"><legend>Report${rCol?'<span>&nbsp;and progress</span>':''} <button type="button" class="lnk rcol" id="rcol" aria-expanded="${!rCol}" aria-label="${rCol?'Show':'Hide'} report and progress details" title="${rCol?'Show':'Hide'} details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></legend><p class="rsum">${rsum}</p>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
+ <fieldset class="fs-prog"${rCol?' hidden':''}><legend>Weekly progress</legend><div class="g3 gp">${f('tw','Theory',{type:'number',min:0,max:12})}${f('nw','Nesting',{type:'number',min:0,max:8})}
   <label>Current week<select data-r="cur">${ws.map(w=>`<option value="${w.id}"${r.cur===w.id?' selected':''}>${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')}<option value="done"${r.cur==='done'?' selected':''}>All completed</option></select></label></div></fieldset>
- <fieldset><legend>Key indicators <button type="button" class="lnk" id="rcalc" title="Fill KP2, KP3, top performer, graduation and attrition from the agents table">Calculate from agents</button></legend>
-  <div class="g3">${f('kp1','KP1',{ph:'5'})}${f('kp2','KP2',{ph:'93.33'})}${f('kp3','KP3',{ph:'94.2%'})}${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}${f('top','Top performer')}${f('grad','Graduation rate',{ph:'100%'})}${f('attr','Attrition',{ph:'0%'})}</div></fieldset>
- <fieldset><legend>Agents</legend><div class="ag" id="rag">${r.agents.map((a,i)=>`<div class="agr"><input data-a="${i}" data-k="n" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"><input data-a="${i}" data-k="t" value="${esc(a.t)}" placeholder="Theory %" aria-label="Agent ${i+1} theory average"><input data-a="${i}" data-k="q" value="${esc(a.q)}" placeholder="QA %" aria-label="Agent ${i+1} QA average"><select data-a="${i}" data-k="s" aria-label="Agent ${i+1} status">${RPT_STATUS.map(s=>`<option${a.s===s?' selected':''}>${s}</option>`).join('')}</select><button type="button" class="lnk ic" data-ax="${i}" aria-label="Remove agent ${i+1}" title="Remove">${IC.x}</button></div>`).join('')}</div>
-  <button type="button" class="lnk" id="radd">${IC.plus} Add agent</button></fieldset>
- <fieldset><legend>Key highlights</legend>${f('hTop','Top performer note')}${f('hImp','Most improved / needs support')}<label>General notices<textarea data-r="hNotes" rows="4" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</fieldset>`}
-let RPTS={},rTab={};
+ <fieldset class="kind"><legend>Indicators <button type="button" class="lnk" id="rcalc" title="Fill KP2, KP3, top performer, graduation and attrition from the agents table">Calculate from agents</button></legend><p class="fsub">The numbers in the KPI cards at the top of the report.</p>
+  <div class="g3">${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}${f('kp1','KP1',{ph:'5',ic:'dec1'})}${f('kp2','KP2',{ph:'93.3',ic:'dec1'})}${f('kp3','KP3',{ph:'94.2%',ic:'pct'})}<label>Top performer<select data-r="top">${topOpts(r)}</select></label>${f('grad','Graduation rate',{ph:'100%',ic:'pct'})}${f('attr','Attrition',{ph:'0%',ic:'pct'})}</div></fieldset>
+ <fieldset><legend>Agents<span class="agt"><button type="button" class="agb" id="radd" aria-label="Add agent" title="Add agent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="agb" id="rdel" aria-label="Remove selected agent" title="${rSel!=null&&r.agents[rSel]?'Remove '+esc(r.agents[rSel].n.trim()||'agent '+(rSel+1)):'Select an agent to remove'}"${rSel!=null&&r.agents[rSel]?'':' aria-disabled="true"'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.5 11v5M13.5 11v5"/></svg></button></span></legend><div class="ag" id="rag"><div class="agr agh" aria-hidden="true"><span>Name</span><span>Theory</span><span>QA</span><span>Status</span></div>${r.agents.map((a,i)=>`<div class="agr${rSel===i?' sel':''}" data-row="${i}"><input data-a="${i}" data-k="n" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"><input class="pct" data-a="${i}" data-k="t" value="${esc(a.t)}" placeholder="Theory %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} theory average, percent"><input class="pct" data-a="${i}" data-k="q" value="${esc(a.q)}" placeholder="QA %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} QA average, percent"><select data-a="${i}" data-k="s" aria-label="Agent ${i+1} status">${RPT_STATUS.map(s=>`<option${a.s===s?' selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div>
+</fieldset>
+ <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="2">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="2">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="3" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
+const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boolean))];if(r.top&&!names.includes(r.top))names.unshift(r.top);
+ return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
+let rSel=null,RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
- const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();draw()};
+ const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
+ // Template switch: shows only the current template; click flips to the other one.
+ const sw=$('#rtpl'),syncTpl=()=>{if(!sw)return;const t=RPT.tpl==='editorial'?'editorial':'classic',o=t==='classic'?'Editorial':'Classic';sw.hidden=RPT.kind==='attendance'||RPT.kind==='workshop';sw.dataset.t=t;sw.setAttribute('aria-label',`Template: ${t==='classic'?'Classic':'Editorial'}. Switch to ${o}`);sw.title=t==='classic'?'Classic: one slide, 4:3':'Editorial: two pages, letter'};
+ if(sw)sw.onclick=()=>{RPT.tpl=RPT.tpl==='editorial'?'classic':'editorial';keep();full()};
  // Group the form into tabs across the top, so the preview gets the full width below.
  if(mode==='attendance'&&!$('#attsave')){const tl=$('.rtools>span:last-child');tl.insertAdjacentHTML('afterbegin','<span class="attst" id="attst" role="status"></span><button class="btn" type="button" id="attsave">Save to history</button>')}
  const refreshHist=()=>{const f=fm.querySelector('.ahf');if(f){const lg=f.querySelector('legend').outerHTML;f.innerHTML=lg+attHistHTML()}};
- const tabify=()=>{const SETUP=['Template','Report','Progress','Session','Workshop'],groups=[],by={};
-  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)?'Setup':name;
+ const tabify=()=>{const SETUP=['Report','Progress','Weekly progress','Agents','Session','Workshop'],KEYS=['Indicators','Highlights'],groups=[],by={},one=!!fm.querySelector('.fs-rep');
+  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)||(KEYS.includes(name)&&one)?'Setup':KEYS.includes(name)?'Keys':name;
    if(!by[g]){by[g]=document.createElement('div');by[g].className='rpanel';by[g].dataset.g=g;by[g].setAttribute('role','tabpanel');groups.push(g)}by[g].appendChild(fs)});
   if(!groups.includes(rTab[mode]))rTab[mode]=groups[0];
   const bar=document.createElement('div');bar.className='rtabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Report sections');
   bar.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" id="rt-${i}" data-tab="${esc(g)}" aria-controls="rp-${i}" aria-selected="${g===rTab[mode]}" tabindex="${g===rTab[mode]?0:-1}">${esc(g)}</button>`).join('');
-  fm.innerHTML='';fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
+  fm.innerHTML='';if(groups.length>1)fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
   const pick=g=>{rTab[mode]=g;bar.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});fm.querySelectorAll('.rpanel').forEach(pn=>pn.hidden=pn.dataset.g!==g)};
   bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.dataset.tab)};
   bar.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=groups.indexOf(rTab[mode]),n=groups[(i+(e.key==='ArrowRight'?1:groups.length-1))%groups.length];pick(n);bar.querySelector(`[data-tab="${n}"]`).focus()}};
@@ -1468,9 +1628,17 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
  fm.oninput=e=>{const t=e.target;if(t.id==='ahq'){attQ=t.value;const pos=t.selectionStart;refreshHist();const n=$('#ahq');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id==='ahfile'){if(e.type!=='change'||!t.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j.type!=='ld-toolbox-attendance'||!Array.isArray(j.items))throw 0;
     const h=attHist(),by=Object.fromEntries(h.map(x=>[x.id,x]));let n=0;j.items.forEach(x=>{if(!x||!x.id||!x.data)return;if(!by[x.id]||by[x.id].saved<x.saved){by[x.id]=x;n++}});
-    store.set('tb.attHist',Object.values(by).sort((a,b)=>b.saved-a.saved));refreshHist();toast(n?`Imported ${n} sheet${n>1?'s':''}`:'Everything in the backup was already here')}catch(_){toast('That file is not an attendance backup')}};fr.readAsText(t.files[0]);t.value='';return}if(RPT.kind==='attendance'){if(t.dataset.an!=null){RPT.aAgents[+t.dataset.an].n=t.value;draw();return}const k=t.dataset.r;if(['date','aDays','aSkip'].includes(k)){if(e.type!=='change'&&k!=='aSkip')return;RPT[k]=t.type==='checkbox'?t.checked:t.value;full();return}}if(t.dataset.r==='tpl'){if(RPT.tpl!==t.value){RPT.tpl=t.value;full()}return}if(t.dataset.r==='kind'){RPT.kind=t.value;RPT.sub=RPT_KINDS[t.value];full();return}if(t.dataset.w){RPT.wAct[+t.dataset.w][t.dataset.k]=t.value;draw();return}if(t.dataset.r==='teamId'){const tm=rptTeam(t.value);RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.team=tm.name;draw();return}if(t.dataset.r){RPT[t.dataset.r]=t.value;if(t.dataset.r==='tw'||t.dataset.r==='nw'){const ws=rptWeeks(RPT);if(!ws.some(w=>w.id===RPT.cur))RPT.cur=ws.length?ws[ws.length-1].id:'done';const sel=fm.querySelector('[data-r=cur]');const v=RPT.cur;sel.innerHTML=ws.map(w=>`<option value="${w.id}">${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')+'<option value="done">All completed</option>';sel.value=v}}
-  else if(t.dataset.a)RPT.agents[+t.dataset.a][t.dataset.k]=t.value;draw()};
+    store.set('tb.attHist',Object.values(by).sort((a,b)=>b.saved-a.saved));refreshHist();toast(n?`Imported ${n} sheet${n>1?'s':''}`:'Everything in the backup was already here')}catch(_){toast('That file is not an attendance backup')}};fr.readAsText(t.files[0]);t.value='';return}if(RPT.kind==='attendance'){if(t.dataset.an!=null){RPT.aAgents[+t.dataset.an].n=t.value;draw();return}const k=t.dataset.r;if(['date','aDays','aSkip'].includes(k)){if(e.type!=='change'&&k!=='aSkip')return;RPT[k]=t.type==='checkbox'?t.checked:t.value;full();return}}if(t.dataset.r==='tpl'){if(RPT.tpl!==t.value){RPT.tpl=t.value;full()}return}if(t.dataset.r==='kind'){RPT.kind=t.value;RPT.sub=RPT_KINDS[t.value];full();return}if(t.dataset.w){RPT.wAct[+t.dataset.w][t.dataset.k]=t.value;draw();return}if(t.dataset.r==='teamId'){const tm=rptTeam(t.value);RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.team=tm.name;draw();return}if(e.type==='input'&&t.classList&&(t.classList.contains('pct')||t.classList.contains('dec1'))){const c=(t.classList.contains('pct')?pctTyping:decTyping)(t.value);if(c!==t.value){const pos=Math.max(0,t.selectionStart-(t.value.length-c.length));t.value=c;t.setSelectionRange(pos,pos)}}
+  if(t.dataset.r){RPT[t.dataset.r]=t.value;if(t.dataset.r==='tw'||t.dataset.r==='nw'){const ws=rptWeeks(RPT);if(!ws.some(w=>w.id===RPT.cur))RPT.cur=ws.length?ws[ws.length-1].id:'done';const sel=fm.querySelector('[data-r=cur]');const v=RPT.cur;sel.innerHTML=ws.map(w=>`<option value="${w.id}">${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')+'<option value="done">All completed</option>';sel.value=v}}
+  else if(t.dataset.a){const a=RPT.agents[+t.dataset.a];if(t.dataset.k==='n'){const old=a.n.trim();if(old&&RPT.top===old&&!RPT.agents.some((x,j)=>j!==+t.dataset.a&&x.n.trim()===old))RPT.top=t.value.trim();}a[t.dataset.k]=t.value;if(t.dataset.k==='n'){const ts=fm.querySelector('[data-r=top]');if(ts)ts.innerHTML=topOpts(RPT)}}draw()};
  fm.onchange=fm.oninput;
+ // Percent boxes: 0 to 100, one decimal. The % is added on space, Tab, or leaving the box.
+ const isNum=t=>t.classList&&(t.classList.contains('pct')||t.classList.contains('dec1'));
+ const pctDone=t=>{const v=(t.classList.contains('pct')?pctFmt:decFmt)(t.value);if(v!==t.value){t.value=v;if(t.dataset.a!=null)RPT.agents[+t.dataset.a][t.dataset.k]=v;else RPT[t.dataset.r]=v;draw()}};
+ fm.addEventListener('focusout',e=>{if(isNum(e.target))pctDone(e.target)});
+ fm.addEventListener('focusin',e=>{const row=e.target.closest&&e.target.closest('[data-row]');if(!row)return;const i=+row.dataset.row;if(rSel===i)return;rSel=i;
+  fm.querySelectorAll('.agr.sel').forEach(x=>x.classList.remove('sel'));row.classList.add('sel');const d=$('#rdel');if(d){d.removeAttribute('aria-disabled');const n=RPT.agents[i].n.trim();d.title='Remove '+(n||'agent '+(i+1))}});
+ fm.addEventListener('keydown',e=>{const t=e.target;if(!isNum(t))return;if(e.key===' '){e.preventDefault();pctDone(t)}else if(e.key==='Enter')pctDone(t)});
  fm.onclick=e=>{
   const ho=e.target.closest('[data-ho]'),hx=e.target.closest('[data-hx]'),hd=e.target.closest('[data-hd]');
   if(ho||hx){const id=ho?ho.dataset.ho:hx.dataset.hx.split(':')[1],rec=attHist().find(x=>x.id===id);if(!rec)return;
@@ -1488,8 +1656,11 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
   if(e.target.closest('#aall')){const n=attDates(RPT).length;RPT.aAgents.forEach(a=>{for(let j=0;j<n;j++)if(!a.m[j])a.m[j]='P'});full();toast('Empty days marked as present');return}
   const wx=e.target.closest('[data-wx]');if(wx){RPT.wAct.splice(+wx.dataset.wx,1);if(!RPT.wAct.length)RPT.wAct.push({a:'',d:'',dep:''});full();return}
   if(e.target.closest('#wadd')){RPT.wAct.push({a:'',d:'',dep:''});full();const l=fm.querySelectorAll('[data-k=a][data-w]');l[l.length-1].focus();return}
-  const x=e.target.closest('[data-ax]');if(x){RPT.agents.splice(+x.dataset.ax,1);if(!RPT.agents.length)RPT.agents.push({n:'',t:'',q:'',s:'Production'});full();return}
-  if(e.target.closest('#radd')){RPT.agents.push({n:'',t:'',q:'',s:'Production'});full();const l=fm.querySelectorAll('[data-k=n]');l[l.length-1].focus();return}
+  if(e.target.closest('#rdel')){if(rSel==null||!RPT.agents[rSel]){toast('Click an agent first, then the trash');return}
+   const gone=RPT.agents[rSel].n.trim();RPT.agents.splice(rSel,1);if(!RPT.agents.length)RPT.agents.push({n:'',t:'',q:'',s:'Production'});
+   if(gone&&RPT.top===gone&&!RPT.agents.some(x=>x.n.trim()===gone))RPT.top='';rSel=null;keep();full();toast(gone?'Removed '+gone:'Agent removed');return}
+  if(e.target.closest('#radd')){RPT.agents.push({n:'',t:'',q:'',s:'Production'});rSel=RPT.agents.length-1;keep();full();const l=fm.querySelectorAll('[data-k=n]');l[l.length-1].focus();return}
+  if(e.target.closest('#rcol')){rCol=!rCol;store.set('tb.rptCol',rCol);full();const b=$('#rcol');if(b)b.focus();return}
   if(e.target.closest('#rcalc')){const c=rptCalc(RPT);if(!c){toast('Add agents with scores first');return}Object.assign(RPT,c);full();toast('Indicators calculated from the agents table')}};
  $('#rx-pdf').onclick=rptPDF;$('#rx-ppt').onclick=rptPPTX;$('#rx-xls').onclick=rptXLSX;
  const fs=on=>{const sd=$('.rside'),b=$('#rfull');sd.classList.toggle('full',on);document.body.classList.toggle('rfull',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?' Exit full screen':' Full screen';document.body.classList.toggle('locked',on);fit()};
