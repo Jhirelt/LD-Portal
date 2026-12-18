@@ -875,11 +875,6 @@ const tagFor=s=>/Approved|Completed|Open|seats/.test(s)?'ok':/Pending|Full/.test
 const note=k=>live[k]?'<p class="note">Live from Microsoft 365.</p>':'<p class="note">Sample content. This will load from SharePoint.</p>';
 
 const hour=new Date().getHours(),greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
-const toolkit=[
- ['Training report templates','Fill in a report on the web and export it as a PDF, a PowerPoint slide or an Excel sheet.'],
- ['Training reports','A view of the reports submitted by each trainer, by period and by team.'],
- ['Attendance tracking','Mark attendance per session day and export it as a PDF, a PowerPoint slide or an Excel sheet.'],
- ['Existing formats','Shortcuts to the current templates and sheets while the toolkit is built.']];
 const ART='<svg class="art" viewBox="0 0 220 180" fill="none" aria-hidden="true"><circle cx="34" cy="40" r="5" fill="#50bbbb" opacity=".55"/><circle cx="190" cy="30" r="7" fill="#50bbbb" opacity=".35"/><circle cx="196" cy="150" r="4" fill="#50bbbb" opacity=".6"/><circle cx="22" cy="138" r="8" fill="#50bbbb" opacity=".25"/><circle cx="62" cy="164" r="3" fill="#50bbbb" opacity=".7"/>'+
  '<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--acc)"><path d="M58 78v28h20l52 30V48L78 78H58z"/><path d="M148 72a24 24 0 0 1 0 40M162 60a40 40 0 0 1 0 64"/><path d="M72 106l8 36h16"/></g>'+
  '<g stroke="#50bbbb" stroke-width="2" stroke-linecap="round"><path d="M176 92h18M170 60l12-8M170 124l12 8"/></g></svg>';
@@ -926,7 +921,6 @@ const rptPage=(title,lead,tpl)=>`<div class="rhd"><div><a class="lnk back" href=
  <div class="rside"><div class="rtools"><span>Preview</span><span><button class="lnk" type="button" id="rsample">Load sample</button><button class="lnk" type="button" id="rclear">Clear</button><button class="lnk" type="button" id="rfull" aria-pressed="false">${IC.expand} Full screen</button></span></div><div class="rpw"><div id="rpv" class="rpv"></div></div></div></div>`;
 const render={
 home:()=>{const me=store.get('tb.me',{}),nm=(acct&&acct.name||me.n||'').split(/\s+/)[0];
- const more=links().filter(x=>!isFav(x.id));
  return `<div class="dash">
  <header class="hi"><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</p><h1>${greet}${nm?', '+esc(nm):''}</h1>${todayHTML()}</header>
  <section class="hero" aria-label="Announcements">${annHTML()}</section>
@@ -935,12 +929,7 @@ home:()=>{const me=store.get('tb.me',{}),nm=(acct&&acct.name||me.n||'').split(/\
  <section class="notes" aria-labelledby="nh"><div class="qhead"><h2 id="nh">My notes</h2><small class="nsv">Saved only in this browser</small></div>
  <form id="nf" class="nadd"><input id="ni" maxlength="300" autocomplete="off" placeholder="Write a note and press Enter" aria-label="New note"><button class="lnk ic" type="submit" aria-label="Add note" title="Add">${IC.plus||'+'}</button></form>
  <ul class="nl" id="nl"></ul></section>
- <div class="two">
- <section><div class="qhead"><h2>Trainer Toolkit</h2><a class="lnk" href="#toolkit">Open</a></div>
- <ul class="feed">${toolkit.map((t,i)=>`<li><span><a href="${['#report','#toolkit','#attendance','#toolkit'][i]}">${esc(t[0])}</a><small>${esc(t[1])}</small></span><span class="tag">${i===0||i===2?'Ready':'Phase 2'}</span></li>`).join('')}</ul></section>
- <section><div class="qhead"><h2>More tools</h2><a class="lnk" href="#quick-access">All links</a></div>
- ${more.length?`<ul class="feed">${more.map(x=>`<li><span><a ${linkHref(x)}>${esc(x.n)}</a><small>${esc(x.d||x.c)}</small></span>${x.u?'':'<span class="tag">Link pending</span>'}</li>`).join('')}</ul>`:'<p class="note">Every link is already in your favorites.</p>'}</section>
- </div></div>`},
+ </div>`},
 'quick-access':()=>`
  <h1>Quick Access</h1>
  <p class="lead">Every tool and resource L&amp;D and OPEX use, in one list. Star a link to pin it to your dashboard.</p>
