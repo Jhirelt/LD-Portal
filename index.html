@@ -638,6 +638,37 @@ fieldset:has(#rag)>legend{justify-content:space-between}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.fs-rep>label,.fs-rep>.g2>label,.fs-prog{animation:none}}
 @media (max-width:699px){.rpanel[data-g=Setup] .khl{grid-template-columns:1fr!important}}
+
+/* Trainer Toolkit: name with a large faint icon */
+.tkh{margin-bottom:28px}
+.tkc2{display:flex!important;align-items:flex-end;min-height:132px;padding:22px 24px!important}
+.tkc2 b{position:relative;font-size:20px;font-weight:600;color:var(--head)}
+.tkbg{position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--head);opacity:.1;transition:opacity .25s,transform .25s;pointer-events:none}
+.tkbg svg{width:150px;height:150px;stroke-width:1.1}
+.tkc2:hover .tkbg{opacity:.18;transform:translateY(-50%) scale(1.04)}
+.tkl li{padding:12px 0}
+@media (prefers-reduced-motion:reduce){.tkbg{transition:none}}
+/* Attendance: same one-page layout as the training report */
+.rpanel[data-g=Setup] .fs-att{flex:1 1 100%}
+.rpanel[data-g=Setup] label:has([data-r=aTitle]){width:210px}
+.rpanel[data-g=Setup] label:has([data-r=aDays]){width:62px}
+.rpanel[data-g=Setup] .fs-att .ck{flex:none;height:32px;min-height:0;align-self:flex-end}
+.rmid>.fs-attg{flex:1 1 560px;min-width:0}
+.rmid>.anotes{flex:0 1 380px;min-width:280px}
+.anotes textarea{min-height:180px}
+.vh-l>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fs-attg>legend{justify-content:space-between}
+.fs-attg .agt{align-items:center;gap:6px}
+.fs-attg .agt .lnk{margin-right:6px}
+.att tr.sel td:first-child input{box-shadow:0 0 0 1.5px var(--teal);background:var(--bg)}
+.att td input{height:32px}
+
+/* Attendance grid: no rule lines, compact rows */
+.rform .att th,.rform .att td{border-bottom:0!important}
+.rform .att td{padding:2px 0!important}
+.rform .att th{padding-bottom:6px!important;font-weight:500}
+.rform .att{border-spacing:4px 2px}
+.rform .att tbody tr:hover{background:transparent}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -947,13 +978,11 @@ toolkit:()=>{const I={
   {h:'#attendance',ic:I.att,t:'Attendance tracking',d:'Mark each agent per session day and get the attendance rate for the group.',tags:['Present','Late','Absent','Excused']}];
  const next=[{ic:I.view,t:'Training reports view',d:'The reports submitted by each trainer, by period and by team.',s:'Phase 2'},
   {ic:I.fmt,t:'Existing formats',d:'Shortcuts to the current templates and sheets while the toolkit is built.',h:'#quick-access',s:'Quick Access'}];
- return `<h1>Trainer Toolkit</h1>
- <p class="lead">Build reports and track attendance in the toolbox, then export them as PDF, PowerPoint or Excel.</p>
+ return `<h1 class="tkh">Trainer Toolkit</h1>
  <section aria-labelledby="tkr"><div class="qhead"><h2 id="tkr">Ready to use</h2></div>
- <div class="tkg">${ready.map(x=>`<a class="tkc" href="${x.h}"><span class="tki">${x.ic}</span><span class="tkb"><b>${x.t}</b><span>${x.d}</span>
-  <span class="tkt">${x.tags.map(t=>`<i>${t}</i>`).join('')}</span></span><span class="tkx">Open${IC.r}</span><span class="tkf" aria-hidden="true">PDF · PowerPoint · Excel</span></a>`).join('')}</div></section>
+ <div class="tkg">${ready.map(x=>`<a class="tkc tkc2" href="${x.h}"><span class="tkbg" aria-hidden="true">${x.ic}</span><b>${x.t}</b></a>`).join('')}</div></section>
  <section aria-labelledby="tkn"><div class="qhead"><h2 id="tkn">Coming next</h2></div>
- <ul class="tkl">${next.map(x=>`<li><span class="tki sm">${x.ic}</span><span><b>${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</b><small>${x.d}</small></span><span class="tag">${x.s}</span></li>`).join('')}</ul></section>`},
+ <ul class="tkl">${next.map(x=>`<li><span class="tki sm">${x.ic}</span><span><b>${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</b></span><span class="tag">${x.s}</span></li>`).join('')}</ul></section>`},
 calendar:()=>{
  const t0=new Date();t0.setHours(0,0,0,0);if(!calM)calM=new Date(t0.getFullYear(),t0.getMonth(),1);
  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -980,7 +1009,7 @@ resources:()=>`
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
 report:()=>rptPage('Training report','',1),
-attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. Your sheet is kept on this computer, and Save to history files it with the others.'),
+attendance:()=>rptPage('Attendance tracking',''),
 settings:()=>`
  <h1>Settings</h1>
  <p class="lead">Personal preferences for this toolbox. They are saved in this browser.</p>
@@ -1520,14 +1549,14 @@ function attHistHTML(){const all=attHist(),q=attQ.trim().toLowerCase();
    :`<p class="note">${all.length?'No saved sheets match the search.':'Nothing saved yet. Fill in a sheet and choose Save to history.'}</p>`}
  <p class="ahp">The history is kept in this browser, on this computer. Use Export backup to keep a copy in OneDrive or move it to another computer.</p>`}
 function attFormHTML(r,f){const ds=attDates(r),fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}),lab=Object.fromEntries(ATT_MARKS);
- return `<fieldset><legend>Session</legend><div class="g2">${teamSel(r)}${f('trainer','Trainer')}</div>${f('aTitle','Training name',{ph:'New Hire Training'})}
-  <div class="g3 ga">${f('date','First day',{type:'date'})}${f('aDays','Days',{type:'number',min:1,max:15})}<label class="ck"><input type="checkbox" data-r="aSkip"${r.aSkip?' checked':''}> Skip weekends</label></div></fieldset>
- <fieldset><legend>Attendance <button type="button" class="lnk" id="aall" title="Mark every empty day as present">Fill empty as present</button></legend>
-  <p class="ahint">Click a day to cycle: Present, Late, Absent, Excused, empty.</p>
-  <div class="atw"><table class="att"><thead><tr><th scope="col">Agent</th>${ds.map(d=>`<th scope="col">${fmt(d).replace(', ','<br>')}</th>`).join('')}<th></th></tr></thead><tbody>
-  ${r.aAgents.map((a,i)=>`<tr><td><input data-an="${i}" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"></td>${ds.map((d,j)=>{const v=a.m[j]||'';return `<td><button type="button" class="am m-${v||'0'}" data-am="${i}" data-d="${j}" aria-label="${esc(a.n||'Agent '+(i+1))}, ${fmt(d)}: ${v?lab[v]:'not marked'}">${v||'·'}</button></td>`}).join('')}<td><button type="button" class="lnk ic" data-ax2="${i}" aria-label="Remove agent ${i+1}" title="Remove">${IC.x}</button></td></tr>`).join('')}
-  </tbody></table></div><button type="button" class="lnk" id="aadd">${IC.plus} Add agent</button></fieldset>
- <fieldset><legend>Notes</legend><label>Notes<textarea data-r="aNotes" rows="3" placeholder="One note per line">${esc(r.aNotes||'')}</textarea></label></fieldset>
+ const sel=aSel!=null&&r.aAgents[aSel];
+ return `<fieldset class="fs-rep fs-att${rCol?' col':''}"><legend>Session<button type="button" class="lnk rcol" id="rcol" aria-expanded="${!rCol}" aria-label="${rCol?'Show':'Hide'} session details" title="${rCol?'Show':'Hide'} details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></legend><p class="rsum">${attSum(r)}</p>
+  ${teamSel(r)}${f('aTitle','Training name',{ph:'New Hire Training'})}${f('trainer','Trainer')}${f('date','First day',{type:'date'})}${f('aDays','Days',{type:'number',min:1,max:15})}<label class="ck"><input type="checkbox" data-r="aSkip"${r.aSkip?' checked':''}> Skip weekends</label></fieldset>
+ <fieldset class="fs-attg"><legend>Attendance<span class="agt"><button type="button" class="lnk" id="aall" title="Mark every empty day as present">Fill empty as present</button><button type="button" class="agb" id="aadd" aria-label="Add agent" title="Add agent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="agb" id="adel" aria-label="Remove selected agent" title="${sel?'Remove '+esc(r.aAgents[aSel].n.trim()||'agent '+(aSel+1)):'Select an agent to remove'}"${sel?'':' aria-disabled="true"'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.5 11v5M13.5 11v5"/></svg></button></span></legend>
+  <div class="atw"><table class="att"><thead><tr><th scope="col">Agent</th>${ds.map(d=>`<th scope="col">${fmt(d).replace(', ','<br>')}</th>`).join('')}</tr></thead><tbody>
+  ${r.aAgents.map((a,i)=>`<tr data-arow="${i}"${aSel===i?' class="sel"':''}><td><input data-an="${i}" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"></td>${ds.map((d,j)=>{const v=a.m[j]||'';return `<td><button type="button" class="am m-${v||'0'}" data-am="${i}" data-d="${j}" aria-label="${esc(a.n||'Agent '+(i+1))}, ${fmt(d)}: ${v?lab[v]:'not marked'}">${v||'·'}</button></td>`}).join('')}</tr>`).join('')}
+  </tbody></table></div></fieldset>
+ <fieldset class="anotes"><legend>Notes</legend><label class="vh-l"><span class="vh">Notes</span><textarea data-r="aNotes" rows="6" placeholder="One note per line">${esc(r.aNotes||'')}</textarea></label></fieldset>
  <fieldset class="ahf"><legend>History</legend>${attHistHTML()}</fieldset>`}
 function rptDoc(r){return r.kind==='attendance'?{w:11,h:8.5,pages:rptAttendance(r)}:r.kind==='workshop'?{w:8.5,h:11,pages:rptWorkshop(r)}:r.tpl==='editorial'?{w:11,h:8.5,pages:rptEditorial(r)}:{w:10,h:7.5,pages:[rptLayout(r)]}}
 function rptRender(r){const px=v=>(v*96).toFixed(1)+'px',pt=v=>(v*96/72).toFixed(2)+'px',doc=rptDoc(r);
@@ -1610,8 +1639,9 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
  <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="3">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="3">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="5" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="4" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
 const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boolean))];if(r.top&&!names.includes(r.top))names.unshift(r.top);
  return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
+const attSum=r=>{const ds=attDates(r),f=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});return [rptTeam(r.teamId).name,r.aTitle,r.trainer,ds.length?(ds.length>1?f(ds[0])+' to '+f(ds[ds.length-1]):f(ds[0])):'',ds.length?ds.length+' day'+(ds.length>1?'s':'')+(r.aSkip?', weekdays only':''):''].filter(Boolean).map(esc).join('<i>·</i>')};
 const rptSum=r=>[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
-let rSel=null,RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
+let aSel=null,rSel=null,RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
  const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
  // Template switch: shows only the current template; click flips to the other one.
@@ -1621,13 +1651,13 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
  if(mode==='attendance'&&!$('#attsave')){const tl=$('.rtools>span:last-child');tl.insertAdjacentHTML('afterbegin','<span class="attst" id="attst" role="status"></span><button class="btn" type="button" id="attsave">Save to history</button>')}
  const refreshHist=()=>{const f=fm.querySelector('.ahf');if(f){const lg=f.querySelector('legend').outerHTML;f.innerHTML=lg+attHistHTML()}};
  const tabify=()=>{const SETUP=['Report','Progress','Weekly progress','Agents','Session','Workshop'],KEYS=['Indicators','Highlights'],groups=[],by={},one=!!fm.querySelector('.fs-rep');
-  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)||(KEYS.includes(name)&&one)?'Setup':KEYS.includes(name)?'Keys':name;
+  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=one||SETUP.includes(name)?'Setup':KEYS.includes(name)?'Keys':name;
    if(!by[g]){by[g]=document.createElement('div');by[g].className='rpanel';by[g].dataset.g=g;by[g].setAttribute('role','tabpanel');groups.push(g)}by[g].appendChild(fs)});
   if(!groups.includes(rTab[mode]))rTab[mode]=groups[0];
   const bar=document.createElement('div');bar.className='rtabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Report sections');
   bar.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" id="rt-${i}" data-tab="${esc(g)}" aria-controls="rp-${i}" aria-selected="${g===rTab[mode]}" tabindex="${g===rTab[mode]?0:-1}">${esc(g)}</button>`).join('');
   if(one&&by.Setup){const pn=by.Setup,q=x=>pn.querySelector(x),ag=q('#rag')&&q('#rag').closest('fieldset'),mk=(c,kids)=>{const d=document.createElement('div');d.className=c;kids.filter(Boolean).forEach(k=>d.appendChild(k));return d};
-   pn.replaceChildren(mk('rtop',[q('.fs-rep'),q('.fs-prog')]),mk('rmid',[ag,q('.kind')]),...[q('.khl')].filter(Boolean))}
+   pn.replaceChildren(mk('rtop',[q('.fs-rep'),q('.fs-prog')]),mk('rmid',[ag||q('.fs-attg'),q('.kind')||q('.anotes')]),...[q('.khl'),q('.ahf')].filter(Boolean))}
   fm.innerHTML='';if(groups.length>1)fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
   const pick=g=>{rTab[mode]=g;bar.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});fm.querySelectorAll('.rpanel').forEach(pn=>pn.hidden=pn.dataset.g!==g)};
   bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.dataset.tab)};
@@ -1644,7 +1674,8 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
  const isNum=t=>t.classList&&(t.classList.contains('pct')||t.classList.contains('dec1'));
  const pctDone=t=>{const v=(t.classList.contains('pct')?pctFmt:decFmt)(t.value);if(v!==t.value){t.value=v;if(t.dataset.a!=null)RPT.agents[+t.dataset.a][t.dataset.k]=v;else RPT[t.dataset.r]=v;draw()}};
  fm.addEventListener('focusout',e=>{if(isNum(e.target))pctDone(e.target)});
- fm.addEventListener('focusin',e=>{const row=e.target.closest&&e.target.closest('[data-row]');if(!row)return;const i=+row.dataset.row;if(rSel===i)return;rSel=i;
+ fm.addEventListener('focusin',e=>{const ar=e.target.closest&&e.target.closest('[data-arow]');if(ar){const i=+ar.dataset.arow;if(aSel!==i){aSel=i;fm.querySelectorAll('tr.sel').forEach(x=>x.classList.remove('sel'));ar.classList.add('sel');const d=$('#adel');if(d){d.removeAttribute('aria-disabled');const n=RPT.aAgents[i].n.trim();d.title='Remove '+(n||'agent '+(i+1))}}return}
+  const row=e.target.closest&&e.target.closest('[data-row]');if(!row)return;const i=+row.dataset.row;if(rSel===i)return;rSel=i;
   fm.querySelectorAll('.agr.sel').forEach(x=>x.classList.remove('sel'));row.classList.add('sel');const d=$('#rdel');if(d){d.removeAttribute('aria-disabled');const n=RPT.agents[i].n.trim();d.title='Remove '+(n||'agent '+(i+1))}});
  fm.addEventListener('keydown',e=>{const t=e.target;if(!isNum(t))return;if(e.key===' '){e.preventDefault();pctDone(t)}else if(e.key==='Enter')pctDone(t)});
  fm.onclick=e=>{
@@ -1659,8 +1690,9 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
   if(e.target.closest('#ahimp')){$('#ahfile').click();return}
   const am=e.target.closest('[data-am]');if(am){const a=RPT.aAgents[+am.dataset.am],j=+am.dataset.d,seq=['','P','L','A','E'],v=seq[(seq.indexOf(a.m[j]||'')+1)%seq.length];a.m[j]=v;
    am.textContent=v||'·';am.className='am m-'+(v||'0');am.setAttribute('aria-label',am.getAttribute('aria-label').replace(/: [^:]*$/,': '+(v?Object.fromEntries(ATT_MARKS)[v]:'not marked')));draw();return}
-  const ax2=e.target.closest('[data-ax2]');if(ax2){RPT.aAgents.splice(+ax2.dataset.ax2,1);if(!RPT.aAgents.length)RPT.aAgents.push({n:'',m:[]});full();return}
-  if(e.target.closest('#aadd')){RPT.aAgents.push({n:'',m:[]});full();const l=fm.querySelectorAll('[data-an]');l[l.length-1].focus();return}
+  if(e.target.closest('#adel')){if(aSel==null||!RPT.aAgents[aSel]){toast('Click an agent first, then the trash');return}
+   const gone=RPT.aAgents[aSel].n.trim();RPT.aAgents.splice(aSel,1);if(!RPT.aAgents.length)RPT.aAgents.push({n:'',m:[]});aSel=null;full();toast(gone?'Removed '+gone:'Agent removed');return}
+  if(e.target.closest('#aadd')){RPT.aAgents.push({n:'',m:[]});aSel=RPT.aAgents.length-1;full();const l=fm.querySelectorAll('[data-an]');l[l.length-1].focus();return}
   if(e.target.closest('#aall')){const n=attDates(RPT).length;RPT.aAgents.forEach(a=>{for(let j=0;j<n;j++)if(!a.m[j])a.m[j]='P'});full();toast('Empty days marked as present');return}
   const wx=e.target.closest('[data-wx]');if(wx){RPT.wAct.splice(+wx.dataset.wx,1);if(!RPT.wAct.length)RPT.wAct.push({a:'',d:'',dep:''});full();return}
   if(e.target.closest('#wadd')){RPT.wAct.push({a:'',d:'',dep:''});full();const l=fm.querySelectorAll('[data-k=a][data-w]');l[l.length-1].focus();return}
@@ -1669,9 +1701,9 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
    if(gone&&RPT.top===gone&&!RPT.agents.some(x=>x.n.trim()===gone))RPT.top='';rSel=null;keep();full();toast(gone?'Removed '+gone:'Agent removed');return}
   if(e.target.closest('#radd')){RPT.agents.push({n:'',t:'',q:'',s:'Production'});rSel=RPT.agents.length-1;keep();full();const l=fm.querySelectorAll('[data-k=n]');l[l.length-1].focus();return}
   if(e.target.closest('#rcol')){rCol=!rCol;store.set('tb.rptCol',rCol);const fs=fm.querySelector('.fs-rep'),pg=fm.querySelector('.fs-prog'),b=$('#rcol');
-   fs.querySelector('.rsum').innerHTML=rptSum(RPT);fs.classList.toggle('col',rCol);if(pg)pg.hidden=rCol;
-   const lg=fs.querySelector('legend');let sp=lg.querySelector('.lgx');if(rCol&&!sp){sp=document.createElement('span');sp.className='lgx';sp.innerHTML='&nbsp;and progress';lg.insertBefore(sp,b)}else if(!rCol&&sp)sp.remove();
-   b.setAttribute('aria-expanded',!rCol);b.setAttribute('aria-label',(rCol?'Show':'Hide')+' report and progress details');b.title=(rCol?'Show':'Hide')+' details';return}
+   fs.querySelector('.rsum').innerHTML=RPT.kind==='attendance'?attSum(RPT):rptSum(RPT);fs.classList.toggle('col',rCol);if(pg)pg.hidden=rCol;
+   const lg=fs.querySelector('legend');let sp=lg.querySelector('.lgx');if(rCol&&!sp&&pg){sp=document.createElement('span');sp.className='lgx';sp.innerHTML='&nbsp;and progress';lg.insertBefore(sp,b)}else if(!rCol&&sp)sp.remove();
+   b.setAttribute('aria-expanded',!rCol);b.setAttribute('aria-label',(rCol?'Show':'Hide')+(pg?' report and progress details':' session details'));b.title=(rCol?'Show':'Hide')+' details';return}
   if(e.target.closest('#rcalc')){const c=rptCalc(RPT);if(!c){toast('Add agents with scores first');return}Object.assign(RPT,c);full();toast('Indicators calculated from the agents table')}};
  $('#rx-pdf').onclick=rptPDF;$('#rx-ppt').onclick=rptPPTX;$('#rx-xls').onclick=rptXLSX;
  const fs=on=>{const sd=$('.rside'),b=$('#rfull');sd.classList.toggle('full',on);document.body.classList.toggle('rfull',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?' Exit full screen':' Full screen';document.body.classList.toggle('locked',on);fit()};
