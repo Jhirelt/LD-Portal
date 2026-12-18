@@ -491,8 +491,16 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 .rhd>div:first-child{flex:1 1 380px;min-width:0}
 .rhd .rxb{flex:none}
 @media (min-width:1180px){.rhd .lead{max-width:50ch}}
-@media (min-width:1180px){
- .rpanel[data-g=Setup]{grid-template-columns:minmax(230px,1fr) minmax(210px,.85fr) minmax(400px,1.75fr);gap:24px 32px}
+@media (min-width:1180px) and (max-width:1339px){
+ .rpanel[data-g=Setup]{grid-template-columns:minmax(250px,.85fr) minmax(440px,1.4fr);gap:20px 28px}
+ .rpanel[data-g=Setup]>fieldset:nth-child(1){grid-area:1/1}
+ .rpanel[data-g=Setup]>fieldset:nth-child(2){grid-area:2/1}
+ .rpanel[data-g=Setup]>fieldset:has(#rag){grid-area:1/2/3/3}
+ .rpanel[data-g=Setup] .gp{grid-template-columns:1fr 1fr}
+ .rpanel[data-g=Setup] .gp>label:last-child{grid-column:1/-1}
+}
+@media (min-width:1340px){
+ .rpanel[data-g=Setup]{grid-template-columns:minmax(270px,1.1fr) minmax(190px,.75fr) minmax(420px,1.75fr);gap:24px 28px}
  .rpanel[data-g=Setup] fieldset:has(#rag){grid-column:auto}
  .rpanel[data-g=Setup] .gp{grid-template-columns:1fr 1fr}
  .rpanel[data-g=Setup] .gp>label:last-child{grid-column:1/-1}
@@ -510,7 +518,9 @@ select:disabled{opacity:.55;cursor:default}
  select,::picker(select){appearance:base-select}
  select{display:inline-flex;align-items:center}
  .rform select,.set select,.lg-form select,.rq select{display:flex}
- select::picker-icon{display:none}
+ select{background-image:none!important;padding-right:12px!important;gap:10px}
+ select::picker-icon{content:"";flex:none;margin-left:auto;width:6px;height:6px;border:solid var(--acc2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+ select:open::picker-icon{transform:translateY(1px) rotate(-135deg)}
  ::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);box-shadow:0 12px 32px rgba(20,10,30,.18);max-height:min(320px,60vh)}
  select option{padding:8px 12px;border-radius:2px;font-size:15px;color:var(--ink);background:transparent;cursor:pointer}
  select option::checkmark{display:none}
@@ -527,6 +537,21 @@ select:disabled{opacity:.55;cursor:default}
 .agh span:nth-child(2),.agh span:nth-child(3){text-align:right;padding-right:8px}
 .agh span:first-child,.agh span:nth-child(4){padding-left:9px}
 @media (max-width:699px){.agh{display:none}}
+
+/* Selects keep their text on one line */
+select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Report pages on laptop screens (14 inch, 1280 to 1600 wide, short height) */
+@media (max-width:1600px),(max-height:900px){
+ .rhd{margin-bottom:12px;align-items:center}
+ .rhd h1{margin:2px 0 4px;font-size:clamp(26px,2.4vw,32px)}
+ .rhd .lead{font-size:15px}
+ .rform input,.rform select{padding-top:7px;padding-bottom:7px}
+ .rform label{gap:3px}
+ .rpanel{gap:18px 28px}
+ .rtabs{margin-bottom:14px}
+ .xbtn{min-height:42px;padding:0 14px}
+}
+@media (max-height:900px){main:has(.rhd){padding-top:24px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -879,7 +904,7 @@ resources:()=>`
  <p class="lead">Policies, guides and formats from the L&amp;D document library.</p>
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
-report:()=>rptPage('Training report','Pick a template and fill in the form. The preview updates as you type. The report stays while the toolbox is open, so export it before you close it.',1),
+report:()=>rptPage('Training report','The preview updates as you type. Export the report before you close the toolbox.',1),
 attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. Your sheet is kept on this computer, and Save to history files it with the others.'),
 settings:()=>`
  <h1>Settings</h1>
@@ -1157,9 +1182,10 @@ function rptNew(){const me=store.get('tb.me',{});const d=new Date();
   kp1:'',kp1l:'Satisfaction',kp2:'',kp2l:'Assessments',kp3:'',kp3l:'QA Nesting',top:'',grad:'',attr:'',
   agents:[{n:'',t:'',q:'',s:'Production'},{n:'',t:'',q:'',s:'Production'},{n:'',t:'',q:'',s:'Production'}],
   hTop:'',hImp:'',hNotes:''}}
-function rptSample(){const tm=rptTeam(RPT?RPT.teamId:''),b=tm.brand,k=RPT?RPT.kind:'training';return {...rptNew(),...wsSample(),kind:k,sub:RPT_KINDS[k],tpl:RPT?RPT.tpl:'classic',teamId:tm.id,brand:b,team:tm.name,trainer:store.get('tb.me',{}).n||'Trainer name',kp1:'5',kp2:'93.3',kp3:'94.2%',top:'Sample Agent 6',grad:'100%',attr:'0%',
- agents:[['Sample Agent 1','93.8%','89%'],['Sample Agent 2','91%','91%'],['Sample Agent 3','97.7%','90%'],['Sample Agent 4','93%','97%'],['Sample Agent 5','91.3%','90%'],['Sample Agent 6','97%','89%']].map(a=>({n:a[0],t:a[1],q:a[2],s:'Production'})),
- hTop:'Sample Agent 6, reached a 98% average QA.',hImp:'Sample Agent 1 and Sample Agent 5.',
+const SAMPLE_NAMES=['Ana Morales','Diego Ramirez','Sofia Castillo','Luis Herrera','Valeria Mendoza','Carlos Rivas'];
+function rptSample(){const tm=rptTeam(RPT?RPT.teamId:''),b=tm.brand,k=RPT?RPT.kind:'training';return {...rptNew(),...wsSample(),kind:k,sub:RPT_KINDS[k],tpl:RPT?RPT.tpl:'classic',teamId:tm.id,brand:b,team:tm.name,trainer:store.get('tb.me',{}).n||'Trainer name',kp1:'5',kp2:'93.3',kp3:'94.2%',top:SAMPLE_NAMES[3],grad:'100%',attr:'0%',
+ agents:[['93.8%','89%'],['91%','91%'],['97.7%','90%'],['93%','97%'],['91.3%','90%'],['97%','89%']].map((a,i)=>[SAMPLE_NAMES[i],...a]).map(a=>({n:a[0],t:a[1],q:a[2],s:'Production'})),
+ hTop:SAMPLE_NAMES[3]+' reached a 97% average QA.',hImp:SAMPLE_NAMES[0]+' and '+SAMPLE_NAMES[4]+'.',
  hNotes:'A recurring trend across the group is that agents ask peers or nearby colleagues before using the designated SMEs or the Support Chat.\nAgents have been reminded to use the established support channels, SMEs and Support Chat first, to keep support consistent, accurate and scalable.'}}
 const rptWeeks=r=>[...Array(+r.tw||0)].map((_,i)=>({p:'t',i:i+1,id:'t'+(i+1)})).concat([...Array(+r.nw||0)].map((_,i)=>({p:'n',i:i+1,id:'n'+(i+1)})));
 function rptState(r,w){const ws=rptWeeks(r);if(r.cur==='done')return 'done';const c=ws.findIndex(x=>x.id===r.cur),k=ws.findIndex(x=>x.id===w.id);return c<0?'idle':k<c?'done':k===c?'prog':'idle'}
@@ -1352,8 +1378,8 @@ const ATT_COL={P:'12A150',L:'D98E04',A:'C0392B',E:'8F8A96'};
 function attNew(){const tm=rptTeam(RPT&&RPT.teamId||(store.get('tb.me',{}).lob==='invisalign'?'invisalign':'')),me=store.get('tb.me',{});
  return {kind:'attendance',teamId:tm.id,brand:tm.brand,team:tm.name,sub:'Attendance Tracking',aTitle:'New Hire Training',trainer:me.n||'',date:isoD(new Date()),aDays:5,aSkip:true,aNotes:'',
   aAgents:[{n:'',m:[]},{n:'',m:[]},{n:'',m:[]}]}}
-function attSample(){const s={...attNew(),trainer:store.get('tb.me',{}).n||'Trainer name',aNotes:'Sample Agent 3 was excused on day 2 for a medical appointment.\nLate arrivals were under 10 minutes.'};
- const g=['PPPPP','PPLPP','PEPPP','PPPAP','LPPPP','PPPPP'];s.aAgents=g.map((m,i)=>({n:'Sample Agent '+(i+1),m:m.split('')}));return s}
+function attSample(){const s={...attNew(),trainer:store.get('tb.me',{}).n||'Trainer name',aNotes:'Sofia Castillo was excused on day 2 for a medical appointment.\nLate arrivals were under 10 minutes.'};
+ const g=['PPPPP','PPLPP','PEPPP','PPPAP','LPPPP','PPPPP'];s.aAgents=g.map((m,i)=>({n:SAMPLE_NAMES[i]||'Agent '+(i+1),m:m.split('')}));return s}
 function attDates(r){const out=[];let d=new Date((r.date||isoD(new Date()))+'T00:00');const n=Math.max(1,Math.min(15,+r.aDays||1));
  while(out.length<n){if(!(r.aSkip&&(d.getDay()===0||d.getDay()===6)))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 function attStats(r){const n=attDates(r).length,ag=r.aAgents.filter(a=>a.n.trim()),c={P:0,L:0,A:0,E:0};
@@ -1502,10 +1528,12 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
  <fieldset><legend>Progress</legend><div class="g3 gp">${f('tw','Theory weeks',{type:'number',min:0,max:12})}${f('nw','Nesting weeks',{type:'number',min:0,max:8})}
   <label>Current week<select data-r="cur">${ws.map(w=>`<option value="${w.id}"${r.cur===w.id?' selected':''}>${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')}<option value="done"${r.cur==='done'?' selected':''}>All completed</option></select></label></div></fieldset>
  <fieldset class="kind"><legend>Indicators <button type="button" class="lnk" id="rcalc" title="Fill KP2, KP3, top performer, graduation and attrition from the agents table">Calculate from agents</button></legend><p class="fsub">The numbers in the KPI cards at the top of the report.</p>
-  <div class="g3">${f('kp1','KP1',{ph:'5',ic:'dec1'})}${f('kp2','KP2',{ph:'93.3',ic:'dec1'})}${f('kp3','KP3',{ph:'94.2%',ic:'pct'})}${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}${f('top','Top performer')}${f('grad','Graduation rate',{ph:'100%',ic:'pct'})}${f('attr','Attrition',{ph:'0%',ic:'pct'})}</div></fieldset>
+  <div class="g3">${f('kp1','KP1',{ph:'5',ic:'dec1'})}${f('kp2','KP2',{ph:'93.3',ic:'dec1'})}${f('kp3','KP3',{ph:'94.2%',ic:'pct'})}${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}<label>Top performer<select data-r="top">${topOpts(r)}</select></label>${f('grad','Graduation rate',{ph:'100%',ic:'pct'})}${f('attr','Attrition',{ph:'0%',ic:'pct'})}</div></fieldset>
  <fieldset><legend>Agents</legend><div class="ag" id="rag"><div class="agr agh" aria-hidden="true"><span>Name</span><span>Theory</span><span>QA</span><span>Status</span><span></span></div>${r.agents.map((a,i)=>`<div class="agr"><input data-a="${i}" data-k="n" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"><input class="pct" data-a="${i}" data-k="t" value="${esc(a.t)}" placeholder="Theory %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} theory average, percent"><input class="pct" data-a="${i}" data-k="q" value="${esc(a.q)}" placeholder="QA %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} QA average, percent"><select data-a="${i}" data-k="s" aria-label="Agent ${i+1} status">${RPT_STATUS.map(s=>`<option${a.s===s?' selected':''}>${s}</option>`).join('')}</select><button type="button" class="lnk ic" data-ax="${i}" aria-label="Remove agent ${i+1}" title="Remove">${IC.x}</button></div>`).join('')}</div>
   <button type="button" class="lnk" id="radd">${IC.plus} Add agent</button></fieldset>
- <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p>${f('hTop','Top performer note')}${f('hImp','Most improved / needs support')}<label>General notices<textarea data-r="hNotes" rows="4" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</fieldset>`}
+ <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="2">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="2">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="3" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
+const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boolean))];if(r.top&&!names.includes(r.top))names.unshift(r.top);
+ return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents in Setup first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
 let RPTS={},rTab={};
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
  const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
@@ -1531,7 +1559,7 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
     const h=attHist(),by=Object.fromEntries(h.map(x=>[x.id,x]));let n=0;j.items.forEach(x=>{if(!x||!x.id||!x.data)return;if(!by[x.id]||by[x.id].saved<x.saved){by[x.id]=x;n++}});
     store.set('tb.attHist',Object.values(by).sort((a,b)=>b.saved-a.saved));refreshHist();toast(n?`Imported ${n} sheet${n>1?'s':''}`:'Everything in the backup was already here')}catch(_){toast('That file is not an attendance backup')}};fr.readAsText(t.files[0]);t.value='';return}if(RPT.kind==='attendance'){if(t.dataset.an!=null){RPT.aAgents[+t.dataset.an].n=t.value;draw();return}const k=t.dataset.r;if(['date','aDays','aSkip'].includes(k)){if(e.type!=='change'&&k!=='aSkip')return;RPT[k]=t.type==='checkbox'?t.checked:t.value;full();return}}if(t.dataset.r==='tpl'){if(RPT.tpl!==t.value){RPT.tpl=t.value;full()}return}if(t.dataset.r==='kind'){RPT.kind=t.value;RPT.sub=RPT_KINDS[t.value];full();return}if(t.dataset.w){RPT.wAct[+t.dataset.w][t.dataset.k]=t.value;draw();return}if(t.dataset.r==='teamId'){const tm=rptTeam(t.value);RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.team=tm.name;draw();return}if(e.type==='input'&&t.classList&&(t.classList.contains('pct')||t.classList.contains('dec1'))){const c=(t.classList.contains('pct')?pctTyping:decTyping)(t.value);if(c!==t.value){const pos=Math.max(0,t.selectionStart-(t.value.length-c.length));t.value=c;t.setSelectionRange(pos,pos)}}
   if(t.dataset.r){RPT[t.dataset.r]=t.value;if(t.dataset.r==='tw'||t.dataset.r==='nw'){const ws=rptWeeks(RPT);if(!ws.some(w=>w.id===RPT.cur))RPT.cur=ws.length?ws[ws.length-1].id:'done';const sel=fm.querySelector('[data-r=cur]');const v=RPT.cur;sel.innerHTML=ws.map(w=>`<option value="${w.id}">${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')+'<option value="done">All completed</option>';sel.value=v}}
-  else if(t.dataset.a)RPT.agents[+t.dataset.a][t.dataset.k]=t.value;draw()};
+  else if(t.dataset.a){const a=RPT.agents[+t.dataset.a];if(t.dataset.k==='n'){const old=a.n.trim();if(old&&RPT.top===old&&!RPT.agents.some((x,j)=>j!==+t.dataset.a&&x.n.trim()===old))RPT.top=t.value.trim();}a[t.dataset.k]=t.value;if(t.dataset.k==='n'){const ts=fm.querySelector('[data-r=top]');if(ts)ts.innerHTML=topOpts(RPT)}}draw()};
  fm.onchange=fm.oninput;
  // Percent boxes: 0 to 100, one decimal. The % is added on space, Tab, or leaving the box.
  const isNum=t=>t.classList&&(t.classList.contains('pct')||t.classList.contains('dec1'));
