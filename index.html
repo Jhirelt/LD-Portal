@@ -251,6 +251,7 @@ body.locked{overflow:hidden}
 .lg-or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:6px 0}
 .lg-or::before,.lg-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .lg-form label[hidden]{display:none}
+#login [hidden]{display:none!important}
 .lg-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lg-form select{max-width:none;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:11px 12px}
 .lg-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
@@ -267,7 +268,7 @@ body.locked{overflow:hidden}
 .xbtn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--hov);color:var(--head);font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,border-color .2s}
 .xbtn:hover{background:var(--hov2);border-color:var(--acc2)}
 .rgrid{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:48px;align-items:start}
-main[data-page=report],#view[data-page=report]{max-width:none}
+main[data-page=report],#view[data-page=report],main[data-page=attendance],#view[data-page=attendance]{max-width:none}
 .rside.full{position:fixed;inset:0;z-index:70;background:var(--bg);padding:20px clamp(16px,4vw,56px) 40px;overflow:auto}
 .rside.full .rtools{position:sticky;top:-20px;background:var(--bg);padding:12px 0;z-index:2}
 #rfull{display:inline-flex;align-items:center;gap:6px}
@@ -328,6 +329,62 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 .evl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .evl dt{font-weight:600;color:var(--head)}.evl dd{margin:0}
 @media(prefers-reduced-motion:reduce){.evp{animation:none}}
+
+
+/* Report builder: settings across the top, preview below */
+.rgrid{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+.rside{position:static!important;order:0!important}
+.rform{display:block;max-width:none}
+.rtabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}
+.rtabs button{flex:none;position:relative;border:0;background:transparent;padding:12px 2px;font:inherit;font-size:15px;font-weight:600;color:var(--mute);cursor:pointer;transition:color .2s}
+.rtabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
+.rtabs button:hover{color:var(--head)}.rtabs button[aria-selected=true]{color:var(--head)}.rtabs button[aria-selected=true]::after{transform:scaleX(1)}
+.rpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:start;animation:rise .25s cubic-bezier(.2,.7,.2,1)}
+.rpanel[hidden]{display:none}
+.rpanel fieldset{min-width:0}
+.rpanel fieldset:has(#rag),.rpanel fieldset:has(#wact),.rpanel fieldset:has(.atw){grid-column:1/-1}
+.rpanel .g3{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.rpanel .agr{grid-template-columns:minmax(0,1.6fr) minmax(70px,.6fr) minmax(60px,.6fr) minmax(120px,.8fr) 32px}
+.rtools{border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){.rpanel{animation:none}}
+
+
+/* Attendance history */
+.attst{font-size:13px;color:var(--mute);margin-right:8px}.attst[data-s=ok]{color:#12a150}.attst[data-s=warn]{color:#d98e04}
+#attsave{min-height:36px;padding:0 14px;font-size:14px;margin-right:12px}
+.rtools>span:last-child{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
+.ahf{grid-column:1/-1}
+.ahs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:2px 0 6px}
+.ahs div{display:flex;flex-direction:column;gap:2px;padding-top:10px;border-top:3px solid var(--teal)}.ahs div:nth-child(2){border-color:var(--acc2)}.ahs div:nth-child(3){border-color:#d98e04}.ahs div:nth-child(4){border-color:#c0392b}
+.ahs b{font-size:26px;font-weight:500;color:var(--head)}.ahs span{font-size:13px;color:var(--mute)}
+.ahb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ahb input[type=search]{flex:1;min-width:240px;max-width:460px}.ahb .lnk{display:inline-flex;align-items:center;gap:6px}
+.ahl{list-style:none;margin:0;padding:0}
+.ahl li{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;grid-template-areas:"m n a" "w n a";align-items:center;gap:2px 20px;padding:14px 10px;border-bottom:1px solid var(--line);border-radius:2px}
+.ahl li.cur{background:var(--hov);box-shadow:inset 3px 0 0 var(--teal)}
+.ahm{grid-area:m;display:flex;flex-direction:column;gap:2px;min-width:0}.ahm b{color:var(--head)}.ahm small,.ahn small,.ahw{font-size:13px;color:var(--mute)}
+.ahw{grid-area:w}.ahn{grid-area:n;display:flex;flex-direction:column;align-items:flex-end}.ahn b{font-size:18px;color:var(--head)}
+.aha{grid-area:a;display:flex;align-items:center;gap:2px}.ahd.sure{color:#c0392b;font-weight:700}
+.ahp{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:700px){.ahl li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m n" "w w" "a a"}}
+
+/* Trainer Toolkit */
+.tkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:4px}
+.tkc{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:1fr auto;gap:0 18px;padding:26px 26px 22px;border-radius:8px;background:var(--hov);color:var(--ink);text-decoration:none;overflow:hidden;transition:background .25s,transform .25s,box-shadow .25s}
+.tkc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);transform:scaleY(.35);transform-origin:top;transition:transform .3s}
+.tkc:hover{background:var(--hov2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(20,10,30,.10)}.tkc:hover::before{transform:scaleY(1)}
+.tki{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--head);grid-row:1/3;align-self:start;transition:background .25s,color .25s}
+.tkc:hover .tki{background:var(--teal);color:#fff}
+.tki.sm{width:42px;height:42px}.tki.sm svg{width:20px;height:20px}
+.tkb{display:flex;flex-direction:column;gap:8px;min-width:0}.tkb b{font-size:20px;font-weight:600;color:var(--head)}.tkb>span:not(.tkt){font-size:15px;line-height:1.5;color:var(--ink)}
+.tkt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tkt i{font-style:normal;font-size:12px;font-weight:600;color:var(--acc2);background:var(--bg);border-radius:999px;padding:3px 10px}
+.tkx{grid-column:2;display:inline-flex;align-items:center;gap:4px;margin-top:18px;font-weight:600;color:var(--head)}.tkx svg{transition:transform .2s}.tkc:hover .tkx svg{transform:translateX(4px)}
+.tkf{position:absolute;right:26px;bottom:24px;font-size:12px;color:var(--mute)}
+.tkl{list-style:none;margin:0;padding:0}
+.tkl li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.tkl li:last-child{border-bottom:0}
+.tkl li>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.tkl b{font-weight:600;color:var(--head)}.tkl b a{color:inherit;text-decoration:none}.tkl b a:hover{color:var(--acc2)}
+.tkl small{font-size:14px;color:var(--mute)}.tkl .tki{background:var(--hov);color:var(--mute)}
+@media(max-width:560px){.tkc{grid-template-columns:44px minmax(0,1fr);padding:20px}.tki{width:44px;height:44px}.tkf{display:none}}
+@media(prefers-reduced-motion:reduce){.tkc,.tkc::before,.tkx svg{transition:none}.tkc:hover{transform:none}}
 .feed{list-style:none;margin:0;padding:0}
 .feed li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;position:relative;border-bottom:1px solid var(--line)}
 .feed li:last-child{border-bottom:0}
@@ -476,13 +533,15 @@ const SCHED_GROUPS={
  'Group 1':{cat:'WFH',rec:true,det:[['iTero','Trainer name'],['Invisalign','Trainer name'],['BO','Trainer name'],['CP&CS','Trainer name'],['iTero Tech','Trainer name']]},
  'Group 2':{cat:'WFH',rec:true,det:[['iTero','Trainer name'],['Invisalign','Trainer name'],['BO','Trainer name'],['LATAM','Trainer name'],['iTero Tech','Trainer name']]}};
 // People who use the toolbox, taken from the calendar. Picked at sign-in.
-const TRAINERS=[{n:'Lead One',r:'L&D Lead'},...['Trainer One','Trainer Two','Trainer Three'].map(n=>({n,r:'Trainer'}))];
+// a: other names the person goes by on the calendar.
+const TRAINERS=[{n:'Trainer One',r:'Trainer',a:[]},{n:'Lead One',r:'L&D Lead',a:[]},{n:'Trainer Two',r:'Trainer',a:[]}];
 const pnorm=x=>String(x||'').toLowerCase().trim().replace(/(.)\1+/g,'$1');
 // Is this person part of a calendar entry? Pairs list names in the title; groups list them in their details.
-function personIn(x,name){const me=pnorm(name);if(!me)return false;
+const aliases=name=>{const t=TRAINERS.find(t=>pnorm(t.n)===pnorm(name));return [name,...(t?t.a:[])].map(pnorm).filter(Boolean)};
+function personIn(x,name){const me=aliases(name);if(!me.length)return false;
  const names=x.k==='group'&&SCHED_GROUPS[x.t]?SCHED_GROUPS[x.t].det.flatMap(d=>d[1].split(',')):String(x.t).split(/\s*&\s*|\s+/);
- return names.some(n=>pnorm(n)===me)}
-function myArea(x,name){const g=SCHED_GROUPS[x.t];if(!g)return '';const d=g.det.find(d=>d[1].split(',').some(n=>pnorm(n)===pnorm(name)));return d?d[0]:''}
+ return names.some(n=>me.includes(pnorm(n)))}
+function myArea(x,name){const g=SCHED_GROUPS[x.t];if(!g)return '';const al=aliases(name),d=g.det.find(d=>d[1].split(',').some(n=>al.includes(pnorm(n))));return d?d[0]:''}
 let calM=null,calEv=[];
 const sessions=[
  {d:'2027-01-12',t:'Giving Effective Feedback',w:'Room 3B and Teams',s:'6 seats left'},
@@ -547,14 +606,18 @@ const baseLinks=[
  {id:'sharepoint',n:'L&D SharePoint',c:'Core systems',d:'L&D site, documents and training materials',u:'https://example.com/sharepoint'},
  {id:'develop',n:'Develop',c:'Core systems',d:'Learning platform: courses, assignments and completions',u:'https://example.com/develop'},
  {id:'srp',n:'Service Request Portal',c:'Core systems',d:'Submit and follow service requests',u:'https://example.com/srp'},
+ {id:'phoenix',n:'Phoenix',c:'Core systems',d:'Power Apps app for new hire training',u:'https://example.com/phoenix'},
+ {id:'loop',n:'Loop',c:'Core systems',d:'Microsoft Loop workspace for the team',u:'https://example.com/loop'},
  {id:'materials',n:'Training materials',c:'L&D resources',d:'Approved decks, guides and e-learnings',u:'https://example.com/materials'},
  {id:'protocols',n:'Protocol library',c:'L&D resources',d:'Current protocols and their update history',u:'https://example.com/protocols'},
  {id:'report-tpl',n:'Training report templates',c:'L&D resources',d:'Existing report formats',u:'https://example.com/report-tpl'},
  {id:'attendance',n:'Attendance formats',c:'L&D resources',d:'Current attendance sheets',u:'https://example.com/attendance'}];
-const favDefault=['salesforce','sharepoint','develop','srp'];
+const favDefault=['salesforce','sharepoint','develop','srp','phoenix','loop'];
 const NEWS_URL='https://example.com/news';
 // Stored in this browser: favorites as link ids only, URL overrides by id, and the user's own links (name and address).
 let favs=store.get('tb.favs',null)||favDefault.slice();
+// New favorites added later: put them in once for people who already saved their own list.
+if(!store.get('tb.favAdd1',false)){['phoenix','loop'].forEach(id=>{if(!favs.includes(id))favs.push(id)});store.set('tb.favs',favs);store.set('tb.favAdd1',true)}
 let urlOver=store.get('tb.urls',{});
 let custom=store.get('tb.custom',[]);
 // When each link was last opened from the portal: link id and time only.
@@ -721,10 +784,22 @@ home:()=>{const me=store.get('tb.me',{}),nm=(acct&&acct.name||me.n||'').split(/\
  <form id="lf" class="lf"><h3 id="lft" class="full">Add a link</h3><label>Name<input id="ln" required maxlength="50"></label><label>Link<input id="lu" type="url" placeholder="https://"></label><div style="display:flex;gap:8px;align-items:end"><button class="btn" type="submit">Save</button><button class="btn alt" type="button" id="lc">Cancel</button></div></form>
  <div id="hub"></div>
  <p class="note">Links marked pending still need their address. Use the pencil to add it. Favorites and your links are kept in this browser as names and addresses only.</p>`,
-toolkit:()=>`
- <h1>Trainer Toolkit</h1>
- <p class="lead">Training reports and attendance tracking are ready to try. The rest is planned for phase 2, after the pilot.</p>
- <section><ul class="list tk">${toolkit.map((t,i)=>`<li><span><b>${t[0]}</b><br><small>${t[1]}</small></span>${i===0?'<a class="lnk" href="#report">Open</a>':i===2?'<a class="lnk" href="#attendance">Open</a>':i===3?'<a class="lnk" href="#quick-access">Open in Quick Access</a>':'<small>Planned</small>'}</li>`).join('')}</ul></section>`,
+toolkit:()=>{const I={
+  rep:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8.5 15.5v-3M12 15.5v-6M15.5 15.5v-4.5"/></svg>',
+  att:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4"/></svg>',
+  view:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5h16M6.5 16V11M11 16V7M15.5 16v-3.5M20 4.5l-5 4-4-2.5-5 4"/></svg>',
+  fmt:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>'};
+ const ready=[{h:'#report',ic:I.rep,t:'Training reports',d:'Weekly new hire reports and workshop reports, filled in on the web.',tags:['Classic','Editorial','Workshop']},
+  {h:'#attendance',ic:I.att,t:'Attendance tracking',d:'Mark each agent per session day and get the attendance rate for the group.',tags:['Present','Late','Absent','Excused']}];
+ const next=[{ic:I.view,t:'Training reports view',d:'The reports submitted by each trainer, by period and by team.',s:'Phase 2'},
+  {ic:I.fmt,t:'Existing formats',d:'Shortcuts to the current templates and sheets while the toolkit is built.',h:'#quick-access',s:'Quick Access'}];
+ return `<h1>Trainer Toolkit</h1>
+ <p class="lead">Build reports and track attendance in the toolbox, then export them as PDF, PowerPoint or Excel.</p>
+ <section aria-labelledby="tkr"><div class="qhead"><h2 id="tkr">Ready to use</h2></div>
+ <div class="tkg">${ready.map(x=>`<a class="tkc" href="${x.h}"><span class="tki">${x.ic}</span><span class="tkb"><b>${x.t}</b><span>${x.d}</span>
+  <span class="tkt">${x.tags.map(t=>`<i>${t}</i>`).join('')}</span></span><span class="tkx">Open${IC.r}</span><span class="tkf" aria-hidden="true">PDF · PowerPoint · Excel</span></a>`).join('')}</div></section>
+ <section aria-labelledby="tkn"><div class="qhead"><h2 id="tkn">Coming next</h2></div>
+ <ul class="tkl">${next.map(x=>`<li><span class="tki sm">${x.ic}</span><span><b>${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</b><small>${x.d}</small></span><span class="tag">${x.s}</span></li>`).join('')}</ul></section>`},
 calendar:()=>{
  const t0=new Date();t0.setHours(0,0,0,0);if(!calM)calM=new Date(t0.getFullYear(),t0.getMonth(),1);
  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -751,7 +826,7 @@ resources:()=>`
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
 report:()=>rptPage('Training report','Pick a template and fill in the form. The preview updates as you type. The report stays while the toolbox is open, so export it before you close it.'),
-attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. The sheet stays while the toolbox is open, so export it before you close it.'),
+attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. Your sheet is kept on this computer, and Save to history files it with the others.'),
 settings:()=>`
  <h1>Settings</h1>
  <p class="lead">Personal preferences for this toolbox. They are saved in this browser.</p>
@@ -969,17 +1044,17 @@ function openKeys(){let k=$('#keys');if(!k){k=document.createElement('div');k.id
  const logo=document.querySelector('.logo img');
  const L=document.createElement('div');L.id='login';L.hidden=true;
  L.innerHTML=`<div class="lg-side"><div class="lg-brand">${logo?`<img src="${logo.dataset.it||logo.getAttribute('src')}" data-it="${logo.dataset.it||logo.getAttribute('src')}" alt="iTero">`:''}</div>
-  <div class="lg-copy"><p class="lg-k">L&amp;D / OPEX Toolbox</p><h2>Everything trainers use, in one place.</h2></div></div>
+  <div class="lg-copy"><h2>Everything trainers use, in one place.</h2></div></div>
   <div class="lg-main"><form class="lg-form" id="lgf" novalidate>
-   <h1 id="lgh">Sign in</h1><p class="lg-sub">Use your Align Microsoft account.</p>
+   <h1 id="lgh">Sign in</h1><p class="lg-sub" id="lgsub">Choose your name to get started.</p>
    <label>Who is using the toolbox?<select id="lgp"><option value="">Choose your name</option>${TRAINERS.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(t=>`<option>${esc(t.n)}</option>`).join('')}<option value="__other">Other</option></select></label>
    <label id="lgnw" hidden>Your name<input id="lgn" maxlength="40" autocomplete="given-name" placeholder="First name"></label>
    <div class="lg-two"><label>Role<select id="lgr"><option>L&amp;D Lead</option><option selected>Trainer</option></select></label><label>Line of business<select id="lgl"><option value="itero">iTero</option><option value="invisalign">Invisalign</option></select></label></div>
    <button class="btn lg-ms" type="button" id="lgms"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8.5" height="8.5" fill="currentColor" opacity=".95"/><rect x="12.5" y="3" width="8.5" height="8.5" fill="currentColor" opacity=".75"/><rect x="3" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".75"/><rect x="12.5" y="12.5" width="8.5" height="8.5" fill="currentColor" opacity=".55"/></svg>Sign in with Microsoft</button>
    <p class="lg-msg" id="lgmsg" role="status" aria-live="polite"></p>
-   <div class="lg-or"><span>or</span></div>
-   <button class="btn alt lg-go" type="submit">Continue without signing in</button>
-   <p class="lg-foot">Microsoft sign-in becomes available once IT connects the toolbox. Until then, everything shows sample data.</p>
+   <div class="lg-or" id="lgor"><span>or</span></div>
+   <button class="btn lg-go" type="submit" id="lggo">Continue</button>
+   
   </form></div>`;
  L.setAttribute('role','dialog');L.setAttribute('aria-modal','true');L.setAttribute('aria-labelledby','lgh');
  document.body.appendChild(L);if(window.applyTheme)applyTheme();
@@ -989,7 +1064,9 @@ function openKeys(){let k=$('#keys');if(!k){k=document.createElement('div');k.id
  $('#lgp').onchange=pick;
  const saveSel=()=>{const me=store.get('tb.me',{});store.set('tb.me',{...me,r:$('#lgr').value,lob:$('#lgl').value});applyTheme()};
  $('#lgl').onchange=$('#lgr').onchange=saveSel;
- const open=()=>{const me=store.get('tb.me',{});$('#lgn').value=me.n||'';const known=TRAINERS.find(t=>pnorm(t.n)===pnorm(me.n));$('#lgp').value=known?known.n:me.n?'__other':'';$('#lgnw').hidden=!(me.n&&!known);$('#lgr').value=ROLES.includes(me.r)?me.r:'Trainer';$('#lgl').value=me.lob||'itero';msg('');L.hidden=false;L.classList.remove('out');app.forEach(x=>x.inert=true);document.body.classList.add('locked');setTimeout(()=>(me.n?$('#lgms'):$('#lgp')).focus(),60)};
+ // Microsoft sign-in shows only once the Microsoft 365 details are set in Settings.
+ const msOn=()=>{const c=cfg(),on=!!(c.tenant&&c.client);$('#lgms').hidden=!on;$('#lgor').hidden=!on;$('#lggo').className=on?'btn alt lg-go':'btn lg-go';$('#lggo').textContent=on?'Continue without signing in':'Continue';$('#lgsub').textContent=on?'Use your Align Microsoft account, or choose your name.':'Choose your name to get started.'};
+ const open=()=>{msOn();const me=store.get('tb.me',{});$('#lgn').value=me.n||'';const known=TRAINERS.find(t=>pnorm(t.n)===pnorm(me.n));$('#lgp').value=known?known.n:me.n?'__other':'';$('#lgnw').hidden=!(me.n&&!known);$('#lgr').value=ROLES.includes(me.r)?me.r:'Trainer';$('#lgl').value=me.lob||'itero';msg('');L.hidden=false;L.classList.remove('out');app.forEach(x=>x.inert=true);document.body.classList.add('locked');setTimeout(()=>(me.n?$('#lggo'):$('#lgp')).focus(),60)};
  const enter=()=>{ss.set('tb.in','1');app.forEach(x=>x.inert=false);document.body.classList.remove('locked');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||calm){L.hidden=true}else{L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out')},320)}
   drawUser();show();setTimeout(()=>{const h=$('#view h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},60)};
@@ -1258,6 +1335,30 @@ function rptAttendance(r){const C=rptCol(r),INK='1E1A22',MU='77707F',RULE='E6E2E
  if(notes.length){const h=.34+notes.length*.2;if(y+h>7.85){foot();head(false);y=1.12}
   T(x0,y,4,.16,'NOTES',{size:6.5,bold:1,color:MU,ls:1.4});L.push({k:'bullets',x:x0+.05,y:y+.22,w:9.9,h:notes.length*.22,items:notes.map(t=>[{t}]),size:8.5})}
  foot();return pages}
+/* ===== Attendance history: saved in this browser, on this computer ===== */
+let attQ='',attDel='',attWarn='';
+const attHist=()=>store.get('tb.attHist',[]);
+const attClean=r=>{const o=JSON.parse(JSON.stringify(r));delete o.hid;return o};
+function attRange(r){const ds=attDates(r),f=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});return ds.length?f(ds[0])+(ds.length>1?' – '+f(ds[ds.length-1]):'')+', '+ds[ds.length-1].getFullYear():''}
+function attSave(){const h=attHist(),data=attClean(RPT),now=Date.now();let id=RPT.hid;
+ if(id&&h.some(x=>x.id===id)){h.forEach(x=>{if(x.id===id){x.data=data;x.saved=now}})}else{id=now.toString(36)+Math.random().toString(36).slice(2,6);h.unshift({id,saved:now,data})}
+ store.set('tb.attHist',h);RPT.hid=id;return id}
+function attState(){if(!RPT||RPT.kind!=='attendance')return '';const rec=RPT.hid&&attHist().find(x=>x.id===RPT.hid);
+ if(!rec)return RPT.aAgents.some(a=>a.n.trim())?'Not saved yet':'';return JSON.stringify(rec.data)===JSON.stringify(attClean(RPT))?'Saved to history':'Unsaved changes'}
+function attHistHTML(){const all=attHist(),q=attQ.trim().toLowerCase();
+ const rows=all.filter(x=>!q||[x.data.aTitle,x.data.team,x.data.trainer,attRange(x.data)].join(' ').toLowerCase().includes(q));
+ const st=all.map(x=>attStats(x.data)),rates=st.map(s=>s.rate).filter(v=>!isNaN(v)),avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:NaN;
+ const abs=st.reduce((n,s)=>n+s.c.A,0),late=st.reduce((n,s)=>n+s.c.L,0),pct=v=>isNaN(v)?'—':(Math.round(v*10)/10)+'%';
+ return `<div class="ahs"><div><b>${all.length}</b><span>saved sheets</span></div><div><b>${pct(avg)}</b><span>average attendance</span></div><div><b>${late}</b><span>late marks</span></div><div><b>${abs}</b><span>absences</span></div></div>
+ <div class="ahb"><input type="search" id="ahq" value="${esc(attQ)}" placeholder="Search by training, team, trainer or date" aria-label="Search the history">
+  <span><button type="button" class="lnk" id="ahexp">${IC.dl} Export backup</button><button type="button" class="lnk" id="ahimp">${IC.plus} Import backup</button><input type="file" id="ahfile" accept=".json,application/json" hidden></span></div>
+ ${rows.length?`<ul class="ahl">${rows.map(x=>{const s=attStats(x.data),cur=RPT.hid===x.id;return `<li${cur?' class="cur"':''}><span class="ahm"><b>${esc(x.data.aTitle||'Training')}</b><small>${esc(attRange(x.data))} · ${esc(x.data.team||'')}${x.data.trainer?' · '+esc(x.data.trainer):''}</small></span>
+   <span class="ahn"><b>${pct(s.rate)}</b><small>${s.ag.length} agent${s.ag.length===1?'':'s'}</small></span>
+   <span class="aha"><button type="button" class="lnk" data-ho="${x.id}">${cur?'Open now':'Open'}</button><button type="button" class="lnk ic" data-hx="pdf:${x.id}" aria-label="PDF of ${esc(x.data.aTitle||'')}" title="PDF">${IC.doc}</button><button type="button" class="lnk ic" data-hx="ppt:${x.id}" aria-label="PowerPoint of ${esc(x.data.aTitle||'')}" title="PowerPoint">${IC.ppt}</button><button type="button" class="lnk ic" data-hx="xls:${x.id}" aria-label="Excel of ${esc(x.data.aTitle||'')}" title="Excel">${IC.dl}</button>
+   <button type="button" class="lnk ahd${attDel===x.id?' sure':''}" data-hd="${x.id}">${attDel===x.id?'Delete?':IC.x}</button></span>
+   <small class="ahw">Saved ${new Date(x.saved).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small></li>`}).join('')}</ul>`
+   :`<p class="note">${all.length?'No saved sheets match the search.':'Nothing saved yet. Fill in a sheet and choose Save to history.'}</p>`}
+ <p class="ahp">The history is kept in this browser, on this computer. Use Export backup to keep a copy in OneDrive or move it to another computer.</p>`}
 function attFormHTML(r,f){const ds=attDates(r),fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'numeric',day:'numeric'}),lab=Object.fromEntries(ATT_MARKS);
  return `<fieldset><legend>Session</legend><div class="g2">${teamSel(r)}${f('trainer','Trainer')}</div>${f('aTitle','Training name',{ph:'New Hire Training'})}
   <div class="g3 ga">${f('date','First day',{type:'date'})}${f('aDays','Days',{type:'number',min:1,max:15})}<label class="ck"><input type="checkbox" data-r="aSkip"${r.aSkip?' checked':''}> Skip weekends</label></div></fieldset>
@@ -1266,7 +1367,8 @@ function attFormHTML(r,f){const ds=attDates(r),fmt=d=>d.toLocaleDateString('en-U
   <div class="atw"><table class="att"><thead><tr><th scope="col">Agent</th>${ds.map(d=>`<th scope="col">${fmt(d).replace(', ','<br>')}</th>`).join('')}<th></th></tr></thead><tbody>
   ${r.aAgents.map((a,i)=>`<tr><td><input data-an="${i}" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"></td>${ds.map((d,j)=>{const v=a.m[j]||'';return `<td><button type="button" class="am m-${v||'0'}" data-am="${i}" data-d="${j}" aria-label="${esc(a.n||'Agent '+(i+1))}, ${fmt(d)}: ${v?lab[v]:'not marked'}">${v||'·'}</button></td>`}).join('')}<td><button type="button" class="lnk ic" data-ax2="${i}" aria-label="Remove agent ${i+1}" title="Remove">${IC.x}</button></td></tr>`).join('')}
   </tbody></table></div><button type="button" class="lnk" id="aadd">${IC.plus} Add agent</button></fieldset>
- <fieldset><legend>Notes</legend><label>Notes<textarea data-r="aNotes" rows="3" placeholder="One note per line">${esc(r.aNotes||'')}</textarea></label></fieldset>`}
+ <fieldset><legend>Notes</legend><label>Notes<textarea data-r="aNotes" rows="3" placeholder="One note per line">${esc(r.aNotes||'')}</textarea></label></fieldset>
+ <fieldset class="ahf"><legend>History</legend>${attHistHTML()}</fieldset>`}
 function rptDoc(r){return r.kind==='attendance'?{w:11,h:8.5,pages:rptAttendance(r)}:r.kind==='workshop'?{w:8.5,h:11,pages:rptWorkshop(r)}:r.tpl==='editorial'?{w:11,h:8.5,pages:rptEditorial(r)}:{w:10,h:7.5,pages:[rptLayout(r)]}}
 function rptRender(r){const px=v=>(v*96).toFixed(1)+'px',pt=v=>(v*96/72).toFixed(2)+'px',doc=rptDoc(r);
  const el=e=>{const pos=`left:${px(e.x)};top:${px(e.y)};width:${px(e.w)};height:${px(e.h)}`,ls=e.ls?`letter-spacing:${pt(e.ls)};`:'';
@@ -1346,14 +1448,40 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
  <fieldset><legend>Agents</legend><div class="ag" id="rag">${r.agents.map((a,i)=>`<div class="agr"><input data-a="${i}" data-k="n" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"><input data-a="${i}" data-k="t" value="${esc(a.t)}" placeholder="Theory %" aria-label="Agent ${i+1} theory average"><input data-a="${i}" data-k="q" value="${esc(a.q)}" placeholder="QA %" aria-label="Agent ${i+1} QA average"><select data-a="${i}" data-k="s" aria-label="Agent ${i+1} status">${RPT_STATUS.map(s=>`<option${a.s===s?' selected':''}>${s}</option>`).join('')}</select><button type="button" class="lnk ic" data-ax="${i}" aria-label="Remove agent ${i+1}" title="Remove">${IC.x}</button></div>`).join('')}</div>
   <button type="button" class="lnk" id="radd">${IC.plus} Add agent</button></fieldset>
  <fieldset><legend>Key highlights</legend>${f('hTop','Top performer note')}${f('hImp','Most improved / needs support')}<label>General notices<textarea data-r="hNotes" rows="4" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</fieldset>`}
-let RPTS={};
-function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?attNew():rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
- const draw=()=>{pv.innerHTML=rptRender(RPT);fit()},full=()=>{fm.innerHTML=rptFormHTML(RPT);draw()};
+let RPTS={},rTab={};
+function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
+ const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();draw()};
+ // Group the form into tabs across the top, so the preview gets the full width below.
+ if(mode==='attendance'&&!$('#attsave')){const tl=$('.rtools>span:last-child');tl.insertAdjacentHTML('afterbegin','<span class="attst" id="attst" role="status"></span><button class="btn" type="button" id="attsave">Save to history</button>')}
+ const refreshHist=()=>{const f=fm.querySelector('.ahf');if(f){const lg=f.querySelector('legend').outerHTML;f.innerHTML=lg+attHistHTML()}};
+ const tabify=()=>{const SETUP=['Template','Report','Progress','Session','Workshop'],groups=[],by={};
+  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)?'Setup':name;
+   if(!by[g]){by[g]=document.createElement('div');by[g].className='rpanel';by[g].dataset.g=g;by[g].setAttribute('role','tabpanel');groups.push(g)}by[g].appendChild(fs)});
+  if(!groups.includes(rTab[mode]))rTab[mode]=groups[0];
+  const bar=document.createElement('div');bar.className='rtabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Report sections');
+  bar.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" id="rt-${i}" data-tab="${esc(g)}" aria-controls="rp-${i}" aria-selected="${g===rTab[mode]}" tabindex="${g===rTab[mode]?0:-1}">${esc(g)}</button>`).join('');
+  fm.innerHTML='';fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
+  const pick=g=>{rTab[mode]=g;bar.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});fm.querySelectorAll('.rpanel').forEach(pn=>pn.hidden=pn.dataset.g!==g)};
+  bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.dataset.tab)};
+  bar.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=groups.indexOf(rTab[mode]),n=groups[(i+(e.key==='ArrowRight'?1:groups.length-1))%groups.length];pick(n);bar.querySelector(`[data-tab="${n}"]`).focus()}};
  const fit=()=>{const box=$('.rpw');if(!box)return;pv.style.transform='none';const W=pv.scrollWidth||960,H=pv.scrollHeight||720,s=Math.min($('.rside').classList.contains('full')?1.8:1.6,box.clientWidth/W);pv.style.transform=`scale(${s})`;box.style.height=(H*s)+'px'};
- fm.oninput=e=>{const t=e.target;if(RPT.kind==='attendance'){if(t.dataset.an!=null){RPT.aAgents[+t.dataset.an].n=t.value;draw();return}const k=t.dataset.r;if(['date','aDays','aSkip'].includes(k)){if(e.type!=='change'&&k!=='aSkip')return;RPT[k]=t.type==='checkbox'?t.checked:t.value;full();return}}if(t.dataset.r==='tpl'){if(RPT.tpl!==t.value){RPT.tpl=t.value;full()}return}if(t.dataset.r==='kind'){RPT.kind=t.value;RPT.sub=RPT_KINDS[t.value];full();return}if(t.dataset.w){RPT.wAct[+t.dataset.w][t.dataset.k]=t.value;draw();return}if(t.dataset.r==='teamId'){const tm=rptTeam(t.value);RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.team=tm.name;draw();return}if(t.dataset.r){RPT[t.dataset.r]=t.value;if(t.dataset.r==='tw'||t.dataset.r==='nw'){const ws=rptWeeks(RPT);if(!ws.some(w=>w.id===RPT.cur))RPT.cur=ws.length?ws[ws.length-1].id:'done';const sel=fm.querySelector('[data-r=cur]');const v=RPT.cur;sel.innerHTML=ws.map(w=>`<option value="${w.id}">${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')+'<option value="done">All completed</option>';sel.value=v}}
+ fm.oninput=e=>{const t=e.target;if(t.id==='ahq'){attQ=t.value;const pos=t.selectionStart;refreshHist();const n=$('#ahq');n.focus();n.setSelectionRange(pos,pos);return}
+  if(t.id==='ahfile'){if(e.type!=='change'||!t.files[0])return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j.type!=='ld-toolbox-attendance'||!Array.isArray(j.items))throw 0;
+    const h=attHist(),by=Object.fromEntries(h.map(x=>[x.id,x]));let n=0;j.items.forEach(x=>{if(!x||!x.id||!x.data)return;if(!by[x.id]||by[x.id].saved<x.saved){by[x.id]=x;n++}});
+    store.set('tb.attHist',Object.values(by).sort((a,b)=>b.saved-a.saved));refreshHist();toast(n?`Imported ${n} sheet${n>1?'s':''}`:'Everything in the backup was already here')}catch(_){toast('That file is not an attendance backup')}};fr.readAsText(t.files[0]);t.value='';return}if(RPT.kind==='attendance'){if(t.dataset.an!=null){RPT.aAgents[+t.dataset.an].n=t.value;draw();return}const k=t.dataset.r;if(['date','aDays','aSkip'].includes(k)){if(e.type!=='change'&&k!=='aSkip')return;RPT[k]=t.type==='checkbox'?t.checked:t.value;full();return}}if(t.dataset.r==='tpl'){if(RPT.tpl!==t.value){RPT.tpl=t.value;full()}return}if(t.dataset.r==='kind'){RPT.kind=t.value;RPT.sub=RPT_KINDS[t.value];full();return}if(t.dataset.w){RPT.wAct[+t.dataset.w][t.dataset.k]=t.value;draw();return}if(t.dataset.r==='teamId'){const tm=rptTeam(t.value);RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.team=tm.name;draw();return}if(t.dataset.r){RPT[t.dataset.r]=t.value;if(t.dataset.r==='tw'||t.dataset.r==='nw'){const ws=rptWeeks(RPT);if(!ws.some(w=>w.id===RPT.cur))RPT.cur=ws.length?ws[ws.length-1].id:'done';const sel=fm.querySelector('[data-r=cur]');const v=RPT.cur;sel.innerHTML=ws.map(w=>`<option value="${w.id}">${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')+'<option value="done">All completed</option>';sel.value=v}}
   else if(t.dataset.a)RPT.agents[+t.dataset.a][t.dataset.k]=t.value;draw()};
  fm.onchange=fm.oninput;
- fm.onclick=e=>{const am=e.target.closest('[data-am]');if(am){const a=RPT.aAgents[+am.dataset.am],j=+am.dataset.d,seq=['','P','L','A','E'],v=seq[(seq.indexOf(a.m[j]||'')+1)%seq.length];a.m[j]=v;
+ fm.onclick=e=>{
+  const ho=e.target.closest('[data-ho]'),hx=e.target.closest('[data-hx]'),hd=e.target.closest('[data-hd]');
+  if(ho||hx){const id=ho?ho.dataset.ho:hx.dataset.hx.split(':')[1],rec=attHist().find(x=>x.id===id);if(!rec)return;
+   const dirty=RPT.hid!==id&&/^(Not saved yet|Unsaved changes)$/.test(attState());if(dirty&&attWarn!==id){attWarn=id;toast('This sheet has unsaved changes. Save it first, or click again to discard them');return}attWarn='';
+   if(RPT.hid!==id){RPT={...JSON.parse(JSON.stringify(rec.data)),hid:id};keep();full()}
+   if(ho){toast('Opened '+(rec.data.aTitle||'sheet'));return}const k=hx.dataset.hx.split(':')[0];if(k==='pdf')rptPDF();else if(k==='ppt')rptPPTX();else rptXLSX();return}
+  if(hd){const id=hd.dataset.hd;if(attDel!==id){attDel=id;refreshHist();setTimeout(()=>{if(attDel===id){attDel='';refreshHist()}},4000);return}
+   attDel='';store.set('tb.attHist',attHist().filter(x=>x.id!==id));if(RPT.hid===id)delete RPT.hid;keep();refreshHist();draw();toast('Deleted from history');return}
+  if(e.target.closest('#ahexp')){const h=attHist();if(!h.length){toast('Nothing to back up yet');return}saveBlob(new Blob([JSON.stringify({type:'ld-toolbox-attendance',version:1,exported:new Date().toISOString(),items:h},null,1)],{type:'application/json'}),'attendance-history-'+isoD(new Date())+'.json');toast('Backup downloaded. Keep it in OneDrive');return}
+  if(e.target.closest('#ahimp')){$('#ahfile').click();return}
+  const am=e.target.closest('[data-am]');if(am){const a=RPT.aAgents[+am.dataset.am],j=+am.dataset.d,seq=['','P','L','A','E'],v=seq[(seq.indexOf(a.m[j]||'')+1)%seq.length];a.m[j]=v;
    am.textContent=v||'·';am.className='am m-'+(v||'0');am.setAttribute('aria-label',am.getAttribute('aria-label').replace(/: [^:]*$/,': '+(v?Object.fromEntries(ATT_MARKS)[v]:'not marked')));draw();return}
   const ax2=e.target.closest('[data-ax2]');if(ax2){RPT.aAgents.splice(+ax2.dataset.ax2,1);if(!RPT.aAgents.length)RPT.aAgents.push({n:'',m:[]});full();return}
   if(e.target.closest('#aadd')){RPT.aAgents.push({n:'',m:[]});full();const l=fm.querySelectorAll('[data-an]');l[l.length-1].focus();return}
@@ -1367,6 +1495,7 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?attNew():
  const fs=on=>{const sd=$('.rside'),b=$('#rfull');sd.classList.toggle('full',on);document.body.classList.toggle('rfull',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?' Exit full screen':' Full screen';document.body.classList.toggle('locked',on);fit()};
  $('#rfull').onclick=()=>fs(!$('.rside').classList.contains('full'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.rside.full'))fs(false)});
+ if($('#attsave'))$('#attsave').onclick=()=>{if(!RPT.aAgents.some(a=>a.n.trim())){toast('Add at least one agent before saving');return}attSave();keep();refreshHist();draw();toast('Saved to history')};
  $('#rsample').onclick=()=>{if(RPT.kind==='attendance'){const tm=rptTeam(RPT.teamId);RPT={...attSample(),teamId:tm.id,brand:tm.brand,team:tm.name}}else RPT=rptSample();keep();full()};$('#rclear').onclick=()=>{if(RPT.kind==='attendance'){RPT=attNew();keep();full();toast('Attendance cleared');return}const t=RPT.tpl,tm=rptTeam(RPT.teamId),k=RPT.kind;RPT=rptNew();RPT.tpl=t;RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.kind=k;RPT.sub=RPT_KINDS[k];RPT.team=tm.name;keep();full();toast('Report cleared')};
  full();addEventListener('resize',fit)}
 
