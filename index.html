@@ -593,7 +593,7 @@ select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Agents: add and remove from the header */
 fieldset:has(#rag)>legend{justify-content:space-between}
 .agt{display:inline-flex;gap:2px;text-transform:none;letter-spacing:0}
-.agb{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--acc2);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.agb{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:3px;background:transparent;color:var(--acc2);cursor:pointer;transition:background .2s,color .2s,opacity .2s}
 .agb:hover{background:var(--hov);color:var(--head)}
 .agb:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 .agb[aria-disabled=true]{opacity:.4;cursor:default}
@@ -601,14 +601,14 @@ fieldset:has(#rag)>legend{justify-content:space-between}
 @media (min-width:700px){.rpanel .agr{grid-template-columns:minmax(120px,1fr) 84px 72px 112px!important}}
 
 /* Softer, website-like form look (less spreadsheet) */
-.rform :is(input,select,textarea){border-radius:8px;border-color:transparent;background-color:color-mix(in srgb,var(--hov) 75%,var(--bg))}
+.rform :is(input,select,textarea){border-radius:4px;border-color:transparent;background-color:color-mix(in srgb,var(--hov) 75%,var(--bg))}
 .rform :is(input,select,textarea):hover{border-color:var(--line)}
 .rform :is(input,select,textarea):focus,.rform select:focus-visible{border-color:var(--teal);background-color:var(--bg)}
 .rform legend{border-bottom:0;padding-bottom:2px;margin-bottom:2px}
-.rform .agb,.rform .rcol{border-radius:8px}
+.rform .agb,.rform .rcol{border-radius:4px}
 /* Agent rows read as one rounded row each */
-.rpanel .agr:not(.agh){background:color-mix(in srgb,var(--hov) 75%,var(--bg));border-radius:10px;padding:3px;gap:2px!important;transition:box-shadow .2s,background .2s}
-.rpanel .agr:not(.agh) :is(input,select){background-color:transparent;border-color:transparent;border-radius:7px}
+.rpanel .agr:not(.agh){background:color-mix(in srgb,var(--hov) 75%,var(--bg));border-radius:5px;padding:3px;gap:2px!important;transition:box-shadow .2s,background .2s}
+.rpanel .agr:not(.agh) :is(input,select){background-color:transparent;border-color:transparent;border-radius:3px}
 .rpanel .agr:not(.agh) :is(input,select):hover{background-color:color-mix(in srgb,var(--bg) 60%,transparent)}
 .rpanel .agr:not(.agh) :is(input,select):focus{background-color:var(--bg);border-color:transparent;box-shadow:none}
 .rpanel .agr:not(.agh) input+input,.rpanel .agr:not(.agh) input+select{position:relative}
@@ -622,6 +622,22 @@ fieldset:has(#rag)>legend{justify-content:space-between}
 .rform :is(input:not([type=checkbox]):not([type=radio]),select){min-height:0!important;height:32px;padding-top:0!important;padding-bottom:0!important;line-height:normal}
 .rform select{align-items:center}
 @media (min-width:1601px) and (min-height:901px){.rform :is(input:not([type=checkbox]):not([type=radio]),select){height:36px}}
+
+/* Training report: top row (report + weekly progress), then agents with indicators, then highlights */
+.rpanel[data-g=Setup]:has(.rtop){display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:24px;max-width:1700px}
+.rtop{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 24px}
+.rmid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 32px}
+.rmid>fieldset:has(#rag){flex:1 1 540px;min-width:0}
+.rmid>.kind{flex:0 1 460px;min-width:300px}
+.rpanel[data-g=Setup] .khl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.rpanel[data-g=Setup] .khl label:has([data-r=hNotes]),.rpanel[data-g=Setup] .khl label:has([data-r=sum]){grid-column:1/-1!important}
+.rpanel[data-g=Setup] .khl textarea{min-height:76px}
+.rpanel[data-g=Setup] .khl label:has([data-r=hNotes]) textarea{min-height:120px}
+.fs-rep .rsum{animation:none}
+.fs-rep>label,.fs-rep>.g2>label,.fs-prog{animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fs-rep>label,.fs-rep>.g2>label,.fs-prog{animation:none}}
+@media (max-width:699px){.rpanel[data-g=Setup] .khl{grid-template-columns:1fr!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1594,17 +1610,18 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
  if(r.kind==='attendance')return attFormHTML(r,f);
  const kindSel=`<label>Report type<select data-r="kind">${Object.entries(RPT_KINDS).map(([k,v])=>`<option value="${k}"${r.kind===k?' selected':''}>${v}</option>`).join('')}</select></label>`;
  if(r.kind==='workshop')return `<fieldset><legend>Report</legend><div class="g2">${teamSel(r)}${f('date','Workshop date',{type:'date'})}</div>${kindSel}</fieldset>`+wsFormHTML(r,f);
- const rsum=[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
- return `<fieldset class="fs-rep${rCol?' col':''}"><legend>Report${rCol?'<span>&nbsp;and progress</span>':''} <button type="button" class="lnk rcol" id="rcol" aria-expanded="${!rCol}" aria-label="${rCol?'Show':'Hide'} report and progress details" title="${rCol?'Show':'Hide'} details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></legend><p class="rsum">${rsum}</p>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
+ const rsum=rptSum(r);
+ return `<fieldset class="fs-rep${rCol?' col':''}"><legend>Report${rCol?'<span class="lgx">&nbsp;and progress</span>':''}<button type="button" class="lnk rcol" id="rcol" aria-expanded="${!rCol}" aria-label="${rCol?'Show':'Hide'} report and progress details" title="${rCol?'Show':'Hide'} details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></legend><p class="rsum">${rsum}</p>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
  <fieldset class="fs-prog"${rCol?' hidden':''}><legend>Weekly progress</legend><div class="g3 gp">${f('tw','Theory',{type:'number',min:0,max:12})}${f('nw','Nesting',{type:'number',min:0,max:8})}
   <label>Current week<select data-r="cur">${ws.map(w=>`<option value="${w.id}"${r.cur===w.id?' selected':''}>${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')}<option value="done"${r.cur==='done'?' selected':''}>All completed</option></select></label></div></fieldset>
  <fieldset class="kind"><legend>Indicators <button type="button" class="lnk" id="rcalc" title="Fill KP2, KP3, top performer, graduation and attrition from the agents table">Calculate from agents</button></legend><p class="fsub">The numbers in the KPI cards at the top of the report.</p>
   <div class="g3">${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}${f('kp1','KP1',{ph:'5',ic:'dec1'})}${f('kp2','KP2',{ph:'93.3',ic:'dec1'})}${f('kp3','KP3',{ph:'94.2%',ic:'pct'})}<label>Top performer<select data-r="top">${topOpts(r)}</select></label>${f('grad','Graduation rate',{ph:'100%',ic:'pct'})}${f('attr','Attrition',{ph:'0%',ic:'pct'})}</div></fieldset>
  <fieldset><legend>Agents<span class="agt"><button type="button" class="agb" id="radd" aria-label="Add agent" title="Add agent"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="agb" id="rdel" aria-label="Remove selected agent" title="${rSel!=null&&r.agents[rSel]?'Remove '+esc(r.agents[rSel].n.trim()||'agent '+(rSel+1)):'Select an agent to remove'}"${rSel!=null&&r.agents[rSel]?'':' aria-disabled="true"'}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.5 11v5M13.5 11v5"/></svg></button></span></legend><div class="ag" id="rag"><div class="agr agh" aria-hidden="true"><span>Name</span><span>Theory</span><span>QA</span><span>Status</span></div>${r.agents.map((a,i)=>`<div class="agr${rSel===i?' sel':''}" data-row="${i}"><input data-a="${i}" data-k="n" value="${esc(a.n)}" placeholder="Agent name" aria-label="Agent ${i+1} name"><input class="pct" data-a="${i}" data-k="t" value="${esc(a.t)}" placeholder="Theory %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} theory average, percent"><input class="pct" data-a="${i}" data-k="q" value="${esc(a.q)}" placeholder="QA %" inputmode="decimal" maxlength="6" aria-label="Agent ${i+1} QA average, percent"><select data-a="${i}" data-k="s" aria-label="Agent ${i+1} status">${RPT_STATUS.map(s=>`<option${a.s===s?' selected':''}>${s}</option>`).join('')}</select></div>`).join('')}</div>
 </fieldset>
- <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="2">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="2">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="3" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
+ <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="3">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="3">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="5" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="4" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
 const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boolean))];if(r.top&&!names.includes(r.top))names.unshift(r.top);
  return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
+const rptSum=r=>[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
 let rSel=null,RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
  const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
@@ -1620,6 +1637,8 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
   if(!groups.includes(rTab[mode]))rTab[mode]=groups[0];
   const bar=document.createElement('div');bar.className='rtabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Report sections');
   bar.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" id="rt-${i}" data-tab="${esc(g)}" aria-controls="rp-${i}" aria-selected="${g===rTab[mode]}" tabindex="${g===rTab[mode]?0:-1}">${esc(g)}</button>`).join('');
+  if(one&&by.Setup){const pn=by.Setup,q=x=>pn.querySelector(x),ag=q('#rag')&&q('#rag').closest('fieldset'),mk=(c,kids)=>{const d=document.createElement('div');d.className=c;kids.filter(Boolean).forEach(k=>d.appendChild(k));return d};
+   pn.replaceChildren(mk('rtop',[q('.fs-rep'),q('.fs-prog')]),mk('rmid',[ag,q('.kind')]),...[q('.khl')].filter(Boolean))}
   fm.innerHTML='';if(groups.length>1)fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
   const pick=g=>{rTab[mode]=g;bar.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});fm.querySelectorAll('.rpanel').forEach(pn=>pn.hidden=pn.dataset.g!==g)};
   bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.dataset.tab)};
@@ -1660,7 +1679,10 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
    const gone=RPT.agents[rSel].n.trim();RPT.agents.splice(rSel,1);if(!RPT.agents.length)RPT.agents.push({n:'',t:'',q:'',s:'Production'});
    if(gone&&RPT.top===gone&&!RPT.agents.some(x=>x.n.trim()===gone))RPT.top='';rSel=null;keep();full();toast(gone?'Removed '+gone:'Agent removed');return}
   if(e.target.closest('#radd')){RPT.agents.push({n:'',t:'',q:'',s:'Production'});rSel=RPT.agents.length-1;keep();full();const l=fm.querySelectorAll('[data-k=n]');l[l.length-1].focus();return}
-  if(e.target.closest('#rcol')){rCol=!rCol;store.set('tb.rptCol',rCol);full();const b=$('#rcol');if(b)b.focus();return}
+  if(e.target.closest('#rcol')){rCol=!rCol;store.set('tb.rptCol',rCol);const fs=fm.querySelector('.fs-rep'),pg=fm.querySelector('.fs-prog'),b=$('#rcol');
+   fs.querySelector('.rsum').innerHTML=rptSum(RPT);fs.classList.toggle('col',rCol);if(pg)pg.hidden=rCol;
+   const lg=fs.querySelector('legend');let sp=lg.querySelector('.lgx');if(rCol&&!sp){sp=document.createElement('span');sp.className='lgx';sp.innerHTML='&nbsp;and progress';lg.insertBefore(sp,b)}else if(!rCol&&sp)sp.remove();
+   b.setAttribute('aria-expanded',!rCol);b.setAttribute('aria-label',(rCol?'Show':'Hide')+' report and progress details');b.title=(rCol?'Show':'Hide')+' details';return}
   if(e.target.closest('#rcalc')){const c=rptCalc(RPT);if(!c){toast('Add agents with scores first');return}Object.assign(RPT,c);full();toast('Indicators calculated from the agents table')}};
  $('#rx-pdf').onclick=rptPDF;$('#rx-ppt').onclick=rptPPTX;$('#rx-xls').onclick=rptXLSX;
  const fs=on=>{const sd=$('.rside'),b=$('#rfull');sd.classList.toggle('full',on);document.body.classList.toggle('rfull',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?' Exit full screen':' Full screen';document.body.classList.toggle('locked',on);fit()};
