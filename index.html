@@ -24,7 +24,7 @@ p{margin:0 0 12px;max-width:68ch}
 a{color:var(--acc)}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100% - 64px);transition:grid-template-columns .3s cubic-bezier(.2,.7,.2,1)}
+.app{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:calc(100% - 64px);transition:grid-template-columns .3s cubic-bezier(.2,.7,.2,1)}
 .app.closed{grid-template-columns:0 minmax(0,1fr)}.app.closed aside{padding-inline:0;visibility:hidden}
 .bar{position:sticky;top:0;z-index:20;height:64px;background:var(--side);color:#fff;display:flex;align-items:center;gap:16px;padding:0 clamp(10px,2vw,24px)}
 .ib,.tnav a{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:#cfc4dc;border-radius:2px;cursor:pointer;position:relative;transition:background .2s,color .2s;flex:none}
@@ -40,8 +40,8 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .tnav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
 .tnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
 .tnav a[aria-current=page]::after{transform:scaleX(1)}
-aside{background:var(--side);color:#fff;padding:20px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);transition:padding .3s,visibility .3s;display:flex;flex-direction:column;gap:28px}
-#nav{display:flex;flex-direction:column;gap:2px;min-width:200px}
+aside{background:var(--side);color:#fff;padding:20px 16px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);transition:padding .3s,visibility .3s;display:flex;flex-direction:column;gap:28px}
+#nav{display:flex;flex-direction:column;gap:2px;min-width:148px}
 #nav a{display:block;padding:10px 12px;color:#fff;white-space:nowrap;text-decoration:none;border-left:2px solid transparent;min-height:44px}
 #nav a:hover{background:rgba(255,255,255,.07)}
 #nav a[aria-current=page]{font-weight:600;background:rgba(255,255,255,.1)}
@@ -462,8 +462,8 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 .tk{border-top:0}.tk b{color:var(--head)}
 @media(max-width:860px){.lf.show{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
-.app,.app.closed{grid-template-columns:0 100vw;overflow-x:clip}.app.mopen{grid-template-columns:240px 100vw}
-.app aside,.app.closed aside{padding-inline:0;visibility:hidden}.app.mopen aside{padding-inline:20px;visibility:visible}.ttl{display:none}
+.app,.app.closed{grid-template-columns:0 100vw;overflow-x:clip}.app.mopen{grid-template-columns:180px 100vw}
+.app aside,.app.closed aside{padding-inline:0;visibility:hidden}.app.mopen aside{padding-inline:16px;visibility:visible}.ttl{display:none}
 .set>div{grid-template-columns:minmax(0,1fr);gap:12px}
 #qf.show{grid-template-columns:minmax(0,1fr)}
 .flow{grid-template-columns:minmax(0,1fr);gap:0}
@@ -491,20 +491,7 @@ button.ev:hover{filter:brightness(1.1)}button.ev[aria-expanded=true]{box-shadow:
 .rhd>div:first-child{flex:1 1 380px;min-width:0}
 .rhd .rxb{flex:none}
 @media (min-width:1180px){.rhd .lead{max-width:50ch}}
-@media (min-width:1180px) and (max-width:1339px){
- .rpanel[data-g=Setup]{grid-template-columns:minmax(250px,.85fr) minmax(440px,1.4fr);gap:20px 28px}
- .rpanel[data-g=Setup]>fieldset:nth-child(1){grid-area:1/1}
- .rpanel[data-g=Setup]>fieldset:nth-child(2){grid-area:2/1}
- .rpanel[data-g=Setup]>fieldset:has(#rag){grid-area:1/2/3/3}
- .rpanel[data-g=Setup] .gp{grid-template-columns:1fr 1fr}
- .rpanel[data-g=Setup] .gp>label:last-child{grid-column:1/-1}
-}
-@media (min-width:1340px){
- .rpanel[data-g=Setup]{grid-template-columns:minmax(270px,1.1fr) minmax(190px,.75fr) minmax(420px,1.75fr);gap:24px 28px}
- .rpanel[data-g=Setup] fieldset:has(#rag){grid-column:auto}
- .rpanel[data-g=Setup] .gp{grid-template-columns:1fr 1fr}
- .rpanel[data-g=Setup] .gp>label:last-child{grid-column:1/-1}
-}
+
 @media (min-width:700px){.rpanel .agr{grid-template-columns:minmax(120px,1fr) 84px 72px 112px 24px;gap:6px}}
 
 /* Dropdowns follow the active theme instead of the browser defaults. */
@@ -552,6 +539,56 @@ select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .xbtn{min-height:42px;padding:0 14px}
 }
 @media (max-height:900px){main:has(.rhd){padding-top:24px}}
+
+/* Training report setup: one compact row of fields above the agents */
+.rpanel[data-g=Setup]:has(.fs-rep){display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 20px}
+.rpanel[data-g=Setup] .fs-rep,.rpanel[data-g=Setup] .fs-prog{flex:none;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.rpanel[data-g=Setup] .fs-rep>legend,.rpanel[data-g=Setup] .fs-prog>legend{flex:0 0 100%}
+.rpanel[data-g=Setup] .fs-rep .g2,.rpanel[data-g=Setup] .fs-prog .gp{display:contents}
+.rpanel[data-g=Setup] .fs-rep label,.rpanel[data-g=Setup] .fs-prog label{flex:none}
+.rpanel[data-g=Setup] .fs-rep :is(input,select),.rpanel[data-g=Setup] .fs-prog :is(input,select){font-size:14px}
+.rpanel[data-g=Setup] :is(.fs-rep,.fs-prog) select{padding-left:9px;padding-right:9px!important;gap:6px}
+.rpanel[data-g=Setup] label:has([data-r=teamId]){width:190px}
+.rpanel[data-g=Setup] label:has([data-r=kind]){width:258px}
+.rpanel[data-g=Setup] label:has([data-r=date]){width:134px}
+.rpanel[data-g=Setup] label:has([data-r=trainer]){width:120px}
+.rpanel[data-g=Setup] label:has([data-r=tw]),.rpanel[data-g=Setup] label:has([data-r=nw]){width:62px}
+.rpanel[data-g=Setup] label:has([data-r=cur]){width:134px}
+.rform legend .lgs{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--mute);margin-left:4px}
+.rform legend:has(.lgs){justify-content:flex-start}
+.rpanel[data-g=Setup]:has(.fs-rep) fieldset:has(#rag){flex:0 1 760px;min-width:0}
+@media (max-width:699px){.rpanel[data-g=Setup] .fs-rep,.rpanel[data-g=Setup] .fs-prog{flex:1 1 100%}.rpanel[data-g=Setup] .fs-rep label,.rpanel[data-g=Setup] .fs-prog label{flex:1 1 140px;width:auto!important}}
+
+/* Training report: single view. Report and progress on top, agents with indicators beside, highlights below. */
+.rpanel[data-g=Setup] .fs-rep{order:1}
+.rpanel[data-g=Setup] .fs-rep.col{flex:1 1 100%;min-width:0}
+.rpanel[data-g=Setup] .fs-prog{order:2}
+.rpanel[data-g=Setup]:has(.fs-rep) fieldset:has(#rag){order:3;flex:1 1 540px;min-width:0}
+.rpanel[data-g=Setup] .kind{order:4;flex:0 1 430px;min-width:300px}
+.rpanel[data-g=Setup] .khl{order:5;flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px}
+.rpanel[data-g=Setup] .khl>legend,.rpanel[data-g=Setup] .khl>.fsub{grid-column:1/-1}
+.rpanel[data-g=Setup] .khl>div{display:contents}
+.rpanel[data-g=Setup] .khl label:has([data-r=hNotes]){grid-column:span 2}
+.rpanel[data-g=Setup] .kind .g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rpanel[data-g=Setup] .kind :is(input,select){font-size:14px}
+.rpanel[data-g=Setup]:has(.fs-rep) legend{height:36px;min-height:0;box-sizing:border-box;align-items:center;padding-bottom:6px}
+.rpanel[data-g=Setup]:has(.fs-rep) legend .lnk{line-height:1.2;padding-block:0;min-height:0}
+.rcol{height:22px!important;width:22px!important}
+.rpanel[data-g=Setup] .fs-prog[hidden]{display:none}
+.rpanel[data-g=Setup]:has(.fs-rep) .fsub{display:none}
+/* Collapsible report */
+.rcol{display:inline-grid;place-items:center;width:26px;height:26px;margin-left:6px;padding:0;color:var(--acc2)}
+.rcol svg{transition:transform .25s}
+.fs-rep.col .rcol svg{transform:rotate(-90deg)}
+.fs-rep>legend:has(.rcol){justify-content:flex-start}
+.fs-rep .rsum{display:none}
+.fs-rep.col>label,.fs-rep.col>.g2,.fs-rep.col .g2>label{display:none!important}
+.fs-rep.col .rsum{display:block;margin:0;max-width:100%;padding:9px 0;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-rep .rsum i{font-style:normal;color:var(--mute);margin:0 8px}
+@media (prefers-reduced-motion:reduce){.rcol svg{transition:none}}
+
+/* Laptop screens: a little less side padding around the page */
+@media (max-width:1600px){main{padding-inline:32px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -833,8 +870,8 @@ function bindSlides(){const sl=$('.sl'),st=$('#st');if(!sl)return;const n=ANN.le
  function restart(){clearInterval(annT);if(calm||n<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   annT=setInterval(()=>{if(!document.body.contains(st)){clearInterval(annT);return}if(!hold)go(annI+1)},7000)}
  restart()}
-const rptPage=(title,lead,tpl)=>`<div class="rhd"><div><a class="lnk back" href="#toolkit">${IC.l} Trainer Toolkit</a><h1>${title}</h1>
- <p class="lead">${lead}</p></div>
+const rptPage=(title,lead,tpl)=>`<div class="rhd"><div><a class="lnk back" href="#toolkit">${IC.l} Trainer Toolkit</a><h1>${title}</h1>${lead?`
+ <p class="lead">${lead}</p>`:''}</div>
  <div class="rxb">${tpl?`<button class="xbtn tsw" type="button" id="rtpl" data-t="classic" aria-label="Template: Classic. Switch to Editorial" title="Classic: one slide, 4:3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 4 7l3 3M4 7h12a4 4 0 0 1 4 4M17 20l3-3-3-3M20 17H8a4 4 0 0 1-4-4"/></svg><span class="tsw-t"><small>Template</small><span class="tsw-w"><span class="tsw-s"><b>Classic</b><b>Editorial</b></span></span></span></button>`:''}<button class="xbtn" type="button" id="rx-pdf">${IC.doc}Report</button><button class="xbtn" type="button" id="rx-ppt">${IC.ppt}PowerPoint</button><button class="xbtn" type="button" id="rx-xls">${IC.dl}Excel</button></div></div>
  <div class="rgrid"><form id="rform" class="rform" novalidate></form>
  <div class="rside"><div class="rtools"><span>Preview</span><span><button class="lnk" type="button" id="rsample">Load sample</button><button class="lnk" type="button" id="rclear">Clear</button><button class="lnk" type="button" id="rfull" aria-pressed="false">${IC.expand} Full screen</button></span></div><div class="rpw"><div id="rpv" class="rpv"></div></div></div></div>`;
@@ -904,7 +941,7 @@ resources:()=>`
  <p class="lead">Policies, guides and formats from the L&amp;D document library.</p>
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
-report:()=>rptPage('Training report','The preview updates as you type. Export the report before you close the toolbox.',1),
+report:()=>rptPage('Training report','',1),
 attendance:()=>rptPage('Attendance tracking','Add the agents and mark each session day. Rates and totals update as you go. Your sheet is kept on this computer, and Save to history files it with the others.'),
 settings:()=>`
  <h1>Settings</h1>
@@ -1524,8 +1561,9 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
  if(r.kind==='attendance')return attFormHTML(r,f);
  const kindSel=`<label>Report type<select data-r="kind">${Object.entries(RPT_KINDS).map(([k,v])=>`<option value="${k}"${r.kind===k?' selected':''}>${v}</option>`).join('')}</select></label>`;
  if(r.kind==='workshop')return `<fieldset><legend>Report</legend><div class="g2">${teamSel(r)}${f('date','Workshop date',{type:'date'})}</div>${kindSel}</fieldset>`+wsFormHTML(r,f);
- return `<fieldset><legend>Report</legend>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
- <fieldset><legend>Progress</legend><div class="g3 gp">${f('tw','Theory weeks',{type:'number',min:0,max:12})}${f('nw','Nesting weeks',{type:'number',min:0,max:8})}
+ const rsum=[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
+ return `<fieldset class="fs-rep${rCol?' col':''}"><legend>Report${rCol?'<span>&nbsp;and progress</span>':''} <button type="button" class="lnk rcol" id="rcol" aria-expanded="${!rCol}" aria-label="${rCol?'Show':'Hide'} report and progress details" title="${rCol?'Show':'Hide'} details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></legend><p class="rsum">${rsum}</p>${teamSel(r)}${kindSel}<div class="g2">${f('date','Report date',{type:'date'})}${f('trainer','Trainer')}</div></fieldset>
+ <fieldset class="fs-prog"${rCol?' hidden':''}><legend>Progress <small class="lgs">(weeks)</small></legend><div class="g3 gp">${f('tw','Theory',{type:'number',min:0,max:12})}${f('nw','Nesting',{type:'number',min:0,max:8})}
   <label>Current week<select data-r="cur">${ws.map(w=>`<option value="${w.id}"${r.cur===w.id?' selected':''}>${w.p==='t'?'Theory':'Nesting'} week ${w.i}</option>`).join('')}<option value="done"${r.cur==='done'?' selected':''}>All completed</option></select></label></div></fieldset>
  <fieldset class="kind"><legend>Indicators <button type="button" class="lnk" id="rcalc" title="Fill KP2, KP3, top performer, graduation and attrition from the agents table">Calculate from agents</button></legend><p class="fsub">The numbers in the KPI cards at the top of the report.</p>
   <div class="g3">${f('kp1','KP1',{ph:'5',ic:'dec1'})}${f('kp2','KP2',{ph:'93.3',ic:'dec1'})}${f('kp3','KP3',{ph:'94.2%',ic:'pct'})}${f('kp1l','KP1 label')}${f('kp2l','KP2 label')}${f('kp3l','KP3 label')}<label>Top performer<select data-r="top">${topOpts(r)}</select></label>${f('grad','Graduation rate',{ph:'100%',ic:'pct'})}${f('attr','Attrition',{ph:'0%',ic:'pct'})}</div></fieldset>
@@ -1533,8 +1571,8 @@ function rptFormHTML(r){const f=(k,l,o={})=>`<label${o.cls?` class="${o.cls}"`:'
   <button type="button" class="lnk" id="radd">${IC.plus} Add agent</button></fieldset>
  <fieldset class="khl"><legend>Highlights</legend><p class="fsub">Written notes shown below the agents table.</p><div class="g2"><label>Top performer note<textarea data-r="hTop" rows="2">${esc(r.hTop)}</textarea></label><label>Most improved / needs support<textarea data-r="hImp" rows="2">${esc(r.hImp)}</textarea></label></div><div class="${r.tpl==='editorial'?'g2':''}"><label>General notices<textarea data-r="hNotes" rows="3" placeholder="One notice per line">${esc(r.hNotes)}</textarea></label>${r.tpl==='editorial'?`<label>Summary<textarea data-r="sum" rows="3" placeholder="Leave empty to write it from the data">${esc(r.sum||'')}</textarea></label>`:''}</div></fieldset>`}
 const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boolean))];if(r.top&&!names.includes(r.top))names.unshift(r.top);
- return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents in Setup first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
-let RPTS={},rTab={};
+ return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
+let RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
  const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
  // Template switch: shows only the current template; click flips to the other one.
@@ -1543,13 +1581,13 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
  // Group the form into tabs across the top, so the preview gets the full width below.
  if(mode==='attendance'&&!$('#attsave')){const tl=$('.rtools>span:last-child');tl.insertAdjacentHTML('afterbegin','<span class="attst" id="attst" role="status"></span><button class="btn" type="button" id="attsave">Save to history</button>')}
  const refreshHist=()=>{const f=fm.querySelector('.ahf');if(f){const lg=f.querySelector('legend').outerHTML;f.innerHTML=lg+attHistHTML()}};
- const tabify=()=>{const SETUP=['Report','Progress','Agents','Session','Workshop'],KEYS=['Indicators','Highlights'],groups=[],by={};
-  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)?'Setup':KEYS.includes(name)?'Keys':name;
+ const tabify=()=>{const SETUP=['Report','Progress','Agents','Session','Workshop'],KEYS=['Indicators','Highlights'],groups=[],by={},one=!!fm.querySelector('.fs-rep');
+  [...fm.children].filter(x=>x.tagName==='FIELDSET').forEach(fs=>{const lg=fs.querySelector('legend'),name=(lg.firstChild&&lg.firstChild.textContent||'').trim(),g=SETUP.includes(name)||(KEYS.includes(name)&&one)?'Setup':KEYS.includes(name)?'Keys':name;
    if(!by[g]){by[g]=document.createElement('div');by[g].className='rpanel';by[g].dataset.g=g;by[g].setAttribute('role','tabpanel');groups.push(g)}by[g].appendChild(fs)});
   if(!groups.includes(rTab[mode]))rTab[mode]=groups[0];
   const bar=document.createElement('div');bar.className='rtabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Report sections');
   bar.innerHTML=groups.map((g,i)=>`<button type="button" role="tab" id="rt-${i}" data-tab="${esc(g)}" aria-controls="rp-${i}" aria-selected="${g===rTab[mode]}" tabindex="${g===rTab[mode]?0:-1}">${esc(g)}</button>`).join('');
-  fm.innerHTML='';fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
+  fm.innerHTML='';if(groups.length>1)fm.appendChild(bar);groups.forEach((g,i)=>{const pn=by[g];pn.id='rp-'+i;pn.setAttribute('aria-labelledby','rt-'+i);pn.hidden=g!==rTab[mode];fm.appendChild(pn)});
   const pick=g=>{rTab[mode]=g;bar.querySelectorAll('[role=tab]').forEach(b=>{const on=b.dataset.tab===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});fm.querySelectorAll('.rpanel').forEach(pn=>pn.hidden=pn.dataset.g!==g)};
   bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.dataset.tab)};
   bar.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=groups.indexOf(rTab[mode]),n=groups[(i+(e.key==='ArrowRight'?1:groups.length-1))%groups.length];pick(n);bar.querySelector(`[data-tab="${n}"]`).focus()}};
@@ -1585,6 +1623,7 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
   if(e.target.closest('#wadd')){RPT.wAct.push({a:'',d:'',dep:''});full();const l=fm.querySelectorAll('[data-k=a][data-w]');l[l.length-1].focus();return}
   const x=e.target.closest('[data-ax]');if(x){RPT.agents.splice(+x.dataset.ax,1);if(!RPT.agents.length)RPT.agents.push({n:'',t:'',q:'',s:'Production'});full();return}
   if(e.target.closest('#radd')){RPT.agents.push({n:'',t:'',q:'',s:'Production'});full();const l=fm.querySelectorAll('[data-k=n]');l[l.length-1].focus();return}
+  if(e.target.closest('#rcol')){rCol=!rCol;store.set('tb.rptCol',rCol);full();const b=$('#rcol');if(b)b.focus();return}
   if(e.target.closest('#rcalc')){const c=rptCalc(RPT);if(!c){toast('Add agents with scores first');return}Object.assign(RPT,c);full();toast('Indicators calculated from the agents table')}};
  $('#rx-pdf').onclick=rptPDF;$('#rx-ppt').onclick=rptPPTX;$('#rx-xls').onclick=rptXLSX;
  const fs=on=>{const sd=$('.rside'),b=$('#rfull');sd.classList.toggle('full',on);document.body.classList.toggle('rfull',on);b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?' Exit full screen':' Full screen';document.body.classList.toggle('locked',on);fit()};
