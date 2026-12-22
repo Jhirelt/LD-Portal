@@ -700,6 +700,44 @@ fieldset:has(#rag)>legend{justify-content:space-between}
 /* Redrawing the form after an edit does not replay the entrance animation */
 .rform.still .rpanel[data-g=Setup],.rform.still .fs-rep>label,.rform.still .fs-rep>.g2>label,.rform.still .fs-prog{animation:none}
 @media (prefers-reduced-motion:reduce){.am{transition:none}.am .mi{animation:none}.am .mo{display:none}}
+
+/* ===== Design coherence: one set of corners, fields and buttons across the toolbox ===== */
+:root{--r-ctl:4px;--r-card:6px}
+.bar input,.ib,.tnav a,.pi,.ti,.lnk,.go,.nt,.qa>div,.hub li,.ahl li,.tmm,.tmm button,.qa .ctl button,kbd,.ev,.agb,#ckl li[role=option],select option{border-radius:var(--r-ctl)!important}
+.btn,.xbtn,.rhd .xbtn,.tkc,.hero,.cmdbox,.evp,.toast,.rpanel .agr:not(.agh){border-radius:var(--r-card)!important}
+main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:var(--r-ctl);border:1px solid transparent;background-color:color-mix(in srgb,var(--hov) 75%,var(--bg))}
+main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):hover{border-color:var(--line)}
+main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus{outline:none;border-color:var(--teal);background-color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+.rpanel .agr:not(.agh) :is(input,select),.rpanel .agr:not(.agh) :is(input,select):hover,.rpanel .agr:not(.agh) :is(input,select):focus{border-color:transparent;box-shadow:none}
+.tools input,.tools select,.set select,.set input:not([type=checkbox]),main input[type=search]{min-height:0;height:40px;padding:0 12px}
+.btn,.tools .btn{min-height:40px;height:40px;padding:0 16px;margin-right:0}
+.btn+.btn{margin-left:8px}
+.rhd .xbtn,.xbtn{min-height:40px;height:40px}
+.set>div{align-items:start}
+.set .btn.alt{padding-inline:12px;margin-left:-12px}
+main input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
+/* Trainer Toolkit cards: tighter to the title, icons fill the card */
+.tkh{margin-bottom:20px}
+.tkc2{min-height:150px;padding:24px 26px!important}
+.tkbg{right:20px;top:50%;opacity:.13;color:var(--acc2)}
+.tkbg svg{width:auto;height:118px;stroke-width:1.25}
+.tkc2:hover .tkbg{opacity:.22}
+.tkg+*,section[aria-label=Tools]+section{margin-top:36px}
+#ind{transition:transform .3s cubic-bezier(.2,.7,.2,1),height .3s,opacity .2s}
+.when:empty{display:none}
+
+/* Quick Access: star and pencil line up with the page edge; tab underline sits under the text */
+.ha>:nth-child(3){order:-1}
+.tqf .lnk.on{box-shadow:none;background:linear-gradient(var(--teal),var(--teal)) no-repeat 50% 100%/calc(100% - 20px) 2px}
+.tqf .lnk.on:hover{background:linear-gradient(var(--teal),var(--teal)) no-repeat 50% 100%/calc(100% - 20px) 2px,var(--hov)}
+/* Toolkit icons readable in every theme */
+.tkbg{color:var(--teal);opacity:.3}
+.tkc2:hover .tkbg{opacity:.45}
+.tkbg svg{height:128px}
+
+/* Icon buttons: icon centered; section-header actions line up with the page edge */
+.lnk.ic{justify-content:center;place-items:center}
+.qhead>span:last-child{margin-right:-9px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -850,7 +888,7 @@ let custom=store.get('tb.custom',[]);
 // When each link was last opened from the portal: link id and time only.
 let seen=store.get('tb.seen',{});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-lid]');if(!a||!/^https:/i.test(a.getAttribute('href')||''))return;seen[a.dataset.lid]=Date.now();store.set('tb.seen',seen)});
-const ago=t=>{if(!t)return 'Not opened yet';const m=Math.round((Date.now()-t)/60000);
+const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/60000);
  if(m<1)return 'Opened just now';if(m<60)return `Opened ${m} minute${m>1?'s':''} ago`;const h=Math.round(m/60);if(h<24)return `Opened ${h} hour${h>1?'s':''} ago`;
  return 'Opened '+new Date(t).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
 const links=()=>baseLinks.map(l=>Object.assign({},l,{u:urlOver[l.id]||l.u||''})).concat(custom.map(l=>Object.assign({c:'My links',d:'Added by you',mine:true},l)));
@@ -934,7 +972,7 @@ function bindHub(){
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
 const tagFor=s=>/Approved|Completed|Open|seats/.test(s)?'ok':/Pending|Full/.test(s)?'wait':'';
-const note=k=>live[k]?'<p class="note">Live from Microsoft 365.</p>':'<p class="note">Sample content. This will load from SharePoint.</p>';
+const note=()=>'';
 
 const hour=new Date().getHours(),greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
 const ART='<svg class="art" viewBox="0 0 220 180" fill="none" aria-hidden="true"><circle cx="34" cy="40" r="5" fill="#50bbbb" opacity=".55"/><circle cx="190" cy="30" r="7" fill="#50bbbb" opacity=".35"/><circle cx="196" cy="150" r="4" fill="#50bbbb" opacity=".6"/><circle cx="22" cy="138" r="8" fill="#50bbbb" opacity=".25"/><circle cx="62" cy="164" r="3" fill="#50bbbb" opacity=".7"/>'+
@@ -991,7 +1029,6 @@ home:()=>{const me=store.get('tb.me',{}),nm=(acct&&acct.name||me.n||'').split(/\
  </div>`},
 'quick-access':()=>`
  <h1>Quick Access</h1>
- <p class="lead">Every tool and resource L&amp;D and OPEX use, in one list. Star a link to pin it to your dashboard.</p>
  <div class="tools"><input id="hq" type="search" placeholder="Search links" aria-label="Search links"><button class="btn" type="button" id="ha">${IC.plus}<span style="margin-left:6px">Add link</span></button></div>
  <div class="tqf" role="group" aria-label="Filter by group"><button type="button" class="lnk on" data-hc="">All</button><button type="button" class="lnk" data-hc="Favorites">Favorites</button>${CATS.map(c=>`<button type="button" class="lnk" data-hc="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <form id="lf" class="lf"><h3 id="lft" class="full">Add a link</h3><label>Name<input id="ln" required maxlength="50"></label><label>Link<input id="lu" type="url" placeholder="https://"></label><div style="display:flex;gap:8px;align-items:end"><button class="btn" type="submit">Save</button><button class="btn alt" type="button" id="lc">Cancel</button></div></form>
@@ -1007,8 +1044,7 @@ toolkit:()=>{const I={
  const next=[{ic:I.view,t:'Training reports view',d:'The reports submitted by each trainer, by period and by team.',s:'Phase 2'},
   {ic:I.fmt,t:'Existing formats',d:'Shortcuts to the current templates and sheets while the toolkit is built.',h:'#quick-access',s:'Quick Access'}];
  return `<h1 class="tkh">Trainer Toolkit</h1>
- <section aria-labelledby="tkr"><div class="qhead"><h2 id="tkr">Ready to use</h2></div>
- <div class="tkg">${ready.map(x=>`<a class="tkc tkc2" href="${x.h}"><span class="tkbg" aria-hidden="true">${x.ic}</span><b>${x.t}</b></a>`).join('')}</div></section>
+ <section aria-label="Tools"><div class="tkg">${ready.map(x=>`<a class="tkc tkc2" href="${x.h}"><span class="tkbg" aria-hidden="true">${x.ic}</span><b>${x.t}</b></a>`).join('')}</div></section>
  <section aria-labelledby="tkn"><div class="qhead"><h2 id="tkn">Coming next</h2></div>
  <ul class="tkl">${next.map(x=>`<li><span class="tki sm">${x.ic}</span><span><b>${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</b></span><span class="tag">${x.s}</span></li>`).join('')}</ul></section>`},
 calendar:()=>{
@@ -1033,28 +1069,26 @@ calendar:()=>{
   <p class="legend"><span class="pair"></span>Trainer pairs<span class="group"></span>Groups${live.sessions?'<span class="meet"></span>Outlook sessions':''}</p>`},
 resources:()=>`
  <h1>Resources</h1>
- <p class="lead">Policies, guides and formats from the L&amp;D document library.</p>
  <div class="tools"><input id="dq" type="search" placeholder="Search documents" aria-label="Search documents"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Type</th><th>Updated</th><th>Owner</th></tr></thead><tbody id="dt">${docRows(docs)}</tbody></table></div>${note('docs')}`,
 report:()=>rptPage('Training report','',1),
 attendance:()=>rptPage('Attendance tracking',''),
 settings:()=>`
  <h1>Settings</h1>
- <p class="lead">Personal preferences for this toolbox. They are saved in this browser.</p>
  <section class="set">
-  <div><div><h3>Your profile</h3><p>The name and role shown in the top bar. Your Microsoft 365 name is used once you sign in.</p></div>
+  <div><div><h3>Your profile</h3><p>Shown in the top bar.</p></div>
    <div class="m365"><label>Name<input id="pn" maxlength="40" autocomplete="off"></label>
     <label>Role<select id="pr">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label>
     <label>Line of business<select id="pl">${LOBS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('')}</select></label></div></div>
   <div><div><h3>Start page</h3><p>The section that opens first.</p></div>
    <div><select id="sp" aria-label="Start page">${views.filter(v=>!hidden.includes(v[0])).map(v=>`<option value="${v[0]}">${v[1]}</option>`).join('')}</select></div></div>
-  <div><div><h3>Links and favorites</h3><p>Go back to the standard link list and the four default favorites.</p></div>
-   <div><button class="btn alt" type="button" id="lr" style="margin-left:-18px">Reset links and favorites</button></div></div>
-  <div><div><h3>Attendance tracking</h3><p>Session days count Monday to Friday only. Turn this off for trainings that include Saturday or Sunday.</p></div>
+  <div><div><h3>Links and favorites</h3><p>Back to the default list.</p></div>
+   <div><button class="btn alt" type="button" id="lr">Reset links and favorites</button></div></div>
+  <div><div><h3>Attendance tracking</h3><p>Count Monday to Friday only.</p></div>
    <div><label class="chk"><input type="checkbox" id="swk"> Skip weekends</label></div></div>
-  <div><div><h3>Motion</h3><p>Transitions between sections.</p></div>
+  <div><div><h3>Motion</h3><p>Fewer animations.</p></div>
    <div><label class="chk"><input type="checkbox" id="sm"> Reduce motion</label></div></div>
-  <div><div><h3>Microsoft 365</h3><p>Sign in with your company account to load SharePoint documents and your Outlook training sessions. IT provides these values.</p></div>
+  <div><div><h3>Microsoft 365</h3><p>Values provided by IT.</p></div>
    <div class="m365"><p id="ms" style="color:var(--ink);margin-bottom:12px"></p>
     <label>Directory (tenant) ID<input id="mt" autocomplete="off"></label>
     <label>Application (client) ID<input id="mc" autocomplete="off"></label>
@@ -1074,9 +1108,10 @@ function nav(){
  $('#nav').innerHTML='<span id="ind"></span>'+views.filter(v=>!hidden.includes(v[0])).map(v=>`<a href="#${v[0]}" data-v="${v[0]}">${v[1]}</a>`).join('');
 }
 function mark(id){
+ if(id==='report'||id==='attendance')id='toolkit';
  document.querySelectorAll('[data-v]').forEach(a=>a.dataset.v===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const a=$('#nav [aria-current]'),ind=$('#ind');
- if(a&&ind){ind.style.height=a.offsetHeight+'px';ind.style.transform=`translateY(${a.offsetTop}px)`}
+ if(ind){ind.style.opacity=a?1:0;if(a){ind.style.height=a.offsetHeight+'px';ind.style.transform=`translateY(${a.offsetTop}px)`}}
  $('.app').classList.remove('mopen');
 }
 let calm=matchMedia('(prefers-reduced-motion: reduce)').matches||store.get('lnd.calm',false);
@@ -1110,7 +1145,7 @@ function show(){
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pending]');if(a){e.preventDefault();toast('This link has no address yet. Use the pencil in Quick Access to add it.')}});
 $('#q').addEventListener('input',e=>{hubQ=e.target.value;if(ROUTE==='quick-access')drawHub()});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){hubQ=e.target.value;hubCat='';ROUTE==='quick-access'?show():go('quick-access')}});
-addEventListener('hashchange',()=>{ROUTE=location.hash.slice(1);show()});addEventListener('popstate',()=>{try{ROUTE=location.hash.slice(1)}catch(e){}show()});
+addEventListener('hashchange',()=>{ROUTE=location.hash.slice(1);show()});
 const small=matchMedia('(max-width: 860px)');
 const setClosed=c=>{$('.app').classList.toggle('closed',c);$('#mb').setAttribute('aria-expanded',!c);store.set('lnd.closed',c)};
 setClosed(store.get('lnd.closed',false));
@@ -1760,9 +1795,10 @@ const topOpts=r=>{const names=[...new Set(r.agents.map(a=>a.n.trim()).filter(Boo
  return `<option value=""${r.top?'':' selected'}>${names.length?'Choose an agent':'Add agents first'}</option>`+names.map(n=>`<option${n===r.top?' selected':''}>${esc(n)}</option>`).join('')};
 const attSum=r=>{const ds=attDates(r),f=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});return [rptTeam(r.teamId).name,r.aTitle,r.trainer,ds.length?(ds.length>1?f(ds[0])+' to '+f(ds[ds.length-1]):f(ds[0])):'',ds.length?ds.length+' day'+(ds.length>1?'s':'')+(r.aSkip?', weekdays only':''):''].filter(Boolean).map(esc).join('<i>·</i>')};
 const rptSum=r=>[rptTeam(r.teamId).name,RPT_KINDS[r.kind],r.date?new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'',r.trainer,(()=>{const w=rptWeeks(r).find(x=>x.id===r.cur);return `${+r.tw||0} theory + ${+r.nw||0} nesting weeks`+(r.cur==='done'?', all completed':w?`, now ${w.p==='t'?'theory':'nesting'} week ${w.i}`:'')})()].filter(Boolean).map(esc).join('<i>·</i>');
+let rptFit=null,rfT;addEventListener('resize',()=>{clearTimeout(rfT);rfT=setTimeout(()=>{if(rptFit&&document.body.contains($('#rpv')))rptFit()},120)});
 let aSel=null,rSel=null,RPTS={},rTab={},rCol=store.get('tb.rptCol',false);
 function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.get('tb.attDraft',null)||attNew()):rptNew());if(mode==='attendance'&&!RPT.hid)attSetSkip(RPT,attSkipPref());const keep=()=>{RPTS[mode]=RPT};const fm=$('#rform'),pv=$('#rpv');
- const draw=()=>{pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.classList.toggle('still',!!fm.childElementCount);fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
+ let dq=0;const draw=()=>{if(dq)return;dq=requestAnimationFrame(()=>{dq=0;drawNow()})},drawNow=()=>{if(!document.body.contains(pv))return;pv.innerHTML=rptRender(RPT);fit();if(RPT.kind==='attendance'){store.set('tb.attDraft',RPT);const st=$('#attst');if(st){const t=attState();st.textContent=t;st.dataset.s=t==='Saved to history'?'ok':t?'warn':''}}},full=()=>{fm.classList.toggle('still',!!fm.childElementCount);fm.innerHTML=rptFormHTML(RPT);tabify();syncTpl();draw()};
  const setMark=(b,v)=>{const old=b.textContent;b.innerHTML=`<span class="mo" aria-hidden="true">${old}</span><span class="mi">${v||'·'}</span>`;b.firstChild.onanimationend=e=>e.target.remove();b.className='am m-'+(v||'0');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/: [^:]*$/,': '+(v?Object.fromEntries(ATT_MARKS)[v]:'not marked')))};
  // Template switch: shows only the current template; click flips to the other one.
  const sw=$('#rtpl'),syncTpl=()=>{if(!sw)return;const t=RPT.tpl==='editorial'?'editorial':'classic',o=t==='classic'?'Editorial':'Classic';sw.hidden=RPT.kind==='attendance'||RPT.kind==='workshop'||RPT.kind==='invite';sw.dataset.t=t;sw.setAttribute('aria-label',`Template: ${t==='classic'?'Classic':'Editorial'}. Switch to ${o}`);sw.title=t==='classic'?'Classic: one slide, 4:3':'Editorial: two pages, letter'};
@@ -1833,7 +1869,7 @@ function rptBind(mode){RPT=RPTS[mode]||(RPTS[mode]=mode==='attendance'?(store.ge
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.rside.full'))fs(false)});
  if($('#attsave'))$('#attsave').onclick=()=>{if(!RPT.aAgents.some(a=>a.n.trim())){toast('Add at least one agent before saving');return}attSave();keep();refreshHist();draw();toast('Saved to history')};
  $('#rsample').onclick=()=>{if(RPT.kind==='attendance'){const tm=rptTeam(RPT.teamId);RPT={...attSample(),teamId:tm.id,brand:tm.brand,team:tm.name}}else RPT=rptSample();keep();full()};$('#rclear').onclick=()=>{if(RPT.kind==='attendance'){RPT=attNew();keep();full();toast('Attendance cleared');return}const t=RPT.tpl,tm=rptTeam(RPT.teamId),k=RPT.kind;RPT=rptNew();RPT.tpl=t;RPT.teamId=tm.id;RPT.brand=tm.brand;RPT.kind=k;RPT.sub=RPT_KINDS[k];RPT.team=tm.name;keep();full();toast('Report cleared')};
- full();addEventListener('resize',fit)}
+ full();rptFit=fit}
 
 /* Forms work even where the page runs in a sandboxed preview that blocks real form submission:
    submit buttons and Enter run the form's handler directly, without submitting anything. */
