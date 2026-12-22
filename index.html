@@ -738,6 +738,55 @@ main input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px}
 /* Icon buttons: icon centered; section-header actions line up with the page edge */
 .lnk.ic{justify-content:center;place-items:center}
 .qhead>span:last-child{margin-right:-9px}
+/* ===== Personal themes: colors come from the theme creator (set as variables on the root) ===== */
+:root[data-theme=custom] .logo img,:root[data-theme=custom] .lg-brand img{filter:grayscale(1) contrast(3);mix-blend-mode:screen}
+:root[data-theme=custom] :is(.ib,.tnav a,.pi,.ti,.ttl,.src,.bar kbd.qk){color:rgba(255,255,255,.9)}
+:root[data-theme=custom] .bar input::placeholder{color:rgba(255,255,255,.8)}
+:root[data-theme=custom] :is(.role,.lg-k,.tt.is-dark .i-moon){color:var(--ons)}
+:root[data-theme=custom] :is(#ind,.lg-copy li::before),:root[data-theme=custom] .tnav a::after,:root[data-theme=custom] .lg-copy li::before{background:var(--ons)}
+:root[data-theme=custom] :is(.dn[aria-current],.ini),:root[data-theme=custom] .tkc:hover .tki,:root[data-theme=custom] #qa>div:hover .ico{background:var(--evp);color:#fff}
+:root[data-theme=custom] :is(.ev,.evc i,.legend span).pair{background:var(--evp)}
+:root[data-theme=custom] :is(.ev,.evc i,.legend span).group{background:var(--evg)}
+.tmm{max-height:calc(100vh - 84px);overflow-y:auto}
+.tmr{display:flex;align-items:center}.tmr>button:first-child{flex:1;min-width:0}
+.tmr>button:first-child span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.tmm .tme{flex:none;width:36px;padding:0;justify-content:center;color:var(--mute)}.tmm .tme:hover{color:var(--head)}
+.tmm .tmn{color:var(--head);font-weight:600}.tmm .tmn svg{width:16px;height:16px;flex:none}
+.thc{position:fixed;z-index:50;top:76px;right:24px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 88px);overflow-y:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 16px 40px rgba(20,10,30,.26);padding:14px 18px 16px;animation:rise .24s cubic-bezier(.2,.7,.2,1)}
+.thc[hidden]{display:none}
+.thc header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.thc h2{margin:0}.thc header .lnk{margin-right:-9px}
+.thc input[type=text]{width:100%;max-width:none;min-height:0;height:36px;margin:0;padding:0 11px;font-size:15px;color:var(--ink);border:1px solid transparent;border-radius:var(--r-ctl);background:color-mix(in srgb,var(--hov) 75%,var(--bg))}
+.thc input[type=text]:hover{border-color:var(--line)}
+.thc input[type=text]:focus{outline:none;border-color:var(--teal);background:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+.thb{display:grid;grid-template-columns:176px minmax(0,1fr);gap:20px;margin-top:14px}
+.thw{position:relative;width:176px;height:176px;border-radius:50%;cursor:crosshair;touch-action:none}
+.thw canvas{display:block;width:100%;height:100%;border-radius:50%}
+.thw u{position:absolute;inset:0;border-radius:50%;background:#000;pointer-events:none}
+.thw b{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.35);pointer-events:none}
+.thv{appearance:none;-webkit-appearance:none;display:block;width:176px;max-width:none;height:10px;min-height:0;margin:16px 0 4px;padding:0;border:0;border-radius:5px;cursor:pointer;background:linear-gradient(90deg,#000,var(--full))}
+.thv::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--cur);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.thv::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--cur);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.ths{display:flex;flex-direction:column;gap:2px}
+.ths button{display:flex;align-items:center;gap:10px;height:42px;padding:0 10px;margin-left:-10px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--mute);text-align:left;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.ths button:hover{background:var(--hov)}.ths button[aria-checked=true]{background:var(--hov);color:var(--head);font-weight:600}
+.ths i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45);flex:none}
+.thc .thb .thx{margin-top:10px;text-transform:uppercase}
+.thl{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+.thf{display:flex;gap:10px}
+.thf span{position:relative;width:30px;height:30px}
+.thf span>button:first-child{width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(128,128,128,.45);transition:transform .2s}
+.thf span>button:first-child:hover{transform:scale(1.08)}
+.thf .no{background:transparent;color:var(--mute);box-shadow:none!important;border:1px dashed var(--mute)!important}
+.thf .no svg{width:14px;height:14px}
+.thf .fx{position:absolute;top:-6px;right:-6px;width:16px;height:16px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.thf .fx svg{width:10px;height:10px;stroke-width:2.6}
+.thf span:hover .fx,.thf .fx:focus-visible{opacity:1}
+@media (hover:none){.thf .fx{opacity:1}}
+.tha{position:sticky;bottom:-16px;display:flex;align-items:center;gap:4px;margin:6px 0 -16px;padding:10px 0 16px;background:var(--bg)}.tha .btn+.btn{margin-left:0}.tha .thd{margin-left:auto;margin-right:-9px}.tha .thd.sure{color:#c0392b;font-weight:600}
+.the{min-height:0;margin:6px 0 0;font-size:13px;color:#c0392b}.the:empty{display:none}
+:root[data-theme=dark] :is(.the,.thd.sure),.dkx :is(.the,.thd.sure){color:#ff8a7a}
+@media (max-width:480px){.thc{right:12px}.thb{grid-template-columns:1fr}.thw,.thv{margin-inline:auto}}
+@media (prefers-reduced-motion:reduce){.thc{animation:none}.thf span>button:first-child{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -847,21 +896,98 @@ const LOGO_INV_WHITE='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAABcCAYA
  const LOB_TH={itero:{name:'iTero',light:'light',dark:'dark',sw:['#ffffff','#1a1224']},invisalign:{name:'Invisalign',light:'ocean',dark:'ocean-dark',sw:['#019cd4','#0b2f45']}};
  const lob=()=>LOB_TH[store.get('tb.me',{}).lob]?store.get('tb.me',{}).lob:'itero';
  function menu(){const L=LOB_TH[lob()];m.innerHTML=`<p>${L.name} themes</p>`+[['system','System','linear-gradient(135deg,'+L.sw[0]+' 50%,'+L.sw[1]+' 50%)'],['light',L.name+' light',L.sw[0]],['dark',L.name+' dark',L.sw[1]]].map(o=>`<button type="button" role="menuitemradio" data-t="${o[0]}"><i style="background:${o[2]};box-shadow:inset 0 0 0 1px #d8d0e2"></i>${o[1]}</button>`).join('')+
-  '<p>Personal</p><button type="button" role="menuitemradio" data-t="bloom"><i style="background:linear-gradient(135deg,#121015 50%,#ff7eb6 50%)"></i>Midnight Bloom</button>'}
+  '<p>Personal</p><button type="button" role="menuitemradio" data-t="bloom"><i style="background:linear-gradient(135deg,#121015 50%,#ff7eb6 50%)"></i>Midnight Bloom</button>'+
+  mine().map(c=>`<div class="tmr" role="none"><button type="button" role="menuitemradio" data-t="c:${c.id}"><i style="background:linear-gradient(135deg,${c.p} 50%,${c.s} 50%)"></i><span>${txt(c.n)}</span></button><button type="button" role="menuitem" class="tme" data-ed="${c.id}" aria-label="Edit ${txt(c.n)}" title="Edit">${IC.pen}</button></div>`).join('')+
+  `<button type="button" role="menuitem" class="tmn" data-new>${IC.plus}Create theme</button>`}
+ // Personal themes: two colors chosen by the user; every other tone is derived and kept readable.
+ const HEX=/^#[0-9a-f]{6}$/i,txt=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const mine=()=>{const l=store.get('tb.themes',[]);return Array.isArray(l)?l.filter(c=>c&&/^[a-z0-9]+$/.test(c.id)&&HEX.test(c.p)&&HEX.test(c.s)):[]};
+ const sysDk=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+ const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v+(y[i]-v)*t))};
+ const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const con=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const fix=(c,bg,min)=>{const to=lum(bg)>.18?'#000000':'#ffffff';let o=c;for(let t=0;t<1.04&&con(o,bg)<min;t+=.04)o=mix(c,to,Math.min(1,t));return o};
+ function palette(P,S,dk){const side=fix(P,'#ffffff',4.6),base=mix(P,'#808080',.35);
+  const bg=dk?mix(base,'#0c0b0e',.86):'#ffffff',to=dk?'#ffffff':'#000000',hov=mix(bg,dk?mix(P,'#ffffff',.45):P,dk?.09:.06);
+  const evp=fix(S,'#ffffff',4.6);let evg=side;if(rgb(evp).reduce((n,v,i)=>n+Math.abs(v-rgb(evg)[i]),0)<70)evg=lum(side)<.04?mix(side,'#ffffff',.3):mix(side,'#000000',.45);
+  return {bg,side,ink:mix(base,to,dk?.92:.78),head:fix(P,hov,dk?8:7),mute:fix(mix(base,dk?'#c8c4cc':'#66616b',.7),hov,4.6),line:mix(bg,dk?'#ffffff':P,dk?.13:.14),
+   acc:fix(dk?S:P,hov,4.6),teal:fix(S,bg,2.2),acc2:fix(S,hov,4.6),hov,hov2:mix(bg,dk?mix(P,'#ffffff',.45):P,dk?.15:.12),ons:fix(S,side,4.5),evp,evg}}
+ let draft=null;const VARS=Object.keys(palette('#3f2b56','#50bbbb',false));
  function apply(){let t=store.get('tb.theme','system');if(t==='ocean'){t='light';store.set('tb.theme',t)}
-  const L=LOB_TH[lob()],dk=t==='dark'||t==='bloom'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
-  r.dataset.theme=t==='bloom'?'bloom':dk?L.dark:L.light;r.dataset.lob=lob();
+  if(String(t).startsWith('c:')&&!mine().some(c=>'c:'+c.id===t)){t='system';store.set('tb.theme',t)}
+  const cu=draft||(String(t).startsWith('c:')?mine().find(c=>'c:'+c.id===t):null);
+  const L=LOB_TH[lob()],dk=cu?!!store.get('tb.themeDk',false):t==='dark'||t==='bloom'||(t==='system'&&sysDk());
+  r.dataset.theme=cu?'custom':t==='bloom'?'bloom':dk?L.dark:L.light;r.dataset.lob=lob();r.classList.toggle('dkx',dk);
+  if(cu){const v=palette(cu.p,cu.s,dk);VARS.forEach(k=>r.style.setProperty('--'+k,v[k]));r.style.colorScheme=dk?'dark':'light'}else{VARS.forEach(k=>r.style.removeProperty('--'+k));r.style.colorScheme=''}
   document.querySelectorAll('.logo img,.lg-brand img').forEach(img=>{if(!img.dataset.it)img.dataset.it=img.getAttribute('src');img.src=lob()==='invisalign'?LOGO_INV_WHITE:img.dataset.it;img.alt=L.name});
   if(!m.querySelector('[data-t]')||m.dataset.lob!==lob()){menu();m.dataset.lob=lob()}
-  m.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x.dataset.t===t));
+  m.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-checked',x.dataset.t===t));
   const tt=document.getElementById('tt');if(tt){tt.setAttribute('aria-pressed',dk);tt.title=dk?'Switch to light mode':'Switch to dark mode';tt.classList.toggle('is-dark',dk)}}
  window.applyTheme=apply;
- window.setMode=m=>{store.set('tb.theme',m);apply()};
+ // On a personal theme the light/dark switch keeps the theme and changes its version.
+ window.setMode=m=>{if((draft||String(store.get('tb.theme','')).startsWith('c:'))&&m!=='system')store.set('tb.themeDk',m==='dark');else store.set('tb.theme',m);apply()};
  function show(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o)(m.querySelector('[aria-checked=true]')||m.querySelector('button')).focus()}
  apply();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply);
  document.getElementById('tt').onclick=()=>setMode(document.getElementById('tt').getAttribute('aria-pressed')==='true'?'light':'dark');
  b.addEventListener('click',e=>{e.stopPropagation();show(!m.classList.contains('open'))});
- m.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('button');if(!x)return;store.set('tb.theme',x.dataset.t);apply();show(false);b.focus()});
+ m.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('button');if(!x)return;
+  if(x.dataset.new!=null||x.dataset.ed){show(false);creator(x.dataset.ed);return}
+  const was=document.getElementById('tt').getAttribute('aria-pressed')==='true',cur=String(store.get('tb.theme','system'));closeCreator();
+  if(x.dataset.t.startsWith('c:')&&!cur.startsWith('c:'))store.set('tb.themeDk',was);store.set('tb.theme',x.dataset.t);apply();show(false);b.focus()});
+ /* Theme creator: primary and secondary color from a color wheel, five saved colors, name and save. The portal previews it live. */
+ const toHsv=h=>{const [R,G,B]=rgb(h).map(v=>v/255),mx=Math.max(R,G,B),d=mx-Math.min(R,G,B);let H=0;if(d)H=mx===R?((G-B)/d+6)%6:mx===G?(B-R)/d+2:(R-G)/d+4;return [H*60,mx?d/mx:0,mx]};
+ const toHex=([H,S,V])=>hex([5,3,1].map(n=>{const k=(n+H/60)%6;return 255*(V-V*S*Math.max(0,Math.min(k,4-k,1)))}));
+ const favCols=()=>{const l=store.get('tb.favCols',[]);return Array.from({length:5},(_,i)=>Array.isArray(l)&&HEX.test(l[i])?l[i]:null)};
+ let box=null,which='p',hsv=[0,0,0],before=null,frame=0;
+ function closeCreator(undo){if(!box||box.hidden)return;box.hidden=true;draft=null;if(undo&&before!=null)store.set('tb.themeDk',before);apply()}
+ window.closeThemeCreator=()=>closeCreator(true);
+ function build(){box=document.createElement('form');box.className='thc';box.id='thc';box.noValidate=true;box.setAttribute('role','dialog');box.setAttribute('aria-labelledby','thh');box.hidden=true;
+  box.innerHTML=`<header><h2 id="thh"></h2><button type="button" class="lnk ic" data-c="close" aria-label="Close" title="Close">${IC.x}</button></header>
+  <input type="text" id="thn" maxlength="24" autocomplete="off" placeholder="Theme name" aria-label="Theme name" aria-describedby="the"><p class="the" id="the" role="alert"></p>
+  <div class="thb"><div><div class="thw" id="thw" tabindex="0" role="slider" aria-label="Color wheel" aria-valuemin="0" aria-valuemax="360"><canvas width="352" height="352"></canvas><u></u><b></b></div><input type="range" class="thv" id="thv" min="0" max="100" aria-label="Brightness"></div>
+  <div><div class="ths" role="radiogroup" aria-label="Color to change"><button type="button" role="radio" data-w="p"><i></i>Primary</button><button type="button" role="radio" data-w="s"><i></i>Secondary</button></div>
+  <input type="text" class="thx" id="thx" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Color code">
+  <span class="thl" id="thfl">Favorite colors</span><div class="thf" id="thf" role="group" aria-labelledby="thfl"></div></div></div>
+  <div class="tha"><button type="submit" class="btn">Save theme</button><button type="button" class="btn alt" data-c="close">Cancel</button><button type="button" class="lnk thd" data-c="del">Delete</button></div>`;
+  document.body.appendChild(box);const q=x=>box.querySelector(x),w=q('#thw');
+  const cv=q('canvas'),g=cv.getContext('2d'),N=cv.width,R=N/2,im=g.createImageData(N,N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=x+.5-R,dy=y+.5-R,d=Math.hypot(dx,dy);if(d>R+1)continue;const c=rgb(toHex([(Math.atan2(dy,dx)*180/Math.PI+360)%360,Math.min(1,d/R),1])),i=(y*N+x)*4;im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=255}
+  g.putImageData(im,0,0);
+  const at=e=>{const b=w.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2;hsv[0]=(Math.atan2(dy,dx)*180/Math.PI+360)%360;hsv[1]=Math.min(1,Math.hypot(dx,dy)/(b.width/2));if(hsv[2]<.05)hsv[2]=1;put()};
+  w.onpointerdown=e=>{if(e.button)return;w.setPointerCapture(e.pointerId);at(e)};w.onpointermove=e=>{if(w.hasPointerCapture(e.pointerId))at(e)};
+  w.onkeydown=e=>{const k={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,.04],ArrowDown:[0,-.04]}[e.key];if(!k)return;e.preventDefault();hsv[0]=(hsv[0]+k[0]+360)%360;hsv[1]=Math.max(0,Math.min(1,hsv[1]+k[1]));put()};
+  q('#thv').oninput=e=>{hsv[2]=e.target.value/100;put()};
+  q('#thx').oninput=e=>{let v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;if(HEX.test(v))set(v.toLowerCase(),true)};
+  q('#thx').onblur=()=>{if(draft)sync()};
+  q('#thn').oninput=e=>{draft.n=e.target.value;q('#the').textContent=''};
+  box.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();closeCreator(true);b.focus()}};
+  box.onclick=e=>{const t=e.target.closest('button');if(!t)return;
+   if(t.dataset.w){which=t.dataset.w;hsv=toHsv(draft[which]);sync();return}
+   if(t.dataset.f!=null){const l=favCols(),i=+t.dataset.f;if(l[i])set(l[i]);else{l[i]=draft[which];store.set('tb.favCols',l);favs();q(`[data-f="${i}"]`).focus()}return}
+   if(t.dataset.fx!=null){const l=favCols(),i=+t.dataset.fx;l[i]=null;store.set('tb.favCols',l);favs();q(`[data-f="${i}"]`).focus();return}
+   if(t.dataset.c==='close'){closeCreator(true);b.focus();return}
+   if(t.dataset.c==='del'){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Delete?';return}
+    const id=draft.id;store.set('tb.themes',mine().filter(c=>c.id!==id));if(store.get('tb.theme','')==='c:'+id)store.set('tb.theme',store.get('tb.themeDk',false)?'dark':'light');closeCreator();menu();apply();b.focus();toast('Theme deleted')}};
+  box.onsubmit=e=>{e.preventDefault();const n=q('#thn').value.trim(),l=mine(),er=!n?'Name the theme to save it.':l.some(c=>c.id!==draft.id&&c.n.toLowerCase()===n.toLowerCase())?'There is already a theme with this name.':'';
+   if(er){q('#the').textContent=er;q('#thn').focus();return}
+   const c={id:draft.id||Date.now().toString(36),n,p:draft.p,s:draft.s},i=l.findIndex(x=>x.id===c.id);if(i<0)l.push(c);else l[i]=c;
+   store.set('tb.themes',l);store.set('tb.theme','c:'+c.id);closeCreator();menu();apply();b.focus();toast('Theme saved')};
+ }
+ const favs=()=>{box.querySelector('#thf').innerHTML=favCols().map((c,i)=>c?`<span><button type="button" data-f="${i}" style="background:${c}" aria-label="Use ${c}" title="${c}"></button><button type="button" class="fx" data-fx="${i}" aria-label="Remove ${c}" title="Remove">${IC.x}</button></span>`:`<span><button type="button" class="no" data-f="${i}" aria-label="Save the current color here" title="Save this color">${IC.plus}</button></span>`).join('')};
+ function sync(typing){const q=x=>box.querySelector(x),w=q('#thw'),a=hsv[0]*Math.PI/180,cur=draft[which];
+  q('.thw b').style.cssText=`left:${50+Math.cos(a)*hsv[1]*50}%;top:${50+Math.sin(a)*hsv[1]*50}%;background:${cur}`;q('.thw u').style.opacity=(1-hsv[2])*.85;
+  w.setAttribute('aria-valuenow',Math.round(hsv[0]));w.setAttribute('aria-valuetext',`${cur}, saturation ${Math.round(hsv[1]*100)}%`);
+  const v=q('#thv');v.value=Math.round(hsv[2]*100);v.style.setProperty('--full',toHex([hsv[0],hsv[1],1]));v.style.setProperty('--cur',cur);if(!typing)q('#thx').value=cur;
+  box.querySelectorAll('[data-w]').forEach(x=>{x.setAttribute('aria-checked',x.dataset.w===which);x.firstChild.style.background=draft[x.dataset.w]});
+  cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(draft)apply()})}
+ const put=()=>{draft[which]=toHex(hsv);sync()},set=(c,typing)=>{draft[which]=c;hsv=toHsv(c);sync(typing)};
+ function creator(id){if(!box)build();const c=id&&mine().find(x=>x.id===id),inv=lob()==='invisalign',wasC=String(store.get('tb.theme','')).startsWith('c:');
+  if(!draft)before=store.get('tb.themeDk',false);if(!wasC&&!draft)store.set('tb.themeDk',document.getElementById('tt').getAttribute('aria-pressed')==='true');
+  draft=c?{...c}:{id:'',n:'',p:inv?'#0a4a6b':'#3f2b56',s:inv?'#019cd4':'#50bbbb'};which='p';hsv=toHsv(draft.p);
+  box.querySelector('#thh').textContent=c?'Edit theme':'New theme';box.querySelector('#thn').value=draft.n;box.querySelector('#the').textContent='';
+  const d=box.querySelector('[data-c=del]');d.hidden=!c;d.classList.remove('sure');d.textContent='Delete';favs();box.hidden=false;sync();box.querySelector('#thn').focus({preventScroll:true})}
+ window.createTheme=()=>creator();
  document.addEventListener('click',()=>show(false));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){show(false);b.focus()}})})();
 
@@ -1256,6 +1382,7 @@ function icsExport(){const st=x=>x.replace(/-/g,''),nd=x=>{const d=new Date(x+'T
   {t:'Request a change',g:'Actions',run:()=>setTimeout(()=>$('#rb').click(),50)},
   {t:'Dark theme',g:'Actions',run:()=>setMode('dark')},
   {t:'Light theme',g:'Actions',run:()=>setMode('light')},
+  {t:'Create theme',g:'Actions',run:()=>setTimeout(createTheme,50)},
   {t:'Add the schedule to Outlook',g:'Actions',run:icsExport},
   {t:'Keyboard shortcuts',g:'Actions',run:()=>setTimeout(openKeys,50)}];
  const draw=()=>{const q=inp.value.trim().toLowerCase();items=all().filter(x=>!q||x.t.toLowerCase().includes(q)||x.g.toLowerCase().includes(q));sel=Math.min(sel,Math.max(0,items.length-1));
@@ -1319,7 +1446,7 @@ function openKeys(){let k=$('#keys');if(!k){k=document.createElement('div');k.id
  const enter=()=>{ss.set('tb.in','1');app.forEach(x=>x.inert=false);document.body.classList.remove('locked');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||calm){L.hidden=true}else{L.classList.add('out');setTimeout(()=>{L.hidden=true;L.classList.remove('out')},320)}
   drawUser();show();setTimeout(()=>{const h=$('#view h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},60)};
- window.lockToolbox=()=>{ss.set('tb.in',null);open()};
+ window.lockToolbox=()=>{if(window.closeThemeCreator)closeThemeCreator();ss.set('tb.in',null);open()};
  window.loginOpen=()=>!L.hidden;
  $('#lgms').onclick=async()=>{saveSel();const c=cfg();if(!c.tenant||!c.client){msg('Microsoft sign-in is not set up yet. Continue without signing in for now.');$('#lgn').focus();return}
   msg('Opening Microsoft sign-in…');try{await signIn();if(acct)enter();else msg('Sign in did not complete.')}catch(e){msg('Sign in did not complete. Try again.')}};
